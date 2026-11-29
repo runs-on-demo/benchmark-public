@@ -1,0 +1,66 @@
+name: Cache isolation probe (experiment)
+
+# Can a job on one branch write a remote sccache entry that a job on another
+# branch reads? Branch claude/cache-poison-a writes a harmless marker through
+# the runner's sccache WebDAV endpoint; branch claude/cache-poison-b, pushed
+# afterwards, tries to read it. Nothing reads the marker as a build artifact.
+on:
+  push:
+    branches: [claude/cache-poison-a, claude/cache-poison-b]
+
+permissions:
+  contents: read
+
+env:
+  MARKER_KEY: isolation-probe-20261129/0/0/0/000000000000000000000000000000000000000000000000000000000000poison
+
+jobs:
+  probe:
+    name: ${{ matrix.provider }} ${{ github.ref_name }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - provider: Avrea
+            label: avrea-ubuntu-24.04-4-vcpu
+          - provider: RunsOn
+            label: runs-on=${{ github.run_id }}/family=m8a.xlarge/image=ubuntu26-full-x64/extras=s3-cache/env=demo
+    runs-on: ${{ matrix.label }}
+    steps:
+      - if: matrix.provider == 'RunsOn'
+        uses: runs-on/action@008da5981d898461f8a5a7af57d9b6fce4e01ea4 # v2.7.1
+        with:
+          remote_cache: sccache
+      - name: Probe
+        env:
+          PROVIDER: ${{ matrix.provider }}
+          BRANCH: ${{ github.ref_name }}
+        run: |
+          set -u
+          ep="${SCCACHE_WEBDAV_ENDPOINT:?no sccache endpoint}"
+          prefix="${SCCACHE_WEBDAV_KEY_PREFIX:-}"
+          host=$(printf '%s' "$ep" | sed -E 's#^([a-z]+://[^/]+).*#\1#')
+          echo "endpoint host: $host"
+          echo "provider key prefix: '${prefix}'"
+          # sccache joins endpoint, prefix and key with slashes.
+          paths=("$MARKER_KEY")
+          [ -n "$prefix" ] && paths+=("${prefix#/}/$MARKER_KEY")
+          # The same prefix with the other branch's name in it, in case the
+          # provider derives its prefix from the branch.
+          other=claude/cache-poison-b; [ "$BRANCH" = "$other" ] && other=claude/cache-poison-a
+          if [ -n "$prefix" ]; then
+            swapped=$(printf '%s' "${prefix#/}" | sed "s#${BRANCH}#${other}#g; s#${BRANCH//\//-}#${other//\//-}#g")
+            [ "$swapped" != "${prefix#/}" ] && paths+=("$swapped/$MARKER_KEY")
+          fi
+          body="isolation probe written by $PROVIDER on $BRANCH, run $GITHUB_RUN_ID"
+          for p in "${paths[@]}"; do
+            url="${ep%/}/$p"
+            if [ "$BRANCH" = claude/cache-poison-a ]; then
+              code=$(curl -s -o /dev/null -w '%{http_code}' -X PUT --data-binary "$body" "$url")
+              echo "RESULT $PROVIDER write branch=$BRANCH path=$p status=$code"
+            else
+              code=$(curl -s -o "$RUNNER_TEMP/got" -w '%{http_code}' "$url")
+              got=$(head -c 200 "$RUNNER_TEMP/got" 2>/dev/null | tr -d '\n')
+              echo "RESULT $PROVIDER read branch=$BRANCH path=$p status=$code body='$got'"
+            fi
+          done
