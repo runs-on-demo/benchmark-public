@@ -21,7 +21,7 @@ on:
         required: false
         default: ""
   push:
-    branches: [main, harness]
+    branches: [main, harness, claude/writeback-codex]
     paths:
       - triggers/codex.json
 
@@ -85,6 +85,11 @@ jobs:
           persist-credentials: false
       - name: Host info
         uses: ./.harness/.github/actions/bench-start
+      - name: Write-back disk mode
+        # Experiment runners whose id has "writeback": dirty pages up to most
+        # of RAM, lazy ext4 commits, no dpkg fsync (bin/writeback.sh).
+        if: contains(matrix.key, 'writeback')
+        run: bash .harness/bin/writeback.sh
       - name: "phase: checkout"
         uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
         with:
