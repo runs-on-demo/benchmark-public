@@ -45,14 +45,23 @@ env:
     ~/.cargo/git/db
 
 jobs:
-  cold:
-    name: ${{ inputs.cold-key }}
-    runs-on: ${{ fromJSON(inputs.cold-label) }}
+  # One job key for both stages, run one after the other: RunsOn's agent
+  # prefetches the sccache keys the previous run of the same job (github.job)
+  # used, as a rerun of a real CI job would.
+  pair:
+    name: ${{ matrix.stage == 'cold' && inputs.cold-key || inputs.warm-key }}
+    strategy:
+      # The warm stage only makes sense after a cold stage that saved its cache.
+      fail-fast: true
+      max-parallel: 1
+      matrix:
+        stage: [cold, warm]
+    runs-on: ${{ fromJSON(matrix.stage == 'cold' && inputs.cold-label || inputs.warm-label) }}
     timeout-minutes: 45
     env:
-      STAGE: cold
-      KEY: ${{ inputs.cold-key }}
-    steps: &pair-steps
+      STAGE: ${{ matrix.stage }}
+      KEY: ${{ matrix.stage == 'cold' && inputs.cold-key || inputs.warm-key }}
+    steps:
       - id: harness
         uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
         with:
@@ -115,7 +124,7 @@ jobs:
         with: &cache-restore
           path: ${{ inputs.variant == 'sccache' && env.CACHE_PATHS_REGISTRY || env.CACHE_PATHS_FULL }}
           key: ${{ inputs.cache-key }}
-          fail-on-cache-miss: ${{ github.job == 'warm' }}
+          fail-on-cache-miss: ${{ matrix.stage == 'warm' }}
       - name: "phase: cache restore"
         id: restore-warp
         if: inputs.cache-action == 'WarpBuilds/cache'
@@ -154,13 +163,13 @@ jobs:
           sccache --show-stats --stats-format json > "$RUNNER_TEMP/bench/sccache.json" || true
           sccache --show-stats || true
       - name: "phase: cache save"
-        if: github.job == 'cold' && inputs.cache-action == 'actions/cache'
+        if: matrix.stage == 'cold' && inputs.cache-action == 'actions/cache'
         uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with: &cache-save
           path: ${{ inputs.variant == 'sccache' && env.CACHE_PATHS_REGISTRY || env.CACHE_PATHS_FULL }}
           key: ${{ inputs.cache-key }}
       - name: "phase: cache save"
-        if: github.job == 'cold' && inputs.cache-action == 'WarpBuilds/cache'
+        if: matrix.stage == 'cold' && inputs.cache-action == 'WarpBuilds/cache'
         uses: WarpBuilds/cache/save@dad44e2487e9dc889ad6e6bd198e77bb2d828eee # v2.0.0
         with: *cache-save
       - name: Metrics
@@ -169,7 +178,7 @@ jobs:
       - name: Delete cache entry
         # GitHub's cache storage is shared by the repository: drop the pair's
         # entry once the warm job has used it.
-        if: always() && github.job == 'warm' && inputs.cache-action == 'actions/cache'
+        if: always() && matrix.stage == 'warm' && inputs.cache-action == 'actions/cache'
         continue-on-error: true
         env:
           GH_TOKEN: ${{ github.token }}
@@ -182,14 +191,3 @@ jobs:
         with:
           key: ${{ env.KEY }}
 
-  warm:
-    needs: cold
-    # A warm job only makes sense after a cold job that saved its cache.
-    if: needs.cold.result == 'success'
-    name: ${{ inputs.warm-key }}
-    runs-on: ${{ fromJSON(inputs.warm-label) }}
-    timeout-minutes: 45
-    env:
-      STAGE: warm
-      KEY: ${{ inputs.warm-key }}
-    steps: *pair-steps
