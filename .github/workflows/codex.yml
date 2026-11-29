@@ -20,6 +20,10 @@ on:
         description: "Runs per runner, at most 5 (empty: 1)"
         required: false
         default: ""
+      variant:
+        description: "Experiment: empty (build then clippy) or parallel (build and clippy at once, separate target dirs)"
+        required: false
+        default: ""
   push:
     branches: [main, harness]
     paths:
@@ -132,8 +136,21 @@ jobs:
       - name: "phase: cargo build"
         # The codex CLI binary, debug profile.
         working-directory: work/codex-rs
-        run: cargo build --bin codex --timings
+        env:
+          VARIANT: ${{ inputs.variant }}
+        run: |
+          if [ "$VARIANT" = parallel ]; then
+            # Experiment: clippy runs at the same time, in its own target dir.
+            cargo build --bin codex --timings & b=$!
+            CARGO_TARGET_DIR=target-clippy cargo clippy --workspace --exclude codex-voice-host --tests --timings & c=$!
+            rb=0; rc=0
+            wait "$b" || rb=$?
+            wait "$c" || rc=$?
+            exit $(( rb | rc ))
+          fi
+          cargo build --bin codex --timings
       - name: "phase: cargo clippy"
+        if: inputs.variant != 'parallel'
         # The whole workspace with its tests, as Codex's Linux CI lints it, but
         # lints stay warnings (the time is the point, not the verdict), and
         # codex-voice-host is left out: it needs GStreamer 1.28, newer than
@@ -154,7 +171,7 @@ jobs:
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
           name: cargo-timings-${{ matrix.key }}
-          path: work/codex-rs/target/cargo-timings/cargo-timing-*.html
+          path: work/codex-rs/target*/cargo-timings/cargo-timing-*.html
           if-no-files-found: ignore
       - name: Upload
         if: always() && steps.harness.outcome == 'success'
