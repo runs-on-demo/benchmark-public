@@ -132,14 +132,14 @@ jobs:
       - name: "phase: cargo build"
         # The codex CLI binary, debug profile.
         working-directory: work/codex-rs
-        run: cargo build --bin codex
+        run: cargo build --bin codex --timings
       - name: "phase: cargo clippy"
         # The whole workspace with its tests, as Codex's Linux CI lints it, but
         # lints stay warnings (the time is the point, not the verdict), and
         # codex-voice-host is left out: it needs GStreamer 1.28, newer than
         # Ubuntu 24.04's.
         working-directory: work/codex-rs
-        run: cargo clippy --workspace --exclude codex-voice-host --tests
+        run: cargo clippy --workspace --exclude codex-voice-host --tests --timings
       - name: Diagnostics
         if: always() && steps.harness.outcome == 'success'
         working-directory: work
@@ -148,6 +148,14 @@ jobs:
           free -m || true
           du -sh codex-rs/target 2>/dev/null || true
           du -sh ~/.cargo 2>/dev/null || true
+      - name: Cargo timings
+        # Experiment only: cargo's --timings reports (units, concurrency, CPU use over time).
+        if: always() && steps.harness.outcome == 'success'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: cargo-timings-${{ matrix.key }}
+          path: work/codex-rs/target/cargo-timings/cargo-timing-*.html
+          if-no-files-found: ignore
       - name: Upload
         if: always() && steps.harness.outcome == 'success'
         uses: ./.harness/.github/actions/bench-finish
