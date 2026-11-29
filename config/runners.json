@@ -1,5 +1,5 @@
 {
-  "$comment": "Every runner the suites can target. `label` is the runs-on value; {run_id} and {run_attempt} are substituted at plan time, and bin/plan.py gives every RunsOn job its own `runs-on=` value (<run id>-<runner id>-<iteration>), RunsOn's matrix-jobs guideline, so GitHub can't hand one job's runner to a sibling. `suites` lists the suites a runner joins by default. Shapes are what the label advertises; the host-info step records what the job actually got. `suiteLabel` appends suite-specific settings (e.g. a bigger root volume for the docker and codex suites) to the label. `cacheActions` lists the cache actions the cache suite measures on that runner: actions/cache, plus the provider's own action where it has one. `suiteNotes` explains a known per-suite outcome (e.g. why a machine fails a suite), shown next to the result. A `label` may be a list when a runner needs several labels. Runners from 2 to 12 vCPU join every race suite (rust, node, docker, hardware, cache, burst); codex runs only one 4 vCPU runner per provider and architecture (plus the Ubicloud and Sengi premium tiers), since a cold Codex build takes 15 to 40 minutes; the 16 vCPU EC2 types join only ec2-storage. The ec2-<instance type> runners (one per EC2 type of the CPU sweep, at the size it has always been measured at) join only ec2-cpu, never a race suite. The cpu-daily suite (PassMark only, every day) runs every 2 vCPU runner plus the few runners at other sizes whose label continues a line of runs-on.com's CPU history: CodeBuild medium and large, GitHub's standard x64 runner and StarSling's default label. The burst runs in shards of one runner per provider (a provider's x64 and arm64 runners never share a shard: some providers cap concurrency per account), one shard after another. RunsOn labels run on spot, RunsOn's default capacity, with retry=false: a spot interruption is not retried, so it shows as a failure (reason \"spot interruption\" when RunsOn's job summary says the instance was interrupted). suiteSkips.<suite>: why a runner is deliberately not in a suite (e.g. Docker at 8 GB or less), shown by the site instead of a failure. paused/pausedSuites: a runner taken out of every suite until its label can run from this repository; restore pausedSuites into suites to resume.",
+  "$comment": "Every runner the suites can target. `label` is the runs-on value; {run_id} and {run_attempt} are substituted at plan time, and bin/plan.py gives every RunsOn job its own `runs-on=` value (<run id>-<runner id>-<iteration>), RunsOn's matrix-jobs guideline, so GitHub can't hand one job's runner to a sibling. `suites` lists the suites a runner joins by default. Shapes are what the label advertises; the host-info step records what the job actually got. `suiteLabel` appends suite-specific settings (e.g. a bigger root volume for the docker and codex suites) to the label. `cacheActions` lists the cache actions the cache suite measures on that runner: actions/cache, plus the provider's own action where it has one. `suiteNotes` explains a known per-suite outcome (e.g. why a machine fails a suite), shown next to the result. A `label` may be a list when a runner needs several labels. Runners from 2 to 12 vCPU join every race suite (rust, node, docker, hardware, cache, burst); codex runs one 4 vCPU runner per provider and architecture (plus the Ubicloud and Sengi premium tiers), since a cold Codex build takes 15 to 40 minutes, and RunsOn also at 8 and 16 vCPU (c8a.2xlarge, c8a.4xlarge) for the site's time against cost chart; the 16 vCPU EC2 types join only ec2-storage. The ec2-<instance type> runners (one per EC2 type of the CPU sweep, at the size it has always been measured at) join only ec2-cpu, never a race suite. The cpu-daily suite (PassMark only, every day) runs every 2 vCPU runner plus the few runners at other sizes whose label continues a line of runs-on.com's CPU history: CodeBuild medium and large, GitHub's standard x64 runner and StarSling's default label. The burst runs in shards of one runner per provider (a provider's x64 and arm64 runners never share a shard: some providers cap concurrency per account), one shard after another. RunsOn labels run on spot, RunsOn's default capacity, with retry=false: a spot interruption is not retried, so it shows as a failure (reason \"spot interruption\" when RunsOn's job summary says the instance was interrupted). suiteSkips.<suite>: why a runner is deliberately not in a suite (e.g. Docker at 8 GB or less), shown by the site instead of a failure. paused/pausedSuites: a runner taken out of every suite until its label can run from this repository; restore pausedSuites into suites to resume.",
   "runners": [
     {
       "id": "github-x64",
@@ -1762,22 +1762,6 @@
       }
     },
     {
-      "id": "runson-m8azn-gp3-400-x64",
-      "provider": "RunsOn",
-      "arch": "x64",
-      "vcpu": 4,
-      "ramGiB": 16,
-      "label": "runs-on={run_id},family=m8azn.xlarge,image=ubuntu26-full-x64,ssh=false,retry=false,env=demo,volume=80gb:gp3:400mbs:6000iops",
-      "instanceType": "m8azn.xlarge",
-      "storage": "ebs",
-      "variant": "gp3 400 MiB/s, 6k IOPS",
-      "suites": [],
-      "note": "Same instance as runson-m8azn-x64 with a gp3 root volume at 400 MB/s and 6,000 IOPS.",
-      "cacheActions": [
-        "actions/cache"
-      ]
-    },
-    {
       "id": "runson-c8a-x64-4x8",
       "provider": "RunsOn",
       "arch": "x64",
@@ -1820,6 +1804,7 @@
       "suites": [
         "hardware",
         "rust",
+        "codex",
         "node",
         "docker",
         "cache",
@@ -1844,13 +1829,16 @@
       "label": "runs-on={run_id},family=c8a.4xlarge,image=ubuntu26-full-x64,ssh=false,retry=false,env=demo",
       "instanceType": "c8a.4xlarge",
       "storage": "ebs",
-      "suites": [],
+      "suites": [
+        "codex"
+      ],
       "suiteLabel": {
         "codex": "volume=80gb"
       },
       "cacheActions": [
         "actions/cache"
-      ]
+      ],
+      "note": "AMD EPYC Turin, 2 GB per vCPU; runs the Codex build only, as a bigger RunsOn size."
     },
     {
       "id": "runson-i7i-large",
