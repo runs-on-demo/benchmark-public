@@ -12,6 +12,8 @@ name: Cold/warm pair (experiment)
 #              WebDAV endpoint), key prefix salted per run; only the cargo
 #              registry goes through actions/cache, target/ is rebuilt from
 #              sccache hits.
+# variant writeback: variant "" on a disk tuned to keep writes in RAM
+#              (bin/writeback.sh), the alternative to extras=tmpfs.
 on:
   workflow_call:
     inputs:
@@ -69,6 +71,11 @@ jobs:
           persist-credentials: false
       - name: Host info
         uses: ./.harness/.github/actions/bench-start
+      - name: Write-back disk mode
+        # variant writeback: dirty pages up to most of RAM, lazy ext4 commits,
+        # no dpkg fsync (bin/writeback.sh), instead of a RAM-sized tmpfs.
+        if: inputs.variant == 'writeback'
+        run: bash .harness/bin/writeback.sh
       - name: Magic Cache
         # On RunsOn (extras=s3-cache), actions/cache goes to the S3 bucket in
         # the customer's account.
