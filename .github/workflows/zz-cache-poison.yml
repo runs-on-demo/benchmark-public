@@ -12,7 +12,7 @@ permissions:
   contents: read
 
 env:
-  MARKER_KEY: isolation-probe-20261129/0/0/0/000000000000000000000000000000000000000000000000000000000000poison
+  MARKER_KEY: f/0/0/f00d000000000000000000000000000000000000000000000000000020261129
 
 jobs:
   probe:
@@ -56,7 +56,7 @@ jobs:
           for p in "${paths[@]}"; do
             url="${ep%/}/$p"
             if [ "$BRANCH" = claude/cache-poison-a ]; then
-              code=$(curl -s -o /dev/null -w '%{http_code}' -X PUT --data-binary "$body" "$url")
+              code=$(curl -s -o "$RUNNER_TEMP/put" -w "%{http_code}" -X PUT --data-binary "$body" "$url"); [ "$code" -lt 300 ] || echo "response: $(head -c 300 "$RUNNER_TEMP/put")"
               echo "RESULT $PROVIDER write branch=$BRANCH path=$p status=$code"
             else
               code=$(curl -s -o "$RUNNER_TEMP/got" -w '%{http_code}' "$url")
