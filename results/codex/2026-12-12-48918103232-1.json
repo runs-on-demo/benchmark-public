@@ -1,0 +1,4920 @@
+{
+  "schemaVersion": 1,
+  "suite": "codex",
+  "workload": {
+    "name": "Rust: OpenAI Codex",
+    "description": "Cold build of openai/codex's Rust workspace (codex-rs: 214 crates, about 1,500 dependencies) at rust-v0.172.0, no cache: checkout, apt dependencies, toolchain, cargo fetch (its own phase: crates plus a git fork of rusty_v8, so mostly network), the V8 prebuilt library from Codex's releases, a debug build of the codex binary, and cargo clippy --tests on the whole workspace except codex-voice-host (it needs GStreamer 1.28, newer than Ubuntu 24.04's), lints as warnings. It needs about 11 GB for target/ and 5.4 GB for ~/.cargo: runners with less free disk or 8 GB of RAM without swap fail it. RunsOn runners ask for an 80 GB root volume (volume=80gb), as in the docker suite. It runs on each provider's 4 vCPU runner only, x64 and arm64.",
+    "repository": "https://github.com/openai/codex",
+    "ref": "3d86e43b075adeba2193ec5c22ac92f55afd82e6",
+    "toolchain": "rust 1.99.1",
+    "fetch": "cargo fetch is timed as its own phase, apart from compilation"
+  },
+  "run": {
+    "id": 48918103232,
+    "attempt": 1,
+    "date": "2026-12-12",
+    "startedAt": "2026-12-12T02:16:03Z",
+    "url": "https://github.com/runs-on-demo/benchmark-public/actions/runs/48918103232",
+    "sha": "e6dc1768ce6e3492146910e3d8864e385a18cf3e",
+    "event": "schedule",
+    "repository": "runs-on-demo/benchmark-public"
+  },
+  "selection": {
+    "event": "schedule",
+    "source": "schedule",
+    "origin": {
+      "event": "schedule",
+      "source": "schedule",
+      "runId": 48918103232
+    },
+    "runners": "default",
+    "arch": "all",
+    "iterations": 1,
+    "defaultRunners": 20,
+    "subset": false,
+    "missingDefaultRunners": []
+  },
+  "runners": [
+    {
+      "id": "github-x64",
+      "provider": "GitHub",
+      "arch": "x64",
+      "vcpu": 4,
+      "ramGiB": 16,
+      "label": "ubuntu-24.04",
+      "tier": "standard",
+      "storage": "network",
+      "note": "Standard 4 vCPU runner GitHub gives public repositories."
+    },
+    {
+      "id": "github-arm64",
+      "provider": "GitHub",
+      "arch": "arm64",
+      "vcpu": 4,
+      "ramGiB": 16,
+      "label": "ubuntu-24.04-arm",
+      "tier": "standard",
+      "storage": "network",
+      "note": "Standard 4 vCPU arm64 runner GitHub gives public repositories."
+    },
+    {
+      "id": "runson-m8azn-x64",
+      "provider": "RunsOn",
+      "arch": "x64",
+      "vcpu": 4,
+      "ramGiB": 16,
+      "label": "runs-on={run_id},family=m8azn.xlarge,image=ubuntu26-full-x64,ssh=false,retry=false,env=demo,volume=80gb",
+      "instanceType": "m8azn.xlarge",
+      "storage": "ebs",
+      "note": "Highest single-thread CPU on EC2, root on EBS gp3."
+    },
+    {
+      "id": "runson-m9g-arm64",
+      "provider": "RunsOn",
+      "arch": "arm64",
+      "vcpu": 4,
+      "ramGiB": 16,
+      "label": "runs-on={run_id},family=m9g.xlarge,image=ubuntu26-full-arm64,ssh=false,retry=false,env=demo,volume=80gb",
+      "instanceType": "m9g.xlarge",
+      "storage": "ebs",
+      "note": "Graviton5, root on EBS gp3."
+    },
+    {
+      "id": "blacksmith-x64",
+      "provider": "Blacksmith",
+      "arch": "x64",
+      "vcpu": 4,
+      "ramGiB": 16,
+      "label": "blacksmith-4vcpu-ubuntu-2404",
+      "variant": "4 vCPU"
+    },
+    {
+      "id": "blacksmith-arm64",
+      "provider": "Blacksmith",
+      "arch": "arm64",
+      "vcpu": 4,
+      "ramGiB": 16,
+      "label": "blacksmith-4vcpu-ubuntu-2404-arm",
+      "variant": "4 vCPU"
+    },
+    {
+      "id": "namespace-x64",
+      "provider": "Namespace",
+      "arch": "x64",
+      "vcpu": 4,
+      "ramGiB": 16,
+      "label": "nscloud-ubuntu-24.04-amd64-4x16",
+      "variant": "4x16",
+      "suiteNotes": {
+        "burst": "Jobs started in waves as earlier ones finished: the plan this benchmark account is on caps how many run at once, so this queue measures that cap, not how fast the platform scales."
+      }
+    },
+    {
+      "id": "namespace-arm64",
+      "provider": "Namespace",
+      "arch": "arm64",
+      "vcpu": 4,
+      "ramGiB": 16,
+      "label": "nscloud-ubuntu-24.04-arm64-4x16",
+      "variant": "4x16",
+      "suiteNotes": {
+        "burst": "Jobs started in waves as earlier ones finished: the plan this benchmark account is on caps how many run at once, so this queue measures that cap, not how fast the platform scales."
+      }
+    },
+    {
+      "id": "warpbuild-x64",
+      "provider": "Warpbuild",
+      "arch": "x64",
+      "vcpu": 4,
+      "ramGiB": 16,
+      "label": "warp-ubuntu-2404-x64-4x",
+      "variant": "4x"
+    },
+    {
+      "id": "warpbuild-arm64",
+      "provider": "Warpbuild",
+      "arch": "arm64",
+      "vcpu": 4,
+      "ramGiB": 16,
+      "label": "warp-ubuntu-2404-arm64-4x",
+      "variant": "4x"
+    },
+    {
+      "id": "ubicloud-x64",
+      "provider": "Ubicloud",
+      "arch": "x64",
+      "vcpu": 4,
+      "ramGiB": 16,
+      "label": "ubicloud-standard-4-ubuntu-2404",
+      "tier": "standard",
+      "variant": "standard 4"
+    },
+    {
+      "id": "ubicloud-premium-x64",
+      "provider": "Ubicloud",
+      "arch": "x64",
+      "vcpu": 4,
+      "ramGiB": 16,
+      "label": "ubicloud-premium-4-ubuntu-2404",
+      "tier": "premium",
+      "variant": "premium 4"
+    },
+    {
+      "id": "ubicloud-arm64",
+      "provider": "Ubicloud",
+      "arch": "arm64",
+      "vcpu": 4,
+      "ramGiB": 16,
+      "label": "ubicloud-standard-4-arm-ubuntu-2404",
+      "tier": "standard",
+      "variant": "standard 4"
+    },
+    {
+      "id": "avrea-x64",
+      "provider": "Avrea",
+      "arch": "x64",
+      "vcpu": 4,
+      "ramGiB": 16,
+      "label": "avrea-ubuntu-24.04-4-vcpu",
+      "variant": "4 vCPU"
+    },
+    {
+      "id": "avrea-arm64",
+      "provider": "Avrea",
+      "arch": "arm64",
+      "vcpu": 4,
+      "ramGiB": 16,
+      "label": "avrea-ubuntu-24.04-arm-4-vcpu",
+      "variant": "4 vCPU"
+    },
+    {
+      "id": "starsling-x64",
+      "provider": "StarSling",
+      "arch": "x64",
+      "vcpu": 4,
+      "ramGiB": 16,
+      "label": "starsling-ubuntu-24.04",
+      "note": "The default StarSling label is a 4 vCPU runner.",
+      "variant": "4 vCPU"
+    },
+    {
+      "id": "sengi-x64",
+      "provider": "Sengi",
+      "arch": "x64",
+      "vcpu": 4,
+      "ramGiB": 16,
+      "label": "sengi-basic-4-ubuntu-2404",
+      "tier": "basic",
+      "variant": "basic 4"
+    },
+    {
+      "id": "sengi-premium-x64",
+      "provider": "Sengi",
+      "arch": "x64",
+      "vcpu": 4,
+      "ramGiB": 16,
+      "label": "sengi-premium-4-ubuntu-2404",
+      "tier": "premium",
+      "variant": "premium 4"
+    },
+    {
+      "id": "codebuild-x64",
+      "provider": "AWS CodeBuild",
+      "arch": "x64",
+      "vcpu": 4,
+      "ramGiB": 8,
+      "label": "codebuild-benchmark-public-{run_id}-{run_attempt}-ubuntu-8.0-medium",
+      "note": "BUILD_GENERAL1_MEDIUM: 4 vCPU / 8 GB.",
+      "variant": "medium",
+      "suiteNotes": {
+        "node": "8 GB is not enough for the opencode typecheck, even with turbo limited to 4 tasks: TypeScript processes are killed out of memory (exit 137). 16 GB passes."
+      },
+      "suiteSkips": {
+        "docker": "Not run: the PostHog Docker build needs more than 8 GB of memory; it ran out of memory on 8 GB runners."
+      }
+    },
+    {
+      "id": "boat-x64",
+      "provider": "boat",
+      "arch": "x64",
+      "vcpu": 4,
+      "ramGiB": 8,
+      "label": "boat",
+      "note": "boat's default size: 4 vCPU / 8 GB, plus 5 GB of swap.",
+      "variant": "default",
+      "suiteSkips": {
+        "docker": "Not run: the PostHog Docker build needs more than 8 GB of memory; it ran out of memory on 8 GB runners."
+      }
+    }
+  ],
+  "results": [
+    {
+      "key": "github-x64--1",
+      "runnerId": "github-x64",
+      "provider": "GitHub",
+      "arch": "x64",
+      "iteration": 1,
+      "status": "success",
+      "failedAt": null,
+      "queueSeconds": 3,
+      "jobSeconds": 1656,
+      "workloadSeconds": 1639,
+      "createdAt": "2026-12-12T02:16:14Z",
+      "startedAt": "2026-12-12T02:16:17Z",
+      "phases": [
+        {
+          "name": "checkout",
+          "seconds": 4,
+          "status": "success"
+        },
+        {
+          "name": "system packages",
+          "seconds": 12,
+          "status": "success"
+        },
+        {
+          "name": "toolchain",
+          "seconds": 10,
+          "status": "success"
+        },
+        {
+          "name": "cargo fetch",
+          "seconds": 523,
+          "status": "success"
+        },
+        {
+          "name": "rusty_v8 prebuilt",
+          "seconds": 1,
+          "status": "success"
+        },
+        {
+          "name": "cargo build",
+          "seconds": 539,
+          "status": "success"
+        },
+        {
+          "name": "cargo clippy",
+          "seconds": 550,
+          "status": "success"
+        }
+      ],
+      "runnerName": "GitHub Actions 1000029058",
+      "runnerGroup": "GitHub Actions",
+      "jobUrl": "https://github.com/runs-on-demo/benchmark-public/actions/runs/48918103232/job/150450172112",
+      "host": {
+        "collectedAt": "2026-12-12T02:16:23+00:00",
+        "arch": "x86_64",
+        "kernel": "7.0.0-1020-azure",
+        "os": "Ubuntu 24.04.5 LTS",
+        "cpu": {
+          "model": "AMD EPYC 7763 64-Core Processor",
+          "vendor": "AuthenticAMD",
+          "logicalCpus": 4,
+          "threadsPerCore": 2,
+          "maxMHz": null,
+          "virtualization": "microsoft",
+          "hypervisor": "Microsoft"
+        },
+        "memoryGiB": 15.61,
+        "memory": {
+          "swapGiB": 3.0,
+          "availableGiB": 14.74,
+          "swapDevices": [
+            {
+              "kind": "file",
+              "sizeGiB": 3.0
+            }
+          ],
+          "overcommit": 0,
+          "swappiness": 60
+        },
+        "manufacturer": "Microsoft Corporation",
+        "product": "Virtual Machine",
+        "storage": {
+          "workspace": {
+            "path": "/home/runner/work/benchmark-public/benchmark-public",
+            "source": "/dev/sda1",
+            "target": "/",
+            "fstype": "ext4",
+            "options": "rw,relatime,discard,journal_async_commit,nobarrier,errors=remount-ro,commit=30,data=writeback",
+            "sizeGiB": 144.3,
+            "freeGiB": 84.4
+          },
+          "tmp": {
+            "path": "/tmp",
+            "source": "/dev/sda1",
+            "target": "/",
+            "fstype": "ext4",
+            "options": "rw,relatime,discard,journal_async_commit,nobarrier,errors=remount-ro,commit=30,data=writeback",
+            "sizeGiB": 144.3,
+            "freeGiB": 84.4
+          },
+          "root": {
+            "path": "/",
+            "source": "/dev/sda1",
+            "target": "/",
+            "fstype": "ext4",
+            "options": "rw,relatime,discard,journal_async_commit,nobarrier,errors=remount-ro,commit=30,data=writeback",
+            "sizeGiB": 144.3,
+            "freeGiB": 84.4
+          },
+          "docker": {
+            "path": "/var/lib/docker",
+            "source": "/dev/sda1",
+            "target": "/",
+            "fstype": "ext4",
+            "options": "rw,relatime,discard,journal_async_commit,nobarrier,errors=remount-ro,commit=30,data=writeback",
+            "sizeGiB": 144.3,
+            "freeGiB": 84.4
+          },
+          "dockerDriver": "overlay2",
+          "devices": [
+            {
+              "name": "sda",
+              "type": "disk",
+              "sizeGiB": 150.0,
+              "model": "Virtual Disk",
+              "rotational": true,
+              "transport": null,
+              "fstype": null,
+              "mountpoint": null,
+              "children": [
+                {
+                  "name": "sda1",
+                  "type": "part",
+                  "sizeGiB": 149.0,
+                  "model": null,
+                  "rotational": true,
+                  "transport": null,
+                  "fstype": "ext4",
+                  "mountpoint": "/"
+                },
+                {
+                  "name": "sda14",
+                  "type": "part",
+                  "sizeGiB": 0.0,
+                  "model": null,
+                  "rotational": true,
+                  "transport": null,
+                  "fstype": null,
+                  "mountpoint": null
+                },
+                {
+                  "name": "sda15",
+                  "type": "part",
+                  "sizeGiB": 0.1,
+                  "model": null,
+                  "rotational": true,
+                  "transport": null,
+                  "fstype": "vfat",
+                  "mountpoint": "/boot/efi"
+                },
+                {
+                  "name": "sda16",
+                  "type": "part",
+                  "sizeGiB": 0.9,
+                  "model": null,
+                  "rotational": true,
+                  "transport": null,
+                  "fstype": "ext4",
+                  "mountpoint": "/boot"
+                }
+              ]
+            }
+          ]
+        },
+        "ec2": null,
+        "runsOn": null,
+        "network": {
+          "org": "AS8075 Microsoft Corporation",
+          "city": "Moses Lake",
+          "region": "Washington",
+          "country": "US"
+        },
+        "runner": {
+          "name": "GitHub Actions 1000029058",
+          "environment": "github-hosted",
+          "imageOS": "ubuntu24",
+          "imageVersion": "20261129.29.1"
+        }
+      }
+    },
+    {
+      "key": "github-arm64--1",
+      "runnerId": "github-arm64",
+      "provider": "GitHub",
+      "arch": "arm64",
+      "iteration": 1,
+      "status": "success",
+      "failedAt": null,
+      "queueSeconds": 5,
+      "jobSeconds": 1977,
+      "workloadSeconds": 1965,
+      "createdAt": "2026-12-12T02:16:14Z",
+      "startedAt": "2026-12-12T02:16:19Z",
+      "phases": [
+        {
+          "name": "checkout",
+          "seconds": 4,
+          "status": "success"
+        },
+        {
+          "name": "system packages",
+          "seconds": 15,
+          "status": "success"
+        },
+        {
+          "name": "toolchain",
+          "seconds": 8,
+          "status": "success"
+        },
+        {
+          "name": "cargo fetch",
+          "seconds": 431,
+          "status": "success"
+        },
+        {
+          "name": "rusty_v8 prebuilt",
+          "seconds": 1,
+          "status": "success"
+        },
+        {
+          "name": "cargo build",
+          "seconds": 1088,
+          "status": "success"
+        },
+        {
+          "name": "cargo clippy",
+          "seconds": 418,
+          "status": "success"
+        }
+      ],
+      "runnerName": "GitHub Actions 1000029059",
+      "runnerGroup": "GitHub Actions",
+      "jobUrl": "https://github.com/runs-on-demo/benchmark-public/actions/runs/48918103232/job/150450172170",
+      "host": {
+        "collectedAt": "2026-12-12T02:16:24+00:00",
+        "arch": "aarch64",
+        "kernel": "7.0.0-1020-azure",
+        "os": "Ubuntu 24.04.5 LTS",
+        "cpu": {
+          "model": "Neoverse-N2",
+          "vendor": "ARM",
+          "logicalCpus": 4,
+          "threadsPerCore": 1,
+          "maxMHz": null,
+          "virtualization": "microsoft",
+          "hypervisor": null
+        },
+        "memoryGiB": 15.57,
+        "memory": {
+          "swapGiB": 3.0,
+          "availableGiB": 14.41,
+          "swapDevices": [
+            {
+              "kind": "file",
+              "sizeGiB": 3.0
+            }
+          ],
+          "overcommit": 0,
+          "swappiness": 60
+        },
+        "manufacturer": "Microsoft Corporation",
+        "product": "Virtual Machine",
+        "storage": {
+          "workspace": {
+            "path": "/home/runner/work/benchmark-public/benchmark-public",
+            "source": "/dev/sda1",
+            "target": "/",
+            "fstype": "ext4",
+            "options": "rw,relatime,discard,journal_async_commit,nobarrier,errors=remount-ro,commit=30,data=writeback",
+            "sizeGiB": 144.3,
+            "freeGiB": 105.4
+          },
+          "tmp": {
+            "path": "/tmp",
+            "source": "/dev/sda1",
+            "target": "/",
+            "fstype": "ext4",
+            "options": "rw,relatime,discard,journal_async_commit,nobarrier,errors=remount-ro,commit=30,data=writeback",
+            "sizeGiB": 144.3,
+            "freeGiB": 105.4
+          },
+          "root": {
+            "path": "/",
+            "source": "/dev/sda1",
+            "target": "/",
+            "fstype": "ext4",
+            "options": "rw,relatime,discard,journal_async_commit,nobarrier,errors=remount-ro,commit=30,data=writeback",
+            "sizeGiB": 144.3,
+            "freeGiB": 105.4
+          },
+          "docker": {
+            "path": "/var/lib/docker",
+            "source": "/dev/sda1",
+            "target": "/",
+            "fstype": "ext4",
+            "options": "rw,relatime,discard,journal_async_commit,nobarrier,errors=remount-ro,commit=30,data=writeback",
+            "sizeGiB": 144.3,
+            "freeGiB": 105.4
+          },
+          "dockerDriver": "overlay2",
+          "devices": [
+            {
+              "name": "sda",
+              "type": "disk",
+              "sizeGiB": 150.0,
+              "model": "Virtual Disk",
+              "rotational": true,
+              "transport": null,
+              "fstype": null,
+              "mountpoint": null,
+              "children": [
+                {
+                  "name": "sda1",
+                  "type": "part",
+                  "sizeGiB": 149.0,
+                  "model": null,
+                  "rotational": true,
+                  "transport": null,
+                  "fstype": "ext4",
+                  "mountpoint": "/"
+                },
+                {
+                  "name": "sda15",
+                  "type": "part",
+                  "sizeGiB": 0.1,
+                  "model": null,
+                  "rotational": true,
+                  "transport": null,
+                  "fstype": "vfat",
+                  "mountpoint": "/boot/efi"
+                },
+                {
+                  "name": "sda16",
+                  "type": "part",
+                  "sizeGiB": 0.9,
+                  "model": null,
+                  "rotational": true,
+                  "transport": null,
+                  "fstype": "ext4",
+                  "mountpoint": "/boot"
+                }
+              ]
+            }
+          ]
+        },
+        "ec2": null,
+        "runsOn": null,
+        "network": {
+          "org": "AS8075 Microsoft Corporation",
+          "city": "Boydton",
+          "region": "Virginia",
+          "country": "US"
+        },
+        "runner": {
+          "name": "GitHub Actions 1000029059",
+          "environment": "github-hosted",
+          "imageOS": "ubuntu24-arm64",
+          "imageVersion": "20261207.207.1"
+        }
+      }
+    },
+    {
+      "key": "runson-m8azn-x64--1",
+      "runnerId": "runson-m8azn-x64",
+      "provider": "RunsOn",
+      "arch": "x64",
+      "iteration": 1,
+      "status": "success",
+      "failedAt": null,
+      "queueSeconds": 14,
+      "jobSeconds": 842,
+      "workloadSeconds": 813,
+      "createdAt": "2026-12-12T02:16:14Z",
+      "startedAt": "2026-12-12T02:16:28Z",
+      "phases": [
+        {
+          "name": "checkout",
+          "seconds": 1,
+          "status": "success"
+        },
+        {
+          "name": "system packages",
+          "seconds": 7,
+          "status": "success"
+        },
+        {
+          "name": "toolchain",
+          "seconds": 7,
+          "status": "success"
+        },
+        {
+          "name": "cargo fetch",
+          "seconds": 297,
+          "status": "success"
+        },
+        {
+          "name": "rusty_v8 prebuilt",
+          "seconds": 1,
+          "status": "success"
+        },
+        {
+          "name": "cargo build",
+          "seconds": 245,
+          "status": "success"
+        },
+        {
+          "name": "cargo clippy",
+          "seconds": 255,
+          "status": "success"
+        }
+      ],
+      "runnerName": "runs-on--i-0d14f45fdb8adc280--9f24cb42-3",
+      "runnerGroup": "Default",
+      "jobUrl": "https://github.com/runs-on-demo/benchmark-public/actions/runs/48918103232/job/150450172149",
+      "host": {
+        "collectedAt": "2026-12-12T02:16:39+00:00",
+        "arch": "x86_64",
+        "kernel": "7.0.0-1018-aws",
+        "os": "Ubuntu 26.04.1 LTS",
+        "cpu": {
+          "model": "AMD EPYC 9R05",
+          "vendor": "AuthenticAMD",
+          "logicalCpus": 4,
+          "threadsPerCore": 1,
+          "maxMHz": null,
+          "virtualization": "amazon",
+          "hypervisor": "KVM"
+        },
+        "memoryGiB": 15.29,
+        "memory": {
+          "swapGiB": 15.29,
+          "availableGiB": 14.24,
+          "swapDevices": [
+            {
+              "kind": "zram",
+              "sizeGiB": 15.29
+            }
+          ],
+          "overcommit": 0,
+          "swappiness": 100,
+          "zram": [
+            "zram0"
+          ]
+        },
+        "manufacturer": "Amazon EC2",
+        "product": "m8azn.xlarge",
+        "storage": {
+          "workspace": {
+            "path": "/home/runner/work/benchmark-public/benchmark-public",
+            "source": "/dev/nvme0n1p1",
+            "target": "/",
+            "fstype": "ext4",
+            "options": "rw,relatime,discard,journal_async_commit,nobarrier,errors=remount-ro,commit=30,data=writeback",
+            "sizeGiB": 76.4,
+            "freeGiB": 59.8
+          },
+          "tmp": {
+            "path": "/tmp",
+            "source": "/dev/nvme0n1p1",
+            "target": "/",
+            "fstype": "ext4",
+            "options": "rw,relatime,discard,journal_async_commit,nobarrier,errors=remount-ro,commit=30,data=writeback",
+            "sizeGiB": 76.4,
+            "freeGiB": 59.8
+          },
+          "root": {
+            "path": "/",
+            "source": "/dev/nvme0n1p1",
+            "target": "/",
+            "fstype": "ext4",
+            "options": "rw,relatime,discard,journal_async_commit,nobarrier,errors=remount-ro,commit=30,data=writeback",
+            "sizeGiB": 76.4,
+            "freeGiB": 59.8
+          },
+          "docker": {
+            "path": "/var/lib/docker",
+            "source": "/dev/nvme0n1p1",
+            "target": "/",
+            "fstype": "ext4",
+            "options": "rw,relatime,discard,journal_async_commit,nobarrier,errors=remount-ro,commit=30,data=writeback",
+            "sizeGiB": 76.4,
+            "freeGiB": 59.8
+          },
+          "dockerDriver": "overlayfs",
+          "devices": [
+            {
+              "name": "zram0",
+              "type": "disk",
+              "sizeGiB": 15.3,
+              "model": null,
+              "rotational": false,
+              "transport": null,
+              "fstype": "swap",
+              "mountpoint": "[SWAP]"
+            },
+            {
+              "name": "nvme0n1",
+              "type": "disk",
+              "sizeGiB": 80.0,
+              "model": "Amazon Elastic Block Store",
+              "rotational": false,
+              "transport": "nvme",
+              "fstype": null,
+              "mountpoint": null,
+              "children": [
+                {
+                  "name": "nvme0n1p1",
+                  "type": "part",
+                  "sizeGiB": 78.9,
+                  "model": null,
+                  "rotational": false,
+                  "transport": "nvme",
+                  "fstype": "ext4",
+                  "mountpoint": "/"
+                },
+                {
+                  "name": "nvme0n1p13",
+                  "type": "part",
+                  "sizeGiB": 1.0,
+                  "model": null,
+                  "rotational": false,
+                  "transport": "nvme",
+                  "fstype": "ext4",
+                  "mountpoint": "/boot"
+                },
+                {
+                  "name": "nvme0n1p14",
+                  "type": "part",
+                  "sizeGiB": 0.0,
+                  "model": null,
+                  "rotational": false,
+                  "transport": "nvme",
+                  "fstype": null,
+                  "mountpoint": null
+                },
+                {
+                  "name": "nvme0n1p15",
+                  "type": "part",
+                  "sizeGiB": 0.1,
+                  "model": null,
+                  "rotational": false,
+                  "transport": "nvme",
+                  "fstype": "vfat",
+                  "mountpoint": "/boot/efi"
+                }
+              ]
+            }
+          ]
+        },
+        "ec2": {
+          "instanceType": "m8azn.xlarge",
+          "lifecycle": "spot",
+          "amiId": "ami-096b8566e889ecf35",
+          "availabilityZone": "us-east-1a",
+          "region": "us-east-1"
+        },
+        "runsOn": {
+          "version": "v3.8.0",
+          "stackName": "runs-on-demo-v3",
+          "amiId": "ami-096b8566e889ecf35",
+          "instanceType": "m8azn.xlarge",
+          "lifecycle": "spot",
+          "region": "us-east-1",
+          "availabilityZone": "us-east-1a",
+          "agentArch": "x64"
+        },
+        "network": {
+          "org": "AS14618 Amazon.com, Inc.",
+          "city": "Ashburn",
+          "region": "Virginia",
+          "country": "US"
+        },
+        "runner": {
+          "name": "runs-on--i-0d14f45fdb8adc280--9f24cb42-3",
+          "environment": "self-hosted",
+          "imageOS": "ubuntu26",
+          "imageVersion": "20261204135205"
+        }
+      },
+      "cost": {
+        "usd": 0.045699,
+        "ec2Usd": 0.037959,
+        "ebsUsd": 0.00774,
+        "lifecycle": "spot",
+        "interrupted": false,
+        "source": "runs-on-control-plane",
+        "billedSeconds": 854.6,
+        "ec2HourlyUsd": 0.1599,
+        "ebsHourlyUsd": 0.032603
+      }
+    },
+    {
+      "key": "runson-m9g-arm64--1",
+      "runnerId": "runson-m9g-arm64",
+      "provider": "RunsOn",
+      "arch": "arm64",
+      "iteration": 1,
+      "status": "success",
+      "failedAt": null,
+      "queueSeconds": 15,
+      "jobSeconds": 1176,
+      "workloadSeconds": 1154,
+      "createdAt": "2026-12-12T02:16:14Z",
+      "startedAt": "2026-12-12T02:16:29Z",
+      "phases": [
+        {
+          "name": "checkout",
+          "seconds": 2,
+          "status": "success"
+        },
+        {
+          "name": "system packages",
+          "seconds": 7,
+          "status": "success"
+        },
+        {
+          "name": "toolchain",
+          "seconds": 27,
+          "status": "success"
+        },
+        {
+          "name": "cargo fetch",
+          "seconds": 351,
+          "status": "success"
+        },
+        {
+          "name": "rusty_v8 prebuilt",
+          "seconds": 1,
+          "status": "success"
+        },
+        {
+          "name": "cargo build",
+          "seconds": 506,
+          "status": "success"
+        },
+        {
+          "name": "cargo clippy",
+          "seconds": 260,
+          "status": "success"
+        }
+      ],
+      "runnerName": "runs-on--i-0455cee3f68efc5da--340f27f7-0",
+      "runnerGroup": "Default",
+      "jobUrl": "https://github.com/runs-on-demo/benchmark-public/actions/runs/48918103232/job/150450172239",
+      "host": {
+        "collectedAt": "2026-12-12T02:16:36+00:00",
+        "arch": "aarch64",
+        "kernel": "7.0.0-1018-aws",
+        "os": "Ubuntu 26.04.1 LTS",
+        "cpu": {
+          "model": "Neoverse-V3",
+          "vendor": "ARM",
+          "logicalCpus": 4,
+          "threadsPerCore": 1,
+          "maxMHz": null,
+          "virtualization": "amazon",
+          "hypervisor": null
+        },
+        "memoryGiB": 15.27,
+        "memory": {
+          "swapGiB": 15.27,
+          "availableGiB": 14.12,
+          "swapDevices": [
+            {
+              "kind": "zram",
+              "sizeGiB": 15.27
+            }
+          ],
+          "overcommit": 0,
+          "swappiness": 100,
+          "zram": [
+            "zram0"
+          ]
+        },
+        "manufacturer": "Amazon EC2",
+        "product": "m9g.xlarge",
+        "storage": {
+          "workspace": {
+            "path": "/home/runner/work/benchmark-public/benchmark-public",
+            "source": "/dev/nvme0n1p1",
+            "target": "/",
+            "fstype": "ext4",
+            "options": "rw,relatime,discard,journal_async_commit,nobarrier,errors=remount-ro,commit=30,data=writeback",
+            "sizeGiB": 76.4,
+            "freeGiB": 61.0
+          },
+          "tmp": {
+            "path": "/tmp",
+            "source": "/dev/nvme0n1p1",
+            "target": "/",
+            "fstype": "ext4",
+            "options": "rw,relatime,discard,journal_async_commit,nobarrier,errors=remount-ro,commit=30,data=writeback",
+            "sizeGiB": 76.4,
+            "freeGiB": 61.0
+          },
+          "root": {
+            "path": "/",
+            "source": "/dev/nvme0n1p1",
+            "target": "/",
+            "fstype": "ext4",
+            "options": "rw,relatime,discard,journal_async_commit,nobarrier,errors=remount-ro,commit=30,data=writeback",
+            "sizeGiB": 76.4,
+            "freeGiB": 61.0
+          },
+          "docker": {
+            "path": "/var/lib/docker",
+            "source": "/dev/nvme0n1p1",
+            "target": "/",
+            "fstype": "ext4",
+            "options": "rw,relatime,discard,journal_async_commit,nobarrier,errors=remount-ro,commit=30,data=writeback",
+            "sizeGiB": 76.4,
+            "freeGiB": 61.0
+          },
+          "dockerDriver": "overlayfs",
+          "devices": [
+            {
+              "name": "zram0",
+              "type": "disk",
+              "sizeGiB": 15.3,
+              "model": null,
+              "rotational": false,
+              "transport": null,
+              "fstype": "swap",
+              "mountpoint": "[SWAP]"
+            },
+            {
+              "name": "nvme0n1",
+              "type": "disk",
+              "sizeGiB": 80.0,
+              "model": "Amazon Elastic Block Store",
+              "rotational": false,
+              "transport": "nvme",
+              "fstype": null,
+              "mountpoint": null,
+              "children": [
+                {
+                  "name": "nvme0n1p1",
+                  "type": "part",
+                  "sizeGiB": 79.0,
+                  "model": null,
+                  "rotational": false,
+                  "transport": "nvme",
+                  "fstype": "ext4",
+                  "mountpoint": "/"
+                },
+                {
+                  "name": "nvme0n1p13",
+                  "type": "part",
+                  "sizeGiB": 0.9,
+                  "model": null,
+                  "rotational": false,
+                  "transport": "nvme",
+                  "fstype": "ext4",
+                  "mountpoint": "/boot"
+                },
+                {
+                  "name": "nvme0n1p15",
+                  "type": "part",
+                  "sizeGiB": 0.1,
+                  "model": null,
+                  "rotational": false,
+                  "transport": "nvme",
+                  "fstype": "vfat",
+                  "mountpoint": "/boot/efi"
+                }
+              ]
+            }
+          ]
+        },
+        "ec2": {
+          "instanceType": "m9g.xlarge",
+          "lifecycle": "spot",
+          "amiId": "ami-09ffcd8dddfc233c7",
+          "availabilityZone": "us-east-1c",
+          "region": "us-east-1"
+        },
+        "runsOn": {
+          "version": "v3.8.0",
+          "stackName": "runs-on-demo-v3",
+          "amiId": "ami-09ffcd8dddfc233c7",
+          "instanceType": "m9g.xlarge",
+          "lifecycle": "spot",
+          "region": "us-east-1",
+          "availabilityZone": "us-east-1c",
+          "agentArch": "arm64"
+        },
+        "network": {
+          "org": "AS14618 Amazon.com, Inc.",
+          "city": "Ashburn",
+          "region": "Virginia",
+          "country": "US"
+        },
+        "runner": {
+          "name": "runs-on--i-0455cee3f68efc5da--340f27f7-0",
+          "environment": "self-hosted",
+          "imageOS": "ubuntu26",
+          "imageVersion": "20261204135209"
+        }
+      },
+      "cost": {
+        "usd": 0.041493,
+        "ec2Usd": 0.030731,
+        "ebsUsd": 0.010762,
+        "lifecycle": "spot",
+        "interrupted": false,
+        "source": "runs-on-control-plane",
+        "billedSeconds": 1188.3,
+        "ec2HourlyUsd": 0.0931,
+        "ebsHourlyUsd": 0.032603
+      }
+    },
+    {
+      "key": "blacksmith-x64--1",
+      "runnerId": "blacksmith-x64",
+      "provider": "Blacksmith",
+      "arch": "x64",
+      "iteration": 1,
+      "status": "success",
+      "failedAt": null,
+      "queueSeconds": 7,
+      "jobSeconds": 938,
+      "workloadSeconds": 927,
+      "createdAt": "2026-12-12T02:16:14Z",
+      "startedAt": "2026-12-12T02:16:21Z",
+      "phases": [
+        {
+          "name": "checkout",
+          "seconds": 3,
+          "status": "success"
+        },
+        {
+          "name": "system packages",
+          "seconds": 24,
+          "status": "success"
+        },
+        {
+          "name": "toolchain",
+          "seconds": 7,
+          "status": "success"
+        },
+        {
+          "name": "cargo fetch",
+          "seconds": 316,
+          "status": "success"
+        },
+        {
+          "name": "rusty_v8 prebuilt",
+          "seconds": 1,
+          "status": "success"
+        },
+        {
+          "name": "cargo build",
+          "seconds": 321,
+          "status": "success"
+        },
+        {
+          "name": "cargo clippy",
+          "seconds": 255,
+          "status": "success"
+        }
+      ],
+      "runnerName": "blacksmith-4vcpu-ubuntu-2404-wifalzvyesiom25a",
+      "runnerGroup": "blacksmith scale sets - blacksmith-4vcpu-ubuntu-2404",
+      "jobUrl": "https://github.com/runs-on-demo/benchmark-public/actions/runs/48918103232/job/150450172118",
+      "host": {
+        "collectedAt": "2026-12-12T02:16:26+00:00",
+        "arch": "x86_64",
+        "kernel": "6.6.141",
+        "os": "Ubuntu 24.04.4 LTS",
+        "cpu": {
+          "model": "AMD EPYC",
+          "vendor": "AuthenticAMD",
+          "logicalCpus": 4,
+          "threadsPerCore": 1,
+          "maxMHz": null,
+          "virtualization": "kvm",
+          "hypervisor": "KVM"
+        },
+        "memoryGiB": 15.42,
+        "memory": {
+          "swapGiB": 11.0,
+          "availableGiB": 14.76,
+          "swapDevices": [
+            {
+              "kind": "file",
+              "sizeGiB": 11.0
+            }
+          ],
+          "overcommit": 0,
+          "swappiness": 1
+        },
+        "manufacturer": "",
+        "product": "",
+        "storage": {
+          "workspace": {
+            "path": "/home/runner/_work/benchmark-public/benchmark-public",
+            "source": "/dev/vda",
+            "target": "/",
+            "fstype": "ext4",
+            "options": "rw,relatime,journal_async_commit,nobarrier,noinit_itable,data=writeback",
+            "sizeGiB": 149.6,
+            "freeGiB": 81.3
+          },
+          "tmp": {
+            "path": "/tmp",
+            "source": "/dev/vda",
+            "target": "/",
+            "fstype": "ext4",
+            "options": "rw,relatime,journal_async_commit,nobarrier,noinit_itable,data=writeback",
+            "sizeGiB": 149.6,
+            "freeGiB": 81.3
+          },
+          "root": {
+            "path": "/",
+            "source": "/dev/vda",
+            "target": "/",
+            "fstype": "ext4",
+            "options": "rw,relatime,journal_async_commit,nobarrier,noinit_itable,data=writeback",
+            "sizeGiB": 149.6,
+            "freeGiB": 81.3
+          },
+          "docker": {
+            "path": "/var/lib/docker",
+            "source": "/dev/vdb",
+            "target": "/var/lib/docker",
+            "fstype": "ext4",
+            "options": "rw,noatime,noinit_itable",
+            "sizeGiB": 589.5,
+            "freeGiB": 587.7
+          },
+          "dockerDriver": "overlay2",
+          "devices": [
+            {
+              "name": "nbd0",
+              "type": "disk",
+              "sizeGiB": null,
+              "model": null,
+              "rotational": false,
+              "transport": null,
+              "fstype": null,
+              "mountpoint": null
+            },
+            {
+              "name": "nbd1",
+              "type": "disk",
+              "sizeGiB": null,
+              "model": null,
+              "rotational": false,
+              "transport": null,
+              "fstype": null,
+              "mountpoint": null
+            },
+            {
+              "name": "nbd2",
+              "type": "disk",
+              "sizeGiB": null,
+              "model": null,
+              "rotational": false,
+              "transport": null,
+              "fstype": null,
+              "mountpoint": null
+            },
+            {
+              "name": "nbd3",
+              "type": "disk",
+              "sizeGiB": null,
+              "model": null,
+              "rotational": false,
+              "transport": null,
+              "fstype": null,
+              "mountpoint": null
+            },
+            {
+              "name": "nbd4",
+              "type": "disk",
+              "sizeGiB": null,
+              "model": null,
+              "rotational": false,
+              "transport": null,
+              "fstype": null,
+              "mountpoint": null
+            },
+            {
+              "name": "nbd5",
+              "type": "disk",
+              "sizeGiB": null,
+              "model": null,
+              "rotational": false,
+              "transport": null,
+              "fstype": null,
+              "mountpoint": null
+            },
+            {
+              "name": "nbd6",
+              "type": "disk",
+              "sizeGiB": null,
+              "model": null,
+              "rotational": false,
+              "transport": null,
+              "fstype": null,
+              "mountpoint": null
+            },
+            {
+              "name": "nbd7",
+              "type": "disk",
+              "sizeGiB": null,
+              "model": null,
+              "rotational": false,
+              "transport": null,
+              "fstype": null,
+              "mountpoint": null
+            },
+            {
+              "name": "vda",
+              "type": "disk",
+              "sizeGiB": 153.0,
+              "model": null,
+              "rotational": true,
+              "transport": "virtio",
+              "fstype": "ext4",
+              "mountpoint": "/"
+            },
+            {
+              "name": "vdb",
+              "type": "disk",
+              "sizeGiB": 600.0,
+              "model": null,
+              "rotational": true,
+              "transport": "virtio",
+              "fstype": "ext4",
+              "mountpoint": "/var/lib/docker"
+            },
+            {
+              "name": "vdc",
+              "type": "disk",
+              "sizeGiB": null,
+              "model": null,
+              "rotational": true,
+              "transport": "virtio",
+              "fstype": null,
+              "mountpoint": null
+            },
+            {
+              "name": "vdd",
+              "type": "disk",
+              "sizeGiB": null,
+              "model": null,
+              "rotational": true,
+              "transport": "virtio",
+              "fstype": null,
+              "mountpoint": null
+            },
+            {
+              "name": "vde",
+              "type": "disk",
+              "sizeGiB": null,
+              "model": null,
+              "rotational": true,
+              "transport": "virtio",
+              "fstype": null,
+              "mountpoint": null
+            },
+            {
+              "name": "vdf",
+              "type": "disk",
+              "sizeGiB": null,
+              "model": null,
+              "rotational": true,
+              "transport": "virtio",
+              "fstype": null,
+              "mountpoint": null
+            },
+            {
+              "name": "vdg",
+              "type": "disk",
+              "sizeGiB": null,
+              "model": null,
+              "rotational": true,
+              "transport": "virtio",
+              "fstype": null,
+              "mountpoint": null
+            },
+            {
+              "name": "vdh",
+              "type": "disk",
+              "sizeGiB": null,
+              "model": null,
+              "rotational": true,
+              "transport": "virtio",
+              "fstype": null,
+              "mountpoint": null
+            },
+            {
+              "name": "vdi",
+              "type": "disk",
+              "sizeGiB": null,
+              "model": null,
+              "rotational": true,
+              "transport": "virtio",
+              "fstype": null,
+              "mountpoint": null
+            },
+            {
+              "name": "vdj",
+              "type": "disk",
+              "sizeGiB": null,
+              "model": null,
+              "rotational": true,
+              "transport": "virtio",
+              "fstype": null,
+              "mountpoint": null
+            },
+            {
+              "name": "vdk",
+              "type": "disk",
+              "sizeGiB": null,
+              "model": null,
+              "rotational": true,
+              "transport": "virtio",
+              "fstype": null,
+              "mountpoint": null
+            },
+            {
+              "name": "nbd8",
+              "type": "disk",
+              "sizeGiB": null,
+              "model": null,
+              "rotational": false,
+              "transport": null,
+              "fstype": null,
+              "mountpoint": null
+            },
+            {
+              "name": "nbd9",
+              "type": "disk",
+              "sizeGiB": null,
+              "model": null,
+              "rotational": false,
+              "transport": null,
+              "fstype": null,
+              "mountpoint": null
+            },
+            {
+              "name": "nbd10",
+              "type": "disk",
+              "sizeGiB": null,
+              "model": null,
+              "rotational": false,
+              "transport": null,
+              "fstype": null,
+              "mountpoint": null
+            },
+            {
+              "name": "nbd11",
+              "type": "disk",
+              "sizeGiB": null,
+              "model": null,
+              "rotational": false,
+              "transport": null,
+              "fstype": null,
+              "mountpoint": null
+            },
+            {
+              "name": "nbd12",
+              "type": "disk",
+              "sizeGiB": null,
+              "model": null,
+              "rotational": false,
+              "transport": null,
+              "fstype": null,
+              "mountpoint": null
+            },
+            {
+              "name": "nbd13",
+              "type": "disk",
+              "sizeGiB": null,
+              "model": null,
+              "rotational": false,
+              "transport": null,
+              "fstype": null,
+              "mountpoint": null
+            },
+            {
+              "name": "nbd14",
+              "type": "disk",
+              "sizeGiB": null,
+              "model": null,
+              "rotational": false,
+              "transport": null,
+              "fstype": null,
+              "mountpoint": null
+            },
+            {
+              "name": "nbd15",
+              "type": "disk",
+              "sizeGiB": null,
+              "model": null,
+              "rotational": false,
+              "transport": null,
+              "fstype": null,
+              "mountpoint": null
+            }
+          ]
+        },
+        "ec2": null,
+        "runsOn": null,
+        "network": {
+          "org": "AS20454 SECURED SERVERS LLC",
+          "city": "Phoenix",
+          "region": "Arizona",
+          "country": "US"
+        },
+        "runner": {
+          "name": "blacksmith-4vcpu-ubuntu-2404-wifalzvyesiom25a",
+          "environment": "self-hosted",
+          "imageOS": "ubuntu24",
+          "imageVersion": "20260819_203438"
+        }
+      }
+    },
+    {
+      "key": "blacksmith-arm64--1",
+      "runnerId": "blacksmith-arm64",
+      "provider": "Blacksmith",
+      "arch": "arm64",
+      "iteration": 1,
+      "status": "success",
+      "failedAt": null,
+      "queueSeconds": 9,
+      "jobSeconds": 2364,
+      "workloadSeconds": 2349,
+      "createdAt": "2026-12-12T02:16:14Z",
+      "startedAt": "2026-12-12T02:16:23Z",
+      "phases": [
+        {
+          "name": "checkout",
+          "seconds": 3,
+          "status": "success"
+        },
+        {
+          "name": "system packages",
+          "seconds": 9,
+          "status": "success"
+        },
+        {
+          "name": "toolchain",
+          "seconds": 8,
+          "status": "success"
+        },
+        {
+          "name": "cargo fetch",
+          "seconds": 575,
+          "status": "success"
+        },
+        {
+          "name": "rusty_v8 prebuilt",
+          "seconds": 1,
+          "status": "success"
+        },
+        {
+          "name": "cargo build",
+          "seconds": 1235,
+          "status": "success"
+        },
+        {
+          "name": "cargo clippy",
+          "seconds": 518,
+          "status": "success"
+        }
+      ],
+      "runnerName": "blacksmith-4vcpu-ubuntu-2404-arm-dob6n6fo5gwpzewh",
+      "runnerGroup": "blacksmith scale sets - blacksmith-4vcpu-ubuntu-2404-arm",
+      "jobUrl": "https://github.com/runs-on-demo/benchmark-public/actions/runs/48918103232/job/150450172164",
+      "host": {
+        "collectedAt": "2026-12-12T02:16:30+00:00",
+        "arch": "aarch64",
+        "kernel": "6.6.141",
+        "os": "Ubuntu 24.04.4 LTS",
+        "cpu": {
+          "model": "Ampere-1a",
+          "vendor": "Ampere",
+          "logicalCpus": 4,
+          "threadsPerCore": 1,
+          "maxMHz": null,
+          "virtualization": null,
+          "hypervisor": null
+        },
+        "memoryGiB": 11.66,
+        "memory": {
+          "swapGiB": 11.0,
+          "availableGiB": 11.1,
+          "swapDevices": [
+            {
+              "kind": "file",
+              "sizeGiB": 11.0
+            }
+          ],
+          "overcommit": 0,
+          "swappiness": 1
+        },
+        "manufacturer": "",
+        "product": "",
+        "storage": {
+          "workspace": {
+            "path": "/home/runner/_work/benchmark-public/benchmark-public",
+            "source": "/dev/vda",
+            "target": "/",
+            "fstype": "ext4",
+            "options": "rw,relatime,journal_async_commit,nobarrier,noinit_itable,data=writeback",
+            "sizeGiB": 123.5,
+            "freeGiB": 63.5
+          },
+          "tmp": {
+            "path": "/tmp",
+            "source": "/dev/vda",
+            "target": "/",
+            "fstype": "ext4",
+            "options": "rw,relatime,journal_async_commit,nobarrier,noinit_itable,data=writeback",
+            "sizeGiB": 123.5,
+            "freeGiB": 63.5
+          },
+          "root": {
+            "path": "/",
+            "source": "/dev/vda",
+            "target": "/",
+            "fstype": "ext4",
+            "options": "rw,relatime,journal_async_commit,nobarrier,noinit_itable,data=writeback",
+            "sizeGiB": 123.5,
+            "freeGiB": 63.5
+          },
+          "docker": {
+            "path": "/var/lib/docker",
+            "source": "/dev/vdb",
+            "target": "/var/lib/docker",
+            "fstype": "ext4",
+            "options": "rw,noatime,noinit_itable",
+            "sizeGiB": 589.5,
+            "freeGiB": 587.7
+          },
+          "dockerDriver": "overlay2",
+          "devices": [
+            {
+              "name": "nbd0",
+              "type": "disk",
+              "sizeGiB": null,
+              "model": null,
+              "rotational": false,
+              "transport": null,
+              "fstype": null,
+              "mountpoint": null
+            },
+            {
+              "name": "nbd1",
+              "type": "disk",
+              "sizeGiB": null,
+              "model": null,
+              "rotational": false,
+              "transport": null,
+              "fstype": null,
+              "mountpoint": null
+            },
+            {
+              "name": "nbd2",
+              "type": "disk",
+              "sizeGiB": null,
+              "model": null,
+              "rotational": false,
+              "transport": null,
+              "fstype": null,
+              "mountpoint": null
+            },
+            {
+              "name": "nbd3",
+              "type": "disk",
+              "sizeGiB": null,
+              "model": null,
+              "rotational": false,
+              "transport": null,
+              "fstype": null,
+              "mountpoint": null
+            },
+            {
+              "name": "nbd4",
+              "type": "disk",
+              "sizeGiB": null,
+              "model": null,
+              "rotational": false,
+              "transport": null,
+              "fstype": null,
+              "mountpoint": null
+            },
+            {
+              "name": "nbd5",
+              "type": "disk",
+              "sizeGiB": null,
+              "model": null,
+              "rotational": false,
+              "transport": null,
+              "fstype": null,
+              "mountpoint": null
+            },
+            {
+              "name": "nbd6",
+              "type": "disk",
+              "sizeGiB": null,
+              "model": null,
+              "rotational": false,
+              "transport": null,
+              "fstype": null,
+              "mountpoint": null
+            },
+            {
+              "name": "nbd7",
+              "type": "disk",
+              "sizeGiB": null,
+              "model": null,
+              "rotational": false,
+              "transport": null,
+              "fstype": null,
+              "mountpoint": null
+            },
+            {
+              "name": "vda",
+              "type": "disk",
+              "sizeGiB": 126.0,
+              "model": null,
+              "rotational": true,
+              "transport": "virtio",
+              "fstype": "ext4",
+              "mountpoint": "/"
+            },
+            {
+              "name": "vdb",
+              "type": "disk",
+              "sizeGiB": 600.0,
+              "model": null,
+              "rotational": true,
+              "transport": "virtio",
+              "fstype": "ext4",
+              "mountpoint": "/var/lib/docker"
+            },
+            {
+              "name": "vdc",
+              "type": "disk",
+              "sizeGiB": null,
+              "model": null,
+              "rotational": true,
+              "transport": "virtio",
+              "fstype": null,
+              "mountpoint": null
+            },
+            {
+              "name": "vdd",
+              "type": "disk",
+              "sizeGiB": null,
+              "model": null,
+              "rotational": true,
+              "transport": "virtio",
+              "fstype": null,
+              "mountpoint": null
+            },
+            {
+              "name": "vde",
+              "type": "disk",
+              "sizeGiB": null,
+              "model": null,
+              "rotational": true,
+              "transport": "virtio",
+              "fstype": null,
+              "mountpoint": null
+            },
+            {
+              "name": "vdf",
+              "type": "disk",
+              "sizeGiB": null,
+              "model": null,
+              "rotational": true,
+              "transport": "virtio",
+              "fstype": null,
+              "mountpoint": null
+            },
+            {
+              "name": "vdg",
+              "type": "disk",
+              "sizeGiB": null,
+              "model": null,
+              "rotational": true,
+              "transport": "virtio",
+              "fstype": null,
+              "mountpoint": null
+            },
+            {
+              "name": "vdh",
+              "type": "disk",
+              "sizeGiB": null,
+              "model": null,
+              "rotational": true,
+              "transport": "virtio",
+              "fstype": null,
+              "mountpoint": null
+            },
+            {
+              "name": "vdi",
+              "type": "disk",
+              "sizeGiB": null,
+              "model": null,
+              "rotational": true,
+              "transport": "virtio",
+              "fstype": null,
+              "mountpoint": null
+            },
+            {
+              "name": "vdj",
+              "type": "disk",
+              "sizeGiB": null,
+              "model": null,
+              "rotational": true,
+              "transport": "virtio",
+              "fstype": null,
+              "mountpoint": null
+            },
+            {
+              "name": "vdk",
+              "type": "disk",
+              "sizeGiB": null,
+              "model": null,
+              "rotational": true,
+              "transport": "virtio",
+              "fstype": null,
+              "mountpoint": null
+            },
+            {
+              "name": "nbd8",
+              "type": "disk",
+              "sizeGiB": null,
+              "model": null,
+              "rotational": false,
+              "transport": null,
+              "fstype": null,
+              "mountpoint": null
+            },
+            {
+              "name": "nbd9",
+              "type": "disk",
+              "sizeGiB": null,
+              "model": null,
+              "rotational": false,
+              "transport": null,
+              "fstype": null,
+              "mountpoint": null
+            },
+            {
+              "name": "nbd10",
+              "type": "disk",
+              "sizeGiB": null,
+              "model": null,
+              "rotational": false,
+              "transport": null,
+              "fstype": null,
+              "mountpoint": null
+            },
+            {
+              "name": "nbd11",
+              "type": "disk",
+              "sizeGiB": null,
+              "model": null,
+              "rotational": false,
+              "transport": null,
+              "fstype": null,
+              "mountpoint": null
+            },
+            {
+              "name": "nbd12",
+              "type": "disk",
+              "sizeGiB": null,
+              "model": null,
+              "rotational": false,
+              "transport": null,
+              "fstype": null,
+              "mountpoint": null
+            },
+            {
+              "name": "nbd13",
+              "type": "disk",
+              "sizeGiB": null,
+              "model": null,
+              "rotational": false,
+              "transport": null,
+              "fstype": null,
+              "mountpoint": null
+            },
+            {
+              "name": "nbd14",
+              "type": "disk",
+              "sizeGiB": null,
+              "model": null,
+              "rotational": false,
+              "transport": null,
+              "fstype": null,
+              "mountpoint": null
+            },
+            {
+              "name": "nbd15",
+              "type": "disk",
+              "sizeGiB": null,
+              "model": null,
+              "rotational": false,
+              "transport": null,
+              "fstype": null,
+              "mountpoint": null
+            }
+          ]
+        },
+        "ec2": null,
+        "runsOn": null,
+        "network": {
+          "org": "AS20454 SECURED SERVERS LLC",
+          "city": "Phoenix",
+          "region": "Arizona",
+          "country": "US"
+        },
+        "runner": {
+          "name": "blacksmith-4vcpu-ubuntu-2404-arm-dob6n6fo5gwpzewh",
+          "environment": "self-hosted",
+          "imageOS": "ubuntu24",
+          "imageVersion": "20260819_202427"
+        }
+      }
+    },
+    {
+      "key": "namespace-x64--1",
+      "runnerId": "namespace-x64",
+      "provider": "Namespace",
+      "arch": "x64",
+      "iteration": 1,
+      "status": "success",
+      "failedAt": null,
+      "queueSeconds": 6,
+      "jobSeconds": 760,
+      "workloadSeconds": 753,
+      "createdAt": "2026-12-12T02:16:14Z",
+      "startedAt": "2026-12-12T02:16:20Z",
+      "phases": [
+        {
+          "name": "checkout",
+          "seconds": 4,
+          "status": "success"
+        },
+        {
+          "name": "system packages",
+          "seconds": 3,
+          "status": "success"
+        },
+        {
+          "name": "toolchain",
+          "seconds": 6,
+          "status": "success"
+        },
+        {
+          "name": "cargo fetch",
+          "seconds": 278,
+          "status": "success"
+        },
+        {
+          "name": "rusty_v8 prebuilt",
+          "seconds": 1,
+          "status": "success"
+        },
+        {
+          "name": "cargo build",
+          "seconds": 229,
+          "status": "success"
+        },
+        {
+          "name": "cargo clippy",
+          "seconds": 232,
+          "status": "success"
+        }
+      ],
+      "runnerName": "nsc-runner-h4eqkc0osblk6",
+      "runnerGroup": "Default",
+      "jobUrl": "https://github.com/runs-on-demo/benchmark-public/actions/runs/48918103232/job/150450172135",
+      "host": {
+        "collectedAt": "2026-12-12T02:16:23+00:00",
+        "arch": "x86_64",
+        "kernel": "7.1.4",
+        "os": "Ubuntu 24.04.5 LTS",
+        "cpu": {
+          "model": "AMD EPYC",
+          "vendor": "AuthenticAMD",
+          "logicalCpus": 4,
+          "threadsPerCore": 2,
+          "maxMHz": null,
+          "virtualization": "docker",
+          "hypervisor": "KVM"
+        },
+        "memoryGiB": 15.68,
+        "memory": {
+          "swapGiB": 0.0,
+          "availableGiB": 14.97,
+          "swapDevices": [],
+          "overcommit": 0,
+          "swappiness": 60,
+          "zram": [
+            "zram0"
+          ]
+        },
+        "manufacturer": null,
+        "product": null,
+        "storage": {
+          "workspace": {
+            "path": "/home/runner/work/benchmark-public/benchmark-public",
+            "source": "overlay",
+            "target": "/",
+            "fstype": "overlay",
+            "options": "rw,relatime,lowerdir=/disk/extra0,upperdir=/namespace/containers/rootfs/vhimjeac718hc/fs,workdir=/namespace/containers/rootfs/vhimjeac718hc/work,uuid=on",
+            "sizeGiB": 94.5,
+            "freeGiB": 93.7
+          },
+          "tmp": {
+            "path": "/tmp",
+            "source": "overlay",
+            "target": "/",
+            "fstype": "overlay",
+            "options": "rw,relatime,lowerdir=/disk/extra0,upperdir=/namespace/containers/rootfs/vhimjeac718hc/fs,workdir=/namespace/containers/rootfs/vhimjeac718hc/work,uuid=on",
+            "sizeGiB": 94.5,
+            "freeGiB": 93.7
+          },
+          "root": {
+            "path": "/",
+            "source": "overlay",
+            "target": "/",
+            "fstype": "overlay",
+            "options": "rw,relatime,lowerdir=/disk/extra0,upperdir=/namespace/containers/rootfs/vhimjeac718hc/fs,workdir=/namespace/containers/rootfs/vhimjeac718hc/work,uuid=on",
+            "sizeGiB": 94.5,
+            "freeGiB": 93.7
+          },
+          "docker": null,
+          "dockerDriver": "overlayfs",
+          "devices": [
+            {
+              "name": "nbd0",
+              "type": "disk",
+              "sizeGiB": null,
+              "model": null,
+              "rotational": false,
+              "transport": null,
+              "fstype": null,
+              "mountpoint": null
+            },
+            {
+              "name": "nbd1",
+              "type": "disk",
+              "sizeGiB": null,
+              "model": null,
+              "rotational": false,
+              "transport": null,
+              "fstype": null,
+              "mountpoint": null
+            },
+            {
+              "name": "nbd2",
+              "type": "disk",
+              "sizeGiB": null,
+              "model": null,
+              "rotational": false,
+              "transport": null,
+              "fstype": null,
+              "mountpoint": null
+            },
+            {
+              "name": "nbd3",
+              "type": "disk",
+              "sizeGiB": null,
+              "model": null,
+              "rotational": false,
+              "transport": null,
+              "fstype": null,
+              "mountpoint": null
+            },
+            {
+              "name": "nbd4",
+              "type": "disk",
+              "sizeGiB": null,
+              "model": null,
+              "rotational": false,
+              "transport": null,
+              "fstype": null,
+              "mountpoint": null
+            },
+            {
+              "name": "nbd5",
+              "type": "disk",
+              "sizeGiB": null,
+              "model": null,
+              "rotational": false,
+              "transport": null,
+              "fstype": null,
+              "mountpoint": null
+            },
+            {
+              "name": "nbd6",
+              "type": "disk",
+              "sizeGiB": null,
+              "model": null,
+              "rotational": false,
+              "transport": null,
+              "fstype": null,
+              "mountpoint": null
+            },
+            {
+              "name": "nbd7",
+              "type": "disk",
+              "sizeGiB": null,
+              "model": null,
+              "rotational": false,
+              "transport": null,
+              "fstype": null,
+              "mountpoint": null
+            },
+            {
+              "name": "zram0",
+              "type": "disk",
+              "sizeGiB": null,
+              "model": null,
+              "rotational": false,
+              "transport": null,
+              "fstype": null,
+              "mountpoint": null
+            },
+            {
+              "name": "vda",
+              "type": "disk",
+              "sizeGiB": 96.0,
+              "model": null,
+              "rotational": true,
+              "transport": "virtio",
+              "fstype": null,
+              "mountpoint": "/etc/hostname"
+            },
+            {
+              "name": "vdb",
+              "type": "disk",
+              "sizeGiB": 0.7,
+              "model": null,
+              "rotational": true,
+              "transport": "virtio",
+              "fstype": null,
+              "mountpoint": "/vendor/docker"
+            },
+            {
+              "name": "vdc",
+              "type": "disk",
+              "sizeGiB": 0.5,
+              "model": null,
+              "rotational": true,
+              "transport": "virtio",
+              "fstype": null,
+              "mountpoint": null
+            },
+            {
+              "name": "vdd",
+              "type": "disk",
+              "sizeGiB": 0.1,
+              "model": null,
+              "rotational": true,
+              "transport": "virtio",
+              "fstype": null,
+              "mountpoint": null
+            },
+            {
+              "name": "vde",
+              "type": "disk",
+              "sizeGiB": 0.2,
+              "model": null,
+              "rotational": true,
+              "transport": "virtio",
+              "fstype": null,
+              "mountpoint": "/nsc/bin"
+            },
+            {
+              "name": "vdf",
+              "type": "disk",
+              "sizeGiB": 0.9,
+              "model": null,
+              "rotational": true,
+              "transport": "virtio",
+              "fstype": null,
+              "mountpoint": "/nsc/powertoys"
+            },
+            {
+              "name": "vdg",
+              "type": "disk",
+              "sizeGiB": 0.5,
+              "model": null,
+              "rotational": true,
+              "transport": "virtio",
+              "fstype": null,
+              "mountpoint": null
+            },
+            {
+              "name": "vdh",
+              "type": "disk",
+              "sizeGiB": 1.3,
+              "model": null,
+              "rotational": true,
+              "transport": "virtio",
+              "fstype": null,
+              "mountpoint": null
+            },
+            {
+              "name": "vdi",
+              "type": "disk",
+              "sizeGiB": 31.3,
+              "model": null,
+              "rotational": true,
+              "transport": "virtio",
+              "fstype": null,
+              "mountpoint": null
+            },
+            {
+              "name": "nbd8",
+              "type": "disk",
+              "sizeGiB": null,
+              "model": null,
+              "rotational": false,
+              "transport": null,
+              "fstype": null,
+              "mountpoint": null
+            },
+            {
+              "name": "nbd9",
+              "type": "disk",
+              "sizeGiB": null,
+              "model": null,
+              "rotational": false,
+              "transport": null,
+              "fstype": null,
+              "mountpoint": null
+            },
+            {
+              "name": "nbd10",
+              "type": "disk",
+              "sizeGiB": null,
+              "model": null,
+              "rotational": false,
+              "transport": null,
+              "fstype": null,
+              "mountpoint": null
+            },
+            {
+              "name": "nbd11",
+              "type": "disk",
+              "sizeGiB": null,
+              "model": null,
+              "rotational": false,
+              "transport": null,
+              "fstype": null,
+              "mountpoint": null
+            },
+            {
+              "name": "nbd12",
+              "type": "disk",
+              "sizeGiB": null,
+              "model": null,
+              "rotational": false,
+              "transport": null,
+              "fstype": null,
+              "mountpoint": null
+            },
+            {
+              "name": "nbd13",
+              "type": "disk",
+              "sizeGiB": null,
+              "model": null,
+              "rotational": false,
+              "transport": null,
+              "fstype": null,
+              "mountpoint": null
+            },
+            {
+              "name": "nbd14",
+              "type": "disk",
+              "sizeGiB": null,
+              "model": null,
+              "rotational": false,
+              "transport": null,
+              "fstype": null,
+              "mountpoint": null
+            },
+            {
+              "name": "nbd15",
+              "type": "disk",
+              "sizeGiB": null,
+              "model": null,
+              "rotational": false,
+              "transport": null,
+              "fstype": null,
+              "mountpoint": null
+            }
+          ]
+        },
+        "ec2": null,
+        "runsOn": null,
+        "network": {
+          "org": "AS401483 Namespace Labs",
+          "city": "Ashburn",
+          "region": "Virginia",
+          "country": "US"
+        },
+        "runner": {
+          "name": "nsc-runner-h4eqkc0osblk6",
+          "environment": "self-hosted",
+          "imageOS": "ubuntu24",
+          "imageVersion": null
+        }
+      }
+    },
+    {
+      "key": "namespace-arm64--1",
+      "runnerId": "namespace-arm64",
+      "provider": "Namespace",
+      "arch": "arm64",
+      "iteration": 1,
+      "status": "success",
+      "failedAt": null,
+      "queueSeconds": 14,
+      "jobSeconds": 3457,
+      "workloadSeconds": 3441,
+      "createdAt": "2026-12-12T02:16:14Z",
+      "startedAt": "2026-12-12T02:16:28Z",
+      "phases": [
+        {
+          "name": "checkout",
+          "seconds": 3,
+          "status": "success"
+        },
+        {
+          "name": "system packages",
+          "seconds": 14,
+          "status": "success"
+        },
+        {
+          "name": "toolchain",
+          "seconds": 9,
+          "status": "success"
+        },
+        {
+          "name": "cargo fetch",
+          "seconds": 626,
+          "status": "success"
+        },
+        {
+          "name": "rusty_v8 prebuilt",
+          "seconds": 1,
+          "status": "success"
+        },
+        {
+          "name": "cargo build",
+          "seconds": 1848,
+          "status": "success"
+        },
+        {
+          "name": "cargo clippy",
+          "seconds": 940,
+          "status": "success"
+        }
+      ],
+      "runnerName": "nsc-runner-t21pf6o2d85d2",
+      "runnerGroup": "Default",
+      "jobUrl": "https://github.com/runs-on-demo/benchmark-public/actions/runs/48918103232/job/150450172184",
+      "host": {
+        "collectedAt": "2026-12-12T02:16:33+00:00",
+        "arch": "aarch64",
+        "kernel": "7.1.4",
+        "os": "Ubuntu 24.04.5 LTS",
+        "cpu": {
+          "model": "Ampere-1a",
+          "vendor": "Ampere",
+          "logicalCpus": 4,
+          "threadsPerCore": 1,
+          "maxMHz": null,
+          "virtualization": "docker",
+          "hypervisor": null
+        },
+        "memoryGiB": 15.68,
+        "memory": {
+          "swapGiB": 0.0,
+          "availableGiB": 15.01,
+          "swapDevices": [],
+          "overcommit": 0,
+          "swappiness": 60
+        },
+        "manufacturer": null,
+        "product": null,
+        "storage": {
+          "workspace": {
+            "path": "/home/runner/work/benchmark-public/benchmark-public",
+            "source": "overlay",
+            "target": "/",
+            "fstype": "overlay",
+            "options": "rw,relatime,lowerdir=/disk/extra0,upperdir=/namespace/containers/rootfs/8l6k0j724ovsk/fs,workdir=/namespace/containers/rootfs/8l6k0j724ovsk/work,uuid=on",
+            "sizeGiB": 94.4,
+            "freeGiB": 93.6
+          },
+          "tmp": {
+            "path": "/tmp",
+            "source": "overlay",
+            "target": "/",
+            "fstype": "overlay",
+            "options": "rw,relatime,lowerdir=/disk/extra0,upperdir=/namespace/containers/rootfs/8l6k0j724ovsk/fs,workdir=/namespace/containers/rootfs/8l6k0j724ovsk/work,uuid=on",
+            "sizeGiB": 94.4,
+            "freeGiB": 93.6
+          },
+          "root": {
+            "path": "/",
+            "source": "overlay",
+            "target": "/",
+            "fstype": "overlay",
+            "options": "rw,relatime,lowerdir=/disk/extra0,upperdir=/namespace/containers/rootfs/8l6k0j724ovsk/fs,workdir=/namespace/containers/rootfs/8l6k0j724ovsk/work,uuid=on",
+            "sizeGiB": 94.4,
+            "freeGiB": 93.6
+          },
+          "docker": null,
+          "dockerDriver": "overlayfs",
+          "devices": [
+            {
+              "name": "nbd0",
+              "type": "disk",
+              "sizeGiB": null,
+              "model": null,
+              "rotational": false,
+              "transport": null,
+              "fstype": null,
+              "mountpoint": null
+            },
+            {
+              "name": "nbd1",
+              "type": "disk",
+              "sizeGiB": null,
+              "model": null,
+              "rotational": false,
+              "transport": null,
+              "fstype": null,
+              "mountpoint": null
+            },
+            {
+              "name": "nbd2",
+              "type": "disk",
+              "sizeGiB": null,
+              "model": null,
+              "rotational": false,
+              "transport": null,
+              "fstype": null,
+              "mountpoint": null
+            },
+            {
+              "name": "nbd3",
+              "type": "disk",
+              "sizeGiB": null,
+              "model": null,
+              "rotational": false,
+              "transport": null,
+              "fstype": null,
+              "mountpoint": null
+            },
+            {
+              "name": "nbd4",
+              "type": "disk",
+              "sizeGiB": null,
+              "model": null,
+              "rotational": false,
+              "transport": null,
+              "fstype": null,
+              "mountpoint": null
+            },
+            {
+              "name": "nbd5",
+              "type": "disk",
+              "sizeGiB": null,
+              "model": null,
+              "rotational": false,
+              "transport": null,
+              "fstype": null,
+              "mountpoint": null
+            },
+            {
+              "name": "nbd6",
+              "type": "disk",
+              "sizeGiB": null,
+              "model": null,
+              "rotational": false,
+              "transport": null,
+              "fstype": null,
+              "mountpoint": null
+            },
+            {
+              "name": "nbd7",
+              "type": "disk",
+              "sizeGiB": null,
+              "model": null,
+              "rotational": false,
+              "transport": null,
+              "fstype": null,
+              "mountpoint": null
+            },
+            {
+              "name": "vda",
+              "type": "disk",
+              "sizeGiB": 96.0,
+              "model": null,
+              "rotational": true,
+              "transport": "virtio",
+              "fstype": null,
+              "mountpoint": "/etc/hostname"
+            },
+            {
+              "name": "vdb",
+              "type": "disk",
+              "sizeGiB": 0.7,
+              "model": null,
+              "rotational": true,
+              "transport": "virtio",
+              "fstype": null,
+              "mountpoint": "/vendor/docker"
+            },
+            {
+              "name": "vdc",
+              "type": "disk",
+              "sizeGiB": 0.4,
+              "model": null,
+              "rotational": true,
+              "transport": "virtio",
+              "fstype": null,
+              "mountpoint": null
+            },
+            {
+              "name": "vdd",
+              "type": "disk",
+              "sizeGiB": 0.1,
+              "model": null,
+              "rotational": true,
+              "transport": "virtio",
+              "fstype": null,
+              "mountpoint": null
+            },
+            {
+              "name": "vde",
+              "type": "disk",
+              "sizeGiB": 0.2,
+              "model": null,
+              "rotational": true,
+              "transport": "virtio",
+              "fstype": null,
+              "mountpoint": "/nsc/bin"
+            },
+            {
+              "name": "vdf",
+              "type": "disk",
+              "sizeGiB": 0.9,
+              "model": null,
+              "rotational": true,
+              "transport": "virtio",
+              "fstype": null,
+              "mountpoint": "/nsc/powertoys"
+            },
+            {
+              "name": "vdg",
+              "type": "disk",
+              "sizeGiB": 0.4,
+              "model": null,
+              "rotational": true,
+              "transport": "virtio",
+              "fstype": null,
+              "mountpoint": null
+            },
+            {
+              "name": "vdh",
+              "type": "disk",
+              "sizeGiB": 0.8,
+              "model": null,
+              "rotational": true,
+              "transport": "virtio",
+              "fstype": null,
+              "mountpoint": null
+            },
+            {
+              "name": "vdi",
+              "type": "disk",
+              "sizeGiB": 30.1,
+              "model": null,
+              "rotational": true,
+              "transport": "virtio",
+              "fstype": null,
+              "mountpoint": null
+            },
+            {
+              "name": "nbd8",
+              "type": "disk",
+              "sizeGiB": null,
+              "model": null,
+              "rotational": false,
+              "transport": null,
+              "fstype": null,
+              "mountpoint": null
+            },
+            {
+              "name": "nbd9",
+              "type": "disk",
+              "sizeGiB": null,
+              "model": null,
+              "rotational": false,
+              "transport": null,
+              "fstype": null,
+              "mountpoint": null
+            },
+            {
+              "name": "nbd10",
+              "type": "disk",
+              "sizeGiB": null,
+              "model": null,
+              "rotational": false,
+              "transport": null,
+              "fstype": null,
+              "mountpoint": null
+            },
+            {
+              "name": "nbd11",
+              "type": "disk",
+              "sizeGiB": null,
+              "model": null,
+              "rotational": false,
+              "transport": null,
+              "fstype": null,
+              "mountpoint": null
+            },
+            {
+              "name": "nbd12",
+              "type": "disk",
+              "sizeGiB": null,
+              "model": null,
+              "rotational": false,
+              "transport": null,
+              "fstype": null,
+              "mountpoint": null
+            },
+            {
+              "name": "nbd13",
+              "type": "disk",
+              "sizeGiB": null,
+              "model": null,
+              "rotational": false,
+              "transport": null,
+              "fstype": null,
+              "mountpoint": null
+            },
+            {
+              "name": "nbd14",
+              "type": "disk",
+              "sizeGiB": null,
+              "model": null,
+              "rotational": false,
+              "transport": null,
+              "fstype": null,
+              "mountpoint": null
+            },
+            {
+              "name": "nbd15",
+              "type": "disk",
+              "sizeGiB": null,
+              "model": null,
+              "rotational": false,
+              "transport": null,
+              "fstype": null,
+              "mountpoint": null
+            }
+          ]
+        },
+        "ec2": null,
+        "runsOn": null,
+        "network": {
+          "org": "AS401483 Namespace Labs",
+          "city": "Ashburn",
+          "region": "Virginia",
+          "country": "US"
+        },
+        "runner": {
+          "name": "nsc-runner-t21pf6o2d85d2",
+          "environment": "self-hosted",
+          "imageOS": "ubuntu24",
+          "imageVersion": null
+        }
+      }
+    },
+    {
+      "key": "warpbuild-x64--1",
+      "runnerId": "warpbuild-x64",
+      "provider": "Warpbuild",
+      "arch": "x64",
+      "iteration": 1,
+      "status": "success",
+      "failedAt": null,
+      "queueSeconds": 12,
+      "jobSeconds": 1058,
+      "workloadSeconds": 1050,
+      "createdAt": "2026-12-12T02:16:14Z",
+      "startedAt": "2026-12-12T02:16:26Z",
+      "phases": [
+        {
+          "name": "checkout",
+          "seconds": 1,
+          "status": "success"
+        },
+        {
+          "name": "system packages",
+          "seconds": 5,
+          "status": "success"
+        },
+        {
+          "name": "toolchain",
+          "seconds": 6,
+          "status": "success"
+        },
+        {
+          "name": "cargo fetch",
+          "seconds": 329,
+          "status": "success"
+        },
+        {
+          "name": "rusty_v8 prebuilt",
+          "seconds": 1,
+          "status": "success"
+        },
+        {
+          "name": "cargo build",
+          "seconds": 347,
+          "status": "success"
+        },
+        {
+          "name": "cargo clippy",
+          "seconds": 361,
+          "status": "success"
+        }
+      ],
+      "runnerName": "warp-4x-x64-wquyray4rvjno34b",
+      "runnerGroup": "default",
+      "jobUrl": "https://github.com/runs-on-demo/benchmark-public/actions/runs/48918103232/job/150450172143",
+      "host": {
+        "collectedAt": "2026-12-12T02:16:29+00:00",
+        "arch": "x86_64",
+        "kernel": "7.0.0-1020-azure",
+        "os": "Ubuntu 24.04.5 LTS",
+        "cpu": {
+          "model": "AMD Ryzen 9 9950X 16-Core Processor",
+          "vendor": "AuthenticAMD",
+          "logicalCpus": 4,
+          "threadsPerCore": 1,
+          "maxMHz": null,
+          "virtualization": "kvm",
+          "hypervisor": "KVM"
+        },
+        "memoryGiB": 15.61,
+        "memory": {
+          "swapGiB": 4.0,
+          "availableGiB": 14.29,
+          "swapDevices": [
+            {
+              "kind": "file",
+              "sizeGiB": 4.0
+            }
+          ],
+          "overcommit": 0,
+          "swappiness": 60
+        },
+        "manufacturer": "Cloud Hypervisor",
+        "product": "cloud-hypervisor",
+        "storage": {
+          "workspace": {
+            "path": "/home/runner/work/benchmark-public/benchmark-public",
+            "source": "/dev/vda1",
+            "target": "/",
+            "fstype": "ext4",
+            "options": "rw,relatime",
+            "sizeGiB": 246.9,
+            "freeGiB": 187.4
+          },
+          "tmp": {
+            "path": "/tmp",
+            "source": "/dev/vda1",
+            "target": "/",
+            "fstype": "ext4",
+            "options": "rw,relatime",
+            "sizeGiB": 246.9,
+            "freeGiB": 187.4
+          },
+          "root": {
+            "path": "/",
+            "source": "/dev/vda1",
+            "target": "/",
+            "fstype": "ext4",
+            "options": "rw,relatime",
+            "sizeGiB": 246.9,
+            "freeGiB": 187.4
+          },
+          "docker": {
+            "path": "/var/lib/docker",
+            "source": "/dev/vda1",
+            "target": "/",
+            "fstype": "ext4",
+            "options": "rw,relatime",
+            "sizeGiB": 246.9,
+            "freeGiB": 187.4
+          },
+          "dockerDriver": "overlay2",
+          "devices": [
+            {
+              "name": "vda",
+              "type": "disk",
+              "sizeGiB": 256.0,
+              "model": null,
+              "rotational": true,
+              "transport": "virtio",
+              "fstype": null,
+              "mountpoint": null,
+              "children": [
+                {
+                  "name": "vda1",
+                  "type": "part",
+                  "sizeGiB": 255.0,
+                  "model": null,
+                  "rotational": true,
+                  "transport": "virtio",
+                  "fstype": "ext4",
+                  "mountpoint": "/"
+                },
+                {
+                  "name": "vda14",
+                  "type": "part",
+                  "sizeGiB": 0.0,
+                  "model": null,
+                  "rotational": true,
+                  "transport": "virtio",
+                  "fstype": null,
+                  "mountpoint": null
+                },
+                {
+                  "name": "vda15",
+                  "type": "part",
+                  "sizeGiB": 0.1,
+                  "model": null,
+                  "rotational": true,
+                  "transport": "virtio",
+                  "fstype": "vfat",
+                  "mountpoint": null
+                },
+                {
+                  "name": "vda16",
+                  "type": "part",
+                  "sizeGiB": 0.9,
+                  "model": null,
+                  "rotational": true,
+                  "transport": "virtio",
+                  "fstype": "ext4",
+                  "mountpoint": null
+                }
+              ]
+            },
+            {
+              "name": "vdb",
+              "type": "disk",
+              "sizeGiB": 0.0,
+              "model": null,
+              "rotational": true,
+              "transport": "virtio",
+              "fstype": "iso9660",
+              "mountpoint": null
+            }
+          ]
+        },
+        "ec2": null,
+        "runsOn": null,
+        "network": {
+          "org": "AS398418 WarpBuild",
+          "city": "Chicago",
+          "region": "Illinois",
+          "country": "US"
+        },
+        "runner": {
+          "name": "warp-4x-x64-wquyray4rvjno34b",
+          "environment": "self-hosted",
+          "imageOS": "ubuntu24",
+          "imageVersion": "20261202.01"
+        }
+      }
+    },
+    {
+      "key": "warpbuild-arm64--1",
+      "runnerId": "warpbuild-arm64",
+      "provider": "Warpbuild",
+      "arch": "arm64",
+      "iteration": 1,
+      "status": "success",
+      "failedAt": null,
+      "queueSeconds": 4,
+      "jobSeconds": 1703,
+      "workloadSeconds": 1689,
+      "createdAt": "2026-12-12T02:16:14Z",
+      "startedAt": "2026-12-12T02:16:18Z",
+      "phases": [
+        {
+          "name": "checkout",
+          "seconds": 4,
+          "status": "success"
+        },
+        {
+          "name": "system packages",
+          "seconds": 18,
+          "status": "success"
+        },
+        {
+          "name": "toolchain",
+          "seconds": 6,
+          "status": "success"
+        },
+        {
+          "name": "cargo fetch",
+          "seconds": 439,
+          "status": "success"
+        },
+        {
+          "name": "rusty_v8 prebuilt",
+          "seconds": 1,
+          "status": "success"
+        },
+        {
+          "name": "cargo build",
+          "seconds": 857,
+          "status": "success"
+        },
+        {
+          "name": "cargo clippy",
+          "seconds": 364,
+          "status": "success"
+        }
+      ],
+      "runnerName": "warp-4x-arm64-wz4q56zrui5l7ia3",
+      "runnerGroup": "default",
+      "jobUrl": "https://github.com/runs-on-demo/benchmark-public/actions/runs/48918103232/job/150450172157",
+      "host": {
+        "collectedAt": "2026-12-12T02:16:25+00:00",
+        "arch": "aarch64",
+        "kernel": "7.0.0-1018-aws",
+        "os": "Ubuntu 24.04.5 LTS",
+        "cpu": {
+          "model": "Neoverse-V2",
+          "vendor": "ARM",
+          "logicalCpus": 4,
+          "threadsPerCore": 1,
+          "maxMHz": null,
+          "virtualization": "amazon",
+          "hypervisor": null
+        },
+        "memoryGiB": 15.3,
+        "memory": {
+          "swapGiB": 4.0,
+          "availableGiB": 14.53,
+          "swapDevices": [
+            {
+              "kind": "file",
+              "sizeGiB": 4.0
+            }
+          ],
+          "overcommit": 0,
+          "swappiness": 60
+        },
+        "manufacturer": "Amazon EC2",
+        "product": "m8g.xlarge",
+        "storage": {
+          "workspace": {
+            "path": "/runner/_work/benchmark-public/benchmark-public",
+            "source": "/dev/nvme0n1p1",
+            "target": "/",
+            "fstype": "ext4",
+            "options": "rw,relatime,discard,journal_async_commit,nobarrier,errors=remount-ro,commit=30,data=writeback",
+            "sizeGiB": 144.3,
+            "freeGiB": 105.4
+          },
+          "tmp": {
+            "path": "/tmp",
+            "source": "/dev/nvme0n1p1",
+            "target": "/",
+            "fstype": "ext4",
+            "options": "rw,relatime,discard,journal_async_commit,nobarrier,errors=remount-ro,commit=30,data=writeback",
+            "sizeGiB": 144.3,
+            "freeGiB": 105.4
+          },
+          "root": {
+            "path": "/",
+            "source": "/dev/nvme0n1p1",
+            "target": "/",
+            "fstype": "ext4",
+            "options": "rw,relatime,discard,journal_async_commit,nobarrier,errors=remount-ro,commit=30,data=writeback",
+            "sizeGiB": 144.3,
+            "freeGiB": 105.4
+          },
+          "docker": {
+            "path": "/var/lib/docker",
+            "source": "/dev/nvme0n1p1",
+            "target": "/",
+            "fstype": "ext4",
+            "options": "rw,relatime,discard,journal_async_commit,nobarrier,errors=remount-ro,commit=30,data=writeback",
+            "sizeGiB": 144.3,
+            "freeGiB": 105.4
+          },
+          "dockerDriver": "overlay2",
+          "devices": [
+            {
+              "name": "nvme0n1",
+              "type": "disk",
+              "sizeGiB": 150.0,
+              "model": "Amazon Elastic Block Store",
+              "rotational": false,
+              "transport": "nvme",
+              "fstype": null,
+              "mountpoint": null,
+              "children": [
+                {
+                  "name": "nvme0n1p1",
+                  "type": "part",
+                  "sizeGiB": 149.0,
+                  "model": null,
+                  "rotational": false,
+                  "transport": "nvme",
+                  "fstype": "ext4",
+                  "mountpoint": "/"
+                },
+                {
+                  "name": "nvme0n1p15",
+                  "type": "part",
+                  "sizeGiB": 0.1,
+                  "model": null,
+                  "rotational": false,
+                  "transport": "nvme",
+                  "fstype": "vfat",
+                  "mountpoint": "/boot/efi"
+                },
+                {
+                  "name": "nvme0n1p16",
+                  "type": "part",
+                  "sizeGiB": 0.9,
+                  "model": null,
+                  "rotational": false,
+                  "transport": "nvme",
+                  "fstype": "ext4",
+                  "mountpoint": "/boot"
+                }
+              ]
+            }
+          ]
+        },
+        "ec2": {
+          "instanceType": "m8g.xlarge",
+          "lifecycle": "on-demand",
+          "amiId": "ami-0cf58f133b465f7b2",
+          "availabilityZone": "us-east-1c",
+          "region": "us-east-1"
+        },
+        "runsOn": null,
+        "network": {
+          "org": "AS14618 Amazon.com, Inc.",
+          "city": "Ashburn",
+          "region": "Virginia",
+          "country": "US"
+        },
+        "runner": {
+          "name": "warp-4x-arm64-wz4q56zrui5l7ia3",
+          "environment": "self-hosted",
+          "imageOS": "ubuntu24-arm64",
+          "imageVersion": "20261202.01"
+        }
+      }
+    },
+    {
+      "key": "ubicloud-x64--1",
+      "runnerId": "ubicloud-x64",
+      "provider": "Ubicloud",
+      "arch": "x64",
+      "iteration": 1,
+      "status": "success",
+      "failedAt": null,
+      "queueSeconds": 14,
+      "jobSeconds": 1117,
+      "workloadSeconds": 1102,
+      "createdAt": "2026-12-12T02:16:14Z",
+      "startedAt": "2026-12-12T02:16:28Z",
+      "phases": [
+        {
+          "name": "checkout",
+          "seconds": 4,
+          "status": "success"
+        },
+        {
+          "name": "system packages",
+          "seconds": 9,
+          "status": "success"
+        },
+        {
+          "name": "toolchain",
+          "seconds": 7,
+          "status": "success"
+        },
+        {
+          "name": "cargo fetch",
+          "seconds": 396,
+          "status": "success"
+        },
+        {
+          "name": "rusty_v8 prebuilt",
+          "seconds": 2,
+          "status": "success"
+        },
+        {
+          "name": "cargo build",
+          "seconds": 340,
+          "status": "success"
+        },
+        {
+          "name": "cargo clippy",
+          "seconds": 344,
+          "status": "success"
+        }
+      ],
+      "runnerName": "grxdyn05p86a3hbq4hstz8r5kp",
+      "runnerGroup": "Default",
+      "jobUrl": "https://github.com/runs-on-demo/benchmark-public/actions/runs/48918103232/job/150450172193",
+      "host": {
+        "collectedAt": "2026-12-12T02:16:33+00:00",
+        "arch": "x86_64",
+        "kernel": "6.14.0-1017-azure",
+        "os": "Ubuntu 24.04.5 LTS",
+        "cpu": {
+          "model": "AMD Ryzen 9 7950X3D 16-Core Processor",
+          "vendor": "AuthenticAMD",
+          "logicalCpus": 4,
+          "threadsPerCore": 2,
+          "maxMHz": null,
+          "virtualization": "kvm",
+          "hypervisor": "KVM"
+        },
+        "memoryGiB": 15.62,
+        "memory": {
+          "swapGiB": 4.0,
+          "availableGiB": 14.88,
+          "swapDevices": [
+            {
+              "kind": "file",
+              "sizeGiB": 4.0
+            }
+          ],
+          "overcommit": 0,
+          "swappiness": 60
+        },
+        "manufacturer": "Cloud Hypervisor",
+        "product": "cloud-hypervisor",
+        "storage": {
+          "workspace": {
+            "path": "/home/runner/work/benchmark-public/benchmark-public",
+            "source": "/dev/vda1",
+            "target": "/",
+            "fstype": "ext4",
+            "options": "rw,noatime,journal_async_commit,nobarrier,noinit_itable,errors=remount-ro,commit=30,data=writeback",
+            "sizeGiB": 144.3,
+            "freeGiB": 82.9
+          },
+          "tmp": {
+            "path": "/tmp",
+            "source": "/dev/vda1",
+            "target": "/",
+            "fstype": "ext4",
+            "options": "rw,noatime,journal_async_commit,nobarrier,noinit_itable,errors=remount-ro,commit=30,data=writeback",
+            "sizeGiB": 144.3,
+            "freeGiB": 82.9
+          },
+          "root": {
+            "path": "/",
+            "source": "/dev/vda1",
+            "target": "/",
+            "fstype": "ext4",
+            "options": "rw,noatime,journal_async_commit,nobarrier,noinit_itable,errors=remount-ro,commit=30,data=writeback",
+            "sizeGiB": 144.3,
+            "freeGiB": 82.9
+          },
+          "docker": {
+            "path": "/var/lib/docker",
+            "source": "/dev/vda1",
+            "target": "/",
+            "fstype": "ext4",
+            "options": "rw,noatime,journal_async_commit,nobarrier,noinit_itable,errors=remount-ro,commit=30,data=writeback",
+            "sizeGiB": 144.3,
+            "freeGiB": 82.9
+          },
+          "dockerDriver": "overlay2",
+          "devices": [
+            {
+              "name": "vda",
+              "type": "disk",
+              "sizeGiB": 150.0,
+              "model": null,
+              "rotational": true,
+              "transport": "virtio",
+              "fstype": null,
+              "mountpoint": null,
+              "children": [
+                {
+                  "name": "vda1",
+                  "type": "part",
+                  "sizeGiB": 149.0,
+                  "model": null,
+                  "rotational": true,
+                  "transport": "virtio",
+                  "fstype": "ext4",
+                  "mountpoint": "/"
+                },
+                {
+                  "name": "vda14",
+                  "type": "part",
+                  "sizeGiB": 0.0,
+                  "model": null,
+                  "rotational": true,
+                  "transport": "virtio",
+                  "fstype": null,
+                  "mountpoint": null
+                },
+                {
+                  "name": "vda15",
+                  "type": "part",
+                  "sizeGiB": 0.1,
+                  "model": null,
+                  "rotational": true,
+                  "transport": "virtio",
+                  "fstype": "vfat",
+                  "mountpoint": "/boot/efi"
+                },
+                {
+                  "name": "vda16",
+                  "type": "part",
+                  "sizeGiB": 0.9,
+                  "model": null,
+                  "rotational": true,
+                  "transport": "virtio",
+                  "fstype": "ext4",
+                  "mountpoint": "/boot"
+                }
+              ]
+            },
+            {
+              "name": "vdb",
+              "type": "disk",
+              "sizeGiB": 0.0,
+              "model": null,
+              "rotational": true,
+              "transport": "virtio",
+              "fstype": "vfat",
+              "mountpoint": null
+            }
+          ]
+        },
+        "ec2": null,
+        "runsOn": null,
+        "network": {
+          "org": "AS24940 Hetzner Online GmbH",
+          "city": "Falkenstein",
+          "region": "Saxony",
+          "country": "DE"
+        },
+        "runner": {
+          "name": "grxdyn05p86a3hbq4hstz8r5kp",
+          "environment": "self-hosted",
+          "imageOS": "ubuntu24",
+          "imageVersion": "20261201.1.1"
+        }
+      }
+    },
+    {
+      "key": "ubicloud-premium-x64--1",
+      "runnerId": "ubicloud-premium-x64",
+      "provider": "Ubicloud",
+      "arch": "x64",
+      "iteration": 1,
+      "status": "success",
+      "failedAt": null,
+      "queueSeconds": 12,
+      "jobSeconds": 1212,
+      "workloadSeconds": 1198,
+      "createdAt": "2026-12-12T02:16:14Z",
+      "startedAt": "2026-12-12T02:16:26Z",
+      "phases": [
+        {
+          "name": "checkout",
+          "seconds": 2,
+          "status": "success"
+        },
+        {
+          "name": "system packages",
+          "seconds": 8,
+          "status": "success"
+        },
+        {
+          "name": "toolchain",
+          "seconds": 7,
+          "status": "success"
+        },
+        {
+          "name": "cargo fetch",
+          "seconds": 359,
+          "status": "success"
+        },
+        {
+          "name": "rusty_v8 prebuilt",
+          "seconds": 1,
+          "status": "success"
+        },
+        {
+          "name": "cargo build",
+          "seconds": 430,
+          "status": "success"
+        },
+        {
+          "name": "cargo clippy",
+          "seconds": 391,
+          "status": "success"
+        }
+      ],
+      "runnerName": "grx3bpg60gye2p04zss953be61",
+      "runnerGroup": "Default",
+      "jobUrl": "https://github.com/runs-on-demo/benchmark-public/actions/runs/48918103232/job/150450172163",
+      "host": {
+        "collectedAt": "2026-12-12T02:16:31+00:00",
+        "arch": "x86_64",
+        "kernel": "6.14.0-1017-azure",
+        "os": "Ubuntu 24.04.5 LTS",
+        "cpu": {
+          "model": "AMD EPYC 4565P 16-Core Processor",
+          "vendor": "AuthenticAMD",
+          "logicalCpus": 4,
+          "threadsPerCore": 2,
+          "maxMHz": null,
+          "virtualization": "kvm",
+          "hypervisor": "KVM"
+        },
+        "memoryGiB": 15.62,
+        "memory": {
+          "swapGiB": 4.0,
+          "availableGiB": 14.91,
+          "swapDevices": [
+            {
+              "kind": "file",
+              "sizeGiB": 4.0
+            }
+          ],
+          "overcommit": 0,
+          "swappiness": 60
+        },
+        "manufacturer": "Cloud Hypervisor",
+        "product": "cloud-hypervisor",
+        "storage": {
+          "workspace": {
+            "path": "/home/runner/work/benchmark-public/benchmark-public",
+            "source": "/dev/vda1",
+            "target": "/",
+            "fstype": "ext4",
+            "options": "rw,noatime,journal_async_commit,nobarrier,noinit_itable,errors=remount-ro,commit=30,data=writeback",
+            "sizeGiB": 144.3,
+            "freeGiB": 82.9
+          },
+          "tmp": {
+            "path": "/tmp",
+            "source": "/dev/vda1",
+            "target": "/",
+            "fstype": "ext4",
+            "options": "rw,noatime,journal_async_commit,nobarrier,noinit_itable,errors=remount-ro,commit=30,data=writeback",
+            "sizeGiB": 144.3,
+            "freeGiB": 82.9
+          },
+          "root": {
+            "path": "/",
+            "source": "/dev/vda1",
+            "target": "/",
+            "fstype": "ext4",
+            "options": "rw,noatime,journal_async_commit,nobarrier,noinit_itable,errors=remount-ro,commit=30,data=writeback",
+            "sizeGiB": 144.3,
+            "freeGiB": 82.9
+          },
+          "docker": {
+            "path": "/var/lib/docker",
+            "source": "/dev/vda1",
+            "target": "/",
+            "fstype": "ext4",
+            "options": "rw,noatime,journal_async_commit,nobarrier,noinit_itable,errors=remount-ro,commit=30,data=writeback",
+            "sizeGiB": 144.3,
+            "freeGiB": 82.9
+          },
+          "dockerDriver": "overlay2",
+          "devices": [
+            {
+              "name": "vda",
+              "type": "disk",
+              "sizeGiB": 150.0,
+              "model": null,
+              "rotational": true,
+              "transport": "virtio",
+              "fstype": null,
+              "mountpoint": null,
+              "children": [
+                {
+                  "name": "vda1",
+                  "type": "part",
+                  "sizeGiB": 149.0,
+                  "model": null,
+                  "rotational": true,
+                  "transport": "virtio",
+                  "fstype": "ext4",
+                  "mountpoint": "/"
+                },
+                {
+                  "name": "vda14",
+                  "type": "part",
+                  "sizeGiB": 0.0,
+                  "model": null,
+                  "rotational": true,
+                  "transport": "virtio",
+                  "fstype": null,
+                  "mountpoint": null
+                },
+                {
+                  "name": "vda15",
+                  "type": "part",
+                  "sizeGiB": 0.1,
+                  "model": null,
+                  "rotational": true,
+                  "transport": "virtio",
+                  "fstype": "vfat",
+                  "mountpoint": "/boot/efi"
+                },
+                {
+                  "name": "vda16",
+                  "type": "part",
+                  "sizeGiB": 0.9,
+                  "model": null,
+                  "rotational": true,
+                  "transport": "virtio",
+                  "fstype": "ext4",
+                  "mountpoint": "/boot"
+                }
+              ]
+            },
+            {
+              "name": "vdb",
+              "type": "disk",
+              "sizeGiB": 0.0,
+              "model": null,
+              "rotational": true,
+              "transport": "virtio",
+              "fstype": "vfat",
+              "mountpoint": null
+            }
+          ]
+        },
+        "ec2": null,
+        "runsOn": null,
+        "network": {
+          "org": "AS60439 SERVERNET INTERNET LIMITED",
+          "city": "Amsterdam",
+          "region": "North Holland",
+          "country": "NL"
+        },
+        "runner": {
+          "name": "grx3bpg60gye2p04zss953be61",
+          "environment": "self-hosted",
+          "imageOS": "ubuntu24",
+          "imageVersion": "20261201.1.1"
+        }
+      }
+    },
+    {
+      "key": "ubicloud-arm64--1",
+      "runnerId": "ubicloud-arm64",
+      "provider": "Ubicloud",
+      "arch": "arm64",
+      "iteration": 1,
+      "status": "success",
+      "failedAt": null,
+      "queueSeconds": 23,
+      "jobSeconds": 4265,
+      "workloadSeconds": 4243,
+      "createdAt": "2026-12-12T02:16:14Z",
+      "startedAt": "2026-12-12T02:16:37Z",
+      "phases": [
+        {
+          "name": "checkout",
+          "seconds": 5,
+          "status": "success"
+        },
+        {
+          "name": "system packages",
+          "seconds": 36,
+          "status": "success"
+        },
+        {
+          "name": "toolchain",
+          "seconds": 10,
+          "status": "success"
+        },
+        {
+          "name": "cargo fetch",
+          "seconds": 675,
+          "status": "success"
+        },
+        {
+          "name": "rusty_v8 prebuilt",
+          "seconds": 3,
+          "status": "success"
+        },
+        {
+          "name": "cargo build",
+          "seconds": 2659,
+          "status": "success"
+        },
+        {
+          "name": "cargo clippy",
+          "seconds": 855,
+          "status": "success"
+        }
+      ],
+      "runnerName": "grm4w3v6sztp5gq0vyenvtq5nw",
+      "runnerGroup": "Default",
+      "jobUrl": "https://github.com/runs-on-demo/benchmark-public/actions/runs/48918103232/job/150450172147",
+      "host": {
+        "collectedAt": "2026-12-12T02:16:46+00:00",
+        "arch": "aarch64",
+        "kernel": "7.0.0-1020-azure",
+        "os": "Ubuntu 24.04.5 LTS",
+        "cpu": {
+          "model": "Neoverse-N1",
+          "vendor": "ARM",
+          "logicalCpus": 4,
+          "threadsPerCore": 1,
+          "maxMHz": null,
+          "virtualization": null,
+          "hypervisor": null
+        },
+        "memoryGiB": 11.64,
+        "memory": {
+          "swapGiB": 4.0,
+          "availableGiB": 11.02,
+          "swapDevices": [
+            {
+              "kind": "file",
+              "sizeGiB": 4.0
+            }
+          ],
+          "overcommit": 0,
+          "swappiness": 60
+        },
+        "manufacturer": null,
+        "product": null,
+        "storage": {
+          "workspace": {
+            "path": "/home/runner/work/benchmark-public/benchmark-public",
+            "source": "/dev/vda1",
+            "target": "/",
+            "fstype": "ext4",
+            "options": "rw,noatime,journal_async_commit,nobarrier,noinit_itable,errors=remount-ro,commit=30,data=writeback",
+            "sizeGiB": 144.3,
+            "freeGiB": 104.1
+          },
+          "tmp": {
+            "path": "/tmp",
+            "source": "/dev/vda1",
+            "target": "/",
+            "fstype": "ext4",
+            "options": "rw,noatime,journal_async_commit,nobarrier,noinit_itable,errors=remount-ro,commit=30,data=writeback",
+            "sizeGiB": 144.3,
+            "freeGiB": 104.1
+          },
+          "root": {
+            "path": "/",
+            "source": "/dev/vda1",
+            "target": "/",
+            "fstype": "ext4",
+            "options": "rw,noatime,journal_async_commit,nobarrier,noinit_itable,errors=remount-ro,commit=30,data=writeback",
+            "sizeGiB": 144.3,
+            "freeGiB": 104.1
+          },
+          "docker": {
+            "path": "/var/lib/docker",
+            "source": "/dev/vda1",
+            "target": "/",
+            "fstype": "ext4",
+            "options": "rw,noatime,journal_async_commit,nobarrier,noinit_itable,errors=remount-ro,commit=30,data=writeback",
+            "sizeGiB": 144.3,
+            "freeGiB": 104.1
+          },
+          "dockerDriver": "overlay2",
+          "devices": [
+            {
+              "name": "vda",
+              "type": "disk",
+              "sizeGiB": 150.0,
+              "model": null,
+              "rotational": true,
+              "transport": "virtio",
+              "fstype": null,
+              "mountpoint": null,
+              "children": [
+                {
+                  "name": "vda1",
+                  "type": "part",
+                  "sizeGiB": 149.0,
+                  "model": null,
+                  "rotational": true,
+                  "transport": "virtio",
+                  "fstype": "ext4",
+                  "mountpoint": "/"
+                },
+                {
+                  "name": "vda15",
+                  "type": "part",
+                  "sizeGiB": 0.1,
+                  "model": null,
+                  "rotational": true,
+                  "transport": "virtio",
+                  "fstype": "vfat",
+                  "mountpoint": "/boot/efi"
+                },
+                {
+                  "name": "vda16",
+                  "type": "part",
+                  "sizeGiB": 0.9,
+                  "model": null,
+                  "rotational": true,
+                  "transport": "virtio",
+                  "fstype": "ext4",
+                  "mountpoint": "/boot"
+                }
+              ]
+            },
+            {
+              "name": "vdb",
+              "type": "disk",
+              "sizeGiB": 0.0,
+              "model": null,
+              "rotational": true,
+              "transport": "virtio",
+              "fstype": "vfat",
+              "mountpoint": null
+            }
+          ]
+        },
+        "ec2": null,
+        "runsOn": null,
+        "network": {
+          "org": "AS28753 Leaseweb Deutschland GmbH",
+          "city": "Frankfurt am Main",
+          "region": "Hesse",
+          "country": "DE"
+        },
+        "runner": {
+          "name": "grm4w3v6sztp5gq0vyenvtq5nw",
+          "environment": "self-hosted",
+          "imageOS": "ubuntu24-arm64",
+          "imageVersion": "20261201.1.1"
+        }
+      }
+    },
+    {
+      "key": "avrea-x64--1",
+      "runnerId": "avrea-x64",
+      "provider": "Avrea",
+      "arch": "x64",
+      "iteration": 1,
+      "status": "success",
+      "failedAt": null,
+      "queueSeconds": 5,
+      "jobSeconds": 738,
+      "workloadSeconds": 727,
+      "createdAt": "2026-12-12T02:16:14Z",
+      "startedAt": "2026-12-12T02:16:19Z",
+      "phases": [
+        {
+          "name": "checkout",
+          "seconds": 4,
+          "status": "success"
+        },
+        {
+          "name": "system packages",
+          "seconds": 3,
+          "status": "success"
+        },
+        {
+          "name": "toolchain",
+          "seconds": 5,
+          "status": "success"
+        },
+        {
+          "name": "cargo fetch",
+          "seconds": 301,
+          "status": "success"
+        },
+        {
+          "name": "rusty_v8 prebuilt",
+          "seconds": 2,
+          "status": "success"
+        },
+        {
+          "name": "cargo build",
+          "seconds": 208,
+          "status": "success"
+        },
+        {
+          "name": "cargo clippy",
+          "seconds": 204,
+          "status": "success"
+        }
+      ],
+      "runnerName": "avrea-exe-01a26809629270388d7282980bf61f3d",
+      "runnerGroup": "Default",
+      "jobUrl": "https://github.com/runs-on-demo/benchmark-public/actions/runs/48918103232/job/150450172209",
+      "host": {
+        "collectedAt": "2026-12-12T02:16:24+00:00",
+        "arch": "x86_64",
+        "kernel": "7.3.7-avrea",
+        "os": "Ubuntu 24.04.5 LTS",
+        "cpu": {
+          "model": "AMD EPYC 4585PX 16-Core Processor",
+          "vendor": "AuthenticAMD",
+          "logicalCpus": 4,
+          "threadsPerCore": 1,
+          "maxMHz": null,
+          "virtualization": "kvm",
+          "hypervisor": "KVM"
+        },
+        "memoryGiB": 14.7,
+        "memory": {
+          "swapGiB": 3.0,
+          "availableGiB": 13.87,
+          "swapDevices": [
+            {
+              "kind": "file",
+              "sizeGiB": 3.0
+            }
+          ],
+          "overcommit": 0,
+          "swappiness": 10,
+          "zram": [
+            "zram0"
+          ]
+        },
+        "manufacturer": "Cloud Hypervisor",
+        "product": "cloud-hypervisor",
+        "storage": {
+          "workspace": {
+            "path": "/home/runner/_work/benchmark-public/benchmark-public",
+            "source": "/dev/vda",
+            "target": "/",
+            "fstype": "ext4",
+            "options": "rw,relatime,discard,nobarrier,errors=remount-ro,commit=30",
+            "sizeGiB": 145.2,
+            "freeGiB": 86.1
+          },
+          "tmp": {
+            "path": "/tmp",
+            "source": "/dev/vda",
+            "target": "/",
+            "fstype": "ext4",
+            "options": "rw,relatime,discard,nobarrier,errors=remount-ro,commit=30",
+            "sizeGiB": 145.2,
+            "freeGiB": 86.1
+          },
+          "root": {
+            "path": "/",
+            "source": "/dev/vda",
+            "target": "/",
+            "fstype": "ext4",
+            "options": "rw,relatime,discard,nobarrier,errors=remount-ro,commit=30",
+            "sizeGiB": 145.2,
+            "freeGiB": 86.1
+          },
+          "docker": {
+            "path": "/var/lib/docker",
+            "source": "/dev/vda",
+            "target": "/",
+            "fstype": "ext4",
+            "options": "rw,relatime,discard,nobarrier,errors=remount-ro,commit=30",
+            "sizeGiB": 145.2,
+            "freeGiB": 86.1
+          },
+          "dockerDriver": "overlayfs",
+          "devices": [
+            {
+              "name": "nullb0",
+              "type": "disk",
+              "sizeGiB": 250.0,
+              "model": null,
+              "rotational": false,
+              "transport": null,
+              "fstype": null,
+              "mountpoint": null
+            },
+            {
+              "name": "zram0",
+              "type": "disk",
+              "sizeGiB": null,
+              "model": null,
+              "rotational": false,
+              "transport": null,
+              "fstype": null,
+              "mountpoint": null
+            },
+            {
+              "name": "vda",
+              "type": "disk",
+              "sizeGiB": 150.0,
+              "model": null,
+              "rotational": true,
+              "transport": "virtio",
+              "fstype": "ext4",
+              "mountpoint": "/"
+            },
+            {
+              "name": "vdb",
+              "type": "disk",
+              "sizeGiB": 0.1,
+              "model": null,
+              "rotational": true,
+              "transport": "virtio",
+              "fstype": "ext4",
+              "mountpoint": "/run/avrea-tools/3c55f920d0e8b5ecfb629fb8144e5ac194310bbe7640a84fecbac275ad924b5b"
+            }
+          ]
+        },
+        "ec2": null,
+        "runsOn": null,
+        "network": {
+          "org": "AS16276 OVH SAS",
+          "city": "Roubaix",
+          "region": "Hauts-de-France",
+          "country": "FR"
+        },
+        "runner": {
+          "name": "avrea-exe-01a26809629270388d7282980bf61f3d",
+          "environment": "self-hosted",
+          "imageOS": "ubuntu24",
+          "imageVersion": "20261204.0941.rim-01a2406e5fe875dc90b034994a52664e"
+        }
+      }
+    },
+    {
+      "key": "avrea-arm64--1",
+      "runnerId": "avrea-arm64",
+      "provider": "Avrea",
+      "arch": "arm64",
+      "iteration": 1,
+      "status": "success",
+      "failedAt": null,
+      "queueSeconds": 9,
+      "jobSeconds": 1055,
+      "workloadSeconds": 1041,
+      "createdAt": "2026-12-12T02:16:14Z",
+      "startedAt": "2026-12-12T02:16:23Z",
+      "phases": [
+        {
+          "name": "checkout",
+          "seconds": 3,
+          "status": "success"
+        },
+        {
+          "name": "system packages",
+          "seconds": 6,
+          "status": "success"
+        },
+        {
+          "name": "toolchain",
+          "seconds": 22,
+          "status": "success"
+        },
+        {
+          "name": "cargo fetch",
+          "seconds": 331,
+          "status": "success"
+        },
+        {
+          "name": "rusty_v8 prebuilt",
+          "seconds": 2,
+          "status": "success"
+        },
+        {
+          "name": "cargo build",
+          "seconds": 472,
+          "status": "success"
+        },
+        {
+          "name": "cargo clippy",
+          "seconds": 205,
+          "status": "success"
+        }
+      ],
+      "runnerName": "avrea-exe-01a2680962917ad79b527276baa34ca9",
+      "runnerGroup": "Default",
+      "jobUrl": "https://github.com/runs-on-demo/benchmark-public/actions/runs/48918103232/job/150450172194",
+      "host": {
+        "collectedAt": "2026-12-12T02:16:27+00:00",
+        "arch": "aarch64",
+        "kernel": "7.3.7-avrea",
+        "os": "Ubuntu 24.04.5 LTS",
+        "cpu": {
+          "model": "-",
+          "vendor": "Apple",
+          "logicalCpus": 4,
+          "threadsPerCore": 1,
+          "maxMHz": null,
+          "virtualization": "vm-other",
+          "hypervisor": null
+        },
+        "memoryGiB": 14.68,
+        "memory": {
+          "swapGiB": 3.0,
+          "availableGiB": 14.09,
+          "swapDevices": [
+            {
+              "kind": "file",
+              "sizeGiB": 3.0
+            }
+          ],
+          "overcommit": 0,
+          "swappiness": 10,
+          "zram": [
+            "zram0"
+          ]
+        },
+        "manufacturer": "",
+        "product": "",
+        "storage": {
+          "workspace": {
+            "path": "/home/runner/_work/benchmark-public/benchmark-public",
+            "source": "/dev/vda1",
+            "target": "/",
+            "fstype": "ext4",
+            "options": "rw,relatime,discard,nobarrier,errors=remount-ro,commit=30",
+            "sizeGiB": 144.3,
+            "freeGiB": 88.1
+          },
+          "tmp": {
+            "path": "/tmp",
+            "source": "/dev/vda1",
+            "target": "/",
+            "fstype": "ext4",
+            "options": "rw,relatime,discard,nobarrier,errors=remount-ro,commit=30",
+            "sizeGiB": 144.3,
+            "freeGiB": 88.1
+          },
+          "root": {
+            "path": "/",
+            "source": "/dev/vda1",
+            "target": "/",
+            "fstype": "ext4",
+            "options": "rw,relatime,discard,nobarrier,errors=remount-ro,commit=30",
+            "sizeGiB": 144.3,
+            "freeGiB": 88.1
+          },
+          "docker": {
+            "path": "/var/lib/docker",
+            "source": "/dev/vda1",
+            "target": "/",
+            "fstype": "ext4",
+            "options": "rw,relatime,discard,nobarrier,errors=remount-ro,commit=30",
+            "sizeGiB": 144.3,
+            "freeGiB": 88.1
+          },
+          "dockerDriver": "overlayfs",
+          "devices": [
+            {
+              "name": "nullb0",
+              "type": "disk",
+              "sizeGiB": 250.0,
+              "model": null,
+              "rotational": false,
+              "transport": null,
+              "fstype": null,
+              "mountpoint": null
+            },
+            {
+              "name": "zram0",
+              "type": "disk",
+              "sizeGiB": null,
+              "model": null,
+              "rotational": false,
+              "transport": null,
+              "fstype": null,
+              "mountpoint": null
+            },
+            {
+              "name": "vda",
+              "type": "disk",
+              "sizeGiB": 150.0,
+              "model": null,
+              "rotational": true,
+              "transport": "virtio",
+              "fstype": null,
+              "mountpoint": null,
+              "children": [
+                {
+                  "name": "vda1",
+                  "type": "part",
+                  "sizeGiB": 149.0,
+                  "model": null,
+                  "rotational": true,
+                  "transport": "virtio",
+                  "fstype": "ext4",
+                  "mountpoint": "/"
+                },
+                {
+                  "name": "vda15",
+                  "type": "part",
+                  "sizeGiB": 0.1,
+                  "model": null,
+                  "rotational": true,
+                  "transport": "virtio",
+                  "fstype": "vfat",
+                  "mountpoint": null
+                },
+                {
+                  "name": "vda16",
+                  "type": "part",
+                  "sizeGiB": 0.9,
+                  "model": null,
+                  "rotational": true,
+                  "transport": "virtio",
+                  "fstype": "ext4",
+                  "mountpoint": null
+                }
+              ]
+            },
+            {
+              "name": "vdb",
+              "type": "disk",
+              "sizeGiB": 0.0,
+              "model": null,
+              "rotational": true,
+              "transport": "virtio",
+              "fstype": "iso9660",
+              "mountpoint": null
+            }
+          ]
+        },
+        "ec2": null,
+        "runsOn": null,
+        "network": {
+          "org": "AS209378 Inios Oy",
+          "city": "Helsinki",
+          "region": "Uusimaa",
+          "country": "FI"
+        },
+        "runner": {
+          "name": "avrea-exe-01a2680962917ad79b527276baa34ca9",
+          "environment": "self-hosted",
+          "imageOS": "ubuntu24",
+          "imageVersion": "20261204.0820.rim-01a24024227b70298cfcd359c9fc39bf"
+        }
+      }
+    },
+    {
+      "key": "starsling-x64--1",
+      "runnerId": "starsling-x64",
+      "provider": "StarSling",
+      "arch": "x64",
+      "iteration": 1,
+      "status": "failure",
+      "failedAt": "cargo clippy",
+      "queueSeconds": 8,
+      "jobSeconds": 634,
+      "workloadSeconds": null,
+      "createdAt": "2026-12-12T02:16:14Z",
+      "startedAt": "2026-12-12T02:16:22Z",
+      "phases": [
+        {
+          "name": "checkout",
+          "seconds": 4,
+          "status": "success"
+        },
+        {
+          "name": "system packages",
+          "seconds": 6,
+          "status": "success"
+        },
+        {
+          "name": "toolchain",
+          "seconds": 7,
+          "status": "success"
+        },
+        {
+          "name": "cargo fetch",
+          "seconds": 341,
+          "status": "success"
+        },
+        {
+          "name": "rusty_v8 prebuilt",
+          "seconds": 1,
+          "status": "success"
+        },
+        {
+          "name": "cargo build",
+          "seconds": 220,
+          "status": "success"
+        },
+        {
+          "name": "cargo clippy",
+          "seconds": null,
+          "status": "in_progress"
+        }
+      ],
+      "runnerName": "starsling-z-79b06a94377945f6b5ef4131ab470b69",
+      "runnerGroup": "default",
+      "jobUrl": "https://github.com/runs-on-demo/benchmark-public/actions/runs/48918103232/job/150450172196",
+      "host": null,
+      "reason": "runner lost",
+      "annotations": {
+        "errors": [
+          "Unhandled exception. System.IO.IOException: No space left on device : '/home/runner/_diag/Worker_20261212-021622-utc.log' at System.IO.RandomAccess.WriteAtOffset(SafeFileHandle handle, ReadOnlySpan`1 buffer, Int64 fileOffset) at System.IO.StreamWriter.Flush(Boolean flushStream, Boolean flushEncoder)"
+        ]
+      }
+    },
+    {
+      "key": "sengi-x64--1",
+      "runnerId": "sengi-x64",
+      "provider": "Sengi",
+      "arch": "x64",
+      "iteration": 1,
+      "status": "success",
+      "failedAt": null,
+      "queueSeconds": 11,
+      "jobSeconds": 1443,
+      "workloadSeconds": 1429,
+      "createdAt": "2026-12-12T02:16:14Z",
+      "startedAt": "2026-12-12T02:16:25Z",
+      "phases": [
+        {
+          "name": "checkout",
+          "seconds": 2,
+          "status": "success"
+        },
+        {
+          "name": "system packages",
+          "seconds": 15,
+          "status": "success"
+        },
+        {
+          "name": "toolchain",
+          "seconds": 8,
+          "status": "success"
+        },
+        {
+          "name": "cargo fetch",
+          "seconds": 423,
+          "status": "success"
+        },
+        {
+          "name": "rusty_v8 prebuilt",
+          "seconds": 0,
+          "status": "success"
+        },
+        {
+          "name": "cargo build",
+          "seconds": 502,
+          "status": "success"
+        },
+        {
+          "name": "cargo clippy",
+          "seconds": 479,
+          "status": "success"
+        }
+      ],
+      "runnerName": "grf8wcqhh7hy7qwyhpq89reqg4",
+      "runnerGroup": "Default",
+      "jobUrl": "https://github.com/runs-on-demo/benchmark-public/actions/runs/48918103232/job/150450172228",
+      "host": {
+        "collectedAt": "2026-12-12T02:16:29+00:00",
+        "arch": "x86_64",
+        "kernel": "6.14.0-1017-azure",
+        "os": "Ubuntu 24.04.5 LTS",
+        "cpu": {
+          "model": "AMD Ryzen 9 9950X 16-Core Processor",
+          "vendor": "AuthenticAMD",
+          "logicalCpus": 4,
+          "threadsPerCore": 2,
+          "maxMHz": null,
+          "virtualization": "kvm",
+          "hypervisor": "KVM"
+        },
+        "memoryGiB": 15.62,
+        "memory": {
+          "swapGiB": 4.0,
+          "availableGiB": 14.82,
+          "swapDevices": [
+            {
+              "kind": "file",
+              "sizeGiB": 4.0
+            }
+          ],
+          "overcommit": 0,
+          "swappiness": 60
+        },
+        "manufacturer": "Cloud Hypervisor",
+        "product": "cloud-hypervisor",
+        "storage": {
+          "workspace": {
+            "path": "/home/runner/work/benchmark-public/benchmark-public",
+            "source": "/dev/vda1",
+            "target": "/",
+            "fstype": "ext4",
+            "options": "rw,relatime,discard,errors=remount-ro,commit=30",
+            "sizeGiB": 144.3,
+            "freeGiB": 87.8
+          },
+          "tmp": {
+            "path": "/tmp",
+            "source": "/dev/vda1",
+            "target": "/",
+            "fstype": "ext4",
+            "options": "rw,relatime,discard,errors=remount-ro,commit=30",
+            "sizeGiB": 144.3,
+            "freeGiB": 87.8
+          },
+          "root": {
+            "path": "/",
+            "source": "/dev/vda1",
+            "target": "/",
+            "fstype": "ext4",
+            "options": "rw,relatime,discard,errors=remount-ro,commit=30",
+            "sizeGiB": 144.3,
+            "freeGiB": 87.8
+          },
+          "docker": {
+            "path": "/var/lib/docker",
+            "source": "/dev/vda1",
+            "target": "/",
+            "fstype": "ext4",
+            "options": "rw,relatime,discard,errors=remount-ro,commit=30",
+            "sizeGiB": 144.3,
+            "freeGiB": 87.8
+          },
+          "dockerDriver": "overlayfs",
+          "devices": [
+            {
+              "name": "vda",
+              "type": "disk",
+              "sizeGiB": 150.0,
+              "model": null,
+              "rotational": true,
+              "transport": "virtio",
+              "fstype": null,
+              "mountpoint": null,
+              "children": [
+                {
+                  "name": "vda1",
+                  "type": "part",
+                  "sizeGiB": 149.0,
+                  "model": null,
+                  "rotational": true,
+                  "transport": "virtio",
+                  "fstype": "ext4",
+                  "mountpoint": "/"
+                },
+                {
+                  "name": "vda14",
+                  "type": "part",
+                  "sizeGiB": 0.0,
+                  "model": null,
+                  "rotational": true,
+                  "transport": "virtio",
+                  "fstype": null,
+                  "mountpoint": null
+                },
+                {
+                  "name": "vda15",
+                  "type": "part",
+                  "sizeGiB": 0.1,
+                  "model": null,
+                  "rotational": true,
+                  "transport": "virtio",
+                  "fstype": "vfat",
+                  "mountpoint": "/boot/efi"
+                },
+                {
+                  "name": "vda16",
+                  "type": "part",
+                  "sizeGiB": 0.9,
+                  "model": null,
+                  "rotational": true,
+                  "transport": "virtio",
+                  "fstype": "ext4",
+                  "mountpoint": "/boot"
+                }
+              ]
+            },
+            {
+              "name": "vdb",
+              "type": "disk",
+              "sizeGiB": 0.0,
+              "model": null,
+              "rotational": true,
+              "transport": "virtio",
+              "fstype": "vfat",
+              "mountpoint": null
+            }
+          ]
+        },
+        "ec2": null,
+        "runsOn": null,
+        "network": {
+          "org": "AS16276 OVH SAS",
+          "city": "Roubaix",
+          "region": "Hauts-de-France",
+          "country": "FR"
+        },
+        "runner": {
+          "name": "grf8wcqhh7hy7qwyhpq89reqg4",
+          "environment": "self-hosted",
+          "imageOS": "ubuntu24",
+          "imageVersion": "20260930.1.0"
+        }
+      }
+    },
+    {
+      "key": "sengi-premium-x64--1",
+      "runnerId": "sengi-premium-x64",
+      "provider": "Sengi",
+      "arch": "x64",
+      "iteration": 1,
+      "status": "success",
+      "failedAt": null,
+      "queueSeconds": 10,
+      "jobSeconds": 1005,
+      "workloadSeconds": 988,
+      "createdAt": "2026-12-12T02:16:14Z",
+      "startedAt": "2026-12-12T02:16:24Z",
+      "phases": [
+        {
+          "name": "checkout",
+          "seconds": 4,
+          "status": "success"
+        },
+        {
+          "name": "system packages",
+          "seconds": 8,
+          "status": "success"
+        },
+        {
+          "name": "toolchain",
+          "seconds": 7,
+          "status": "success"
+        },
+        {
+          "name": "cargo fetch",
+          "seconds": 366,
+          "status": "success"
+        },
+        {
+          "name": "rusty_v8 prebuilt",
+          "seconds": 1,
+          "status": "success"
+        },
+        {
+          "name": "cargo build",
+          "seconds": 315,
+          "status": "success"
+        },
+        {
+          "name": "cargo clippy",
+          "seconds": 287,
+          "status": "success"
+        }
+      ],
+      "runnerName": "gr1vgkwdp8z27j7p3vrv7190jr",
+      "runnerGroup": "Default",
+      "jobUrl": "https://github.com/runs-on-demo/benchmark-public/actions/runs/48918103232/job/150450172171",
+      "host": {
+        "collectedAt": "2026-12-12T02:16:30+00:00",
+        "arch": "x86_64",
+        "kernel": "6.14.0-1017-azure",
+        "os": "Ubuntu 24.04.5 LTS",
+        "cpu": {
+          "model": "AMD EPYC 9655P 96-Core Processor",
+          "vendor": "AuthenticAMD",
+          "logicalCpus": 4,
+          "threadsPerCore": 2,
+          "maxMHz": null,
+          "virtualization": "kvm",
+          "hypervisor": "KVM"
+        },
+        "memoryGiB": 15.62,
+        "memory": {
+          "swapGiB": 4.0,
+          "availableGiB": 14.85,
+          "swapDevices": [
+            {
+              "kind": "file",
+              "sizeGiB": 4.0
+            }
+          ],
+          "overcommit": 0,
+          "swappiness": 60
+        },
+        "manufacturer": "Cloud Hypervisor",
+        "product": "cloud-hypervisor",
+        "storage": {
+          "workspace": {
+            "path": "/home/runner/work/benchmark-public/benchmark-public",
+            "source": "/dev/vda1",
+            "target": "/",
+            "fstype": "ext4",
+            "options": "rw,relatime,discard,errors=remount-ro,commit=30",
+            "sizeGiB": 144.3,
+            "freeGiB": 87.8
+          },
+          "tmp": {
+            "path": "/tmp",
+            "source": "/dev/vda1",
+            "target": "/",
+            "fstype": "ext4",
+            "options": "rw,relatime,discard,errors=remount-ro,commit=30",
+            "sizeGiB": 144.3,
+            "freeGiB": 87.8
+          },
+          "root": {
+            "path": "/",
+            "source": "/dev/vda1",
+            "target": "/",
+            "fstype": "ext4",
+            "options": "rw,relatime,discard,errors=remount-ro,commit=30",
+            "sizeGiB": 144.3,
+            "freeGiB": 87.8
+          },
+          "docker": {
+            "path": "/var/lib/docker",
+            "source": "/dev/vda1",
+            "target": "/",
+            "fstype": "ext4",
+            "options": "rw,relatime,discard,errors=remount-ro,commit=30",
+            "sizeGiB": 144.3,
+            "freeGiB": 87.8
+          },
+          "dockerDriver": "overlayfs",
+          "devices": [
+            {
+              "name": "vda",
+              "type": "disk",
+              "sizeGiB": 150.0,
+              "model": null,
+              "rotational": true,
+              "transport": "virtio",
+              "fstype": null,
+              "mountpoint": null,
+              "children": [
+                {
+                  "name": "vda1",
+                  "type": "part",
+                  "sizeGiB": 149.0,
+                  "model": null,
+                  "rotational": true,
+                  "transport": "virtio",
+                  "fstype": "ext4",
+                  "mountpoint": "/"
+                },
+                {
+                  "name": "vda14",
+                  "type": "part",
+                  "sizeGiB": 0.0,
+                  "model": null,
+                  "rotational": true,
+                  "transport": "virtio",
+                  "fstype": null,
+                  "mountpoint": null
+                },
+                {
+                  "name": "vda15",
+                  "type": "part",
+                  "sizeGiB": 0.1,
+                  "model": null,
+                  "rotational": true,
+                  "transport": "virtio",
+                  "fstype": "vfat",
+                  "mountpoint": "/boot/efi"
+                },
+                {
+                  "name": "vda16",
+                  "type": "part",
+                  "sizeGiB": 0.9,
+                  "model": null,
+                  "rotational": true,
+                  "transport": "virtio",
+                  "fstype": "ext4",
+                  "mountpoint": "/boot"
+                }
+              ]
+            },
+            {
+              "name": "vdb",
+              "type": "disk",
+              "sizeGiB": 0.0,
+              "model": null,
+              "rotational": true,
+              "transport": "virtio",
+              "fstype": "vfat",
+              "mountpoint": null
+            }
+          ]
+        },
+        "ec2": null,
+        "runsOn": null,
+        "network": {
+          "org": "AS49981 WorldStream B.V.",
+          "city": "Naaldwijk",
+          "region": "South Holland",
+          "country": "NL"
+        },
+        "runner": {
+          "name": "gr1vgkwdp8z27j7p3vrv7190jr",
+          "environment": "self-hosted",
+          "imageOS": "ubuntu24",
+          "imageVersion": "20260930.1.0"
+        }
+      }
+    },
+    {
+      "key": "codebuild-x64--1",
+      "runnerId": "codebuild-x64",
+      "provider": "AWS CodeBuild",
+      "arch": "x64",
+      "iteration": 1,
+      "status": "failure",
+      "failedAt": "cargo clippy",
+      "queueSeconds": 17,
+      "jobSeconds": 1843,
+      "workloadSeconds": null,
+      "createdAt": "2026-12-12T02:16:14Z",
+      "startedAt": "2026-12-12T02:16:31Z",
+      "phases": [
+        {
+          "name": "checkout",
+          "seconds": 2,
+          "status": "success"
+        },
+        {
+          "name": "system packages",
+          "seconds": 20,
+          "status": "success"
+        },
+        {
+          "name": "toolchain",
+          "seconds": 11,
+          "status": "success"
+        },
+        {
+          "name": "cargo fetch",
+          "seconds": 531,
+          "status": "success"
+        },
+        {
+          "name": "rusty_v8 prebuilt",
+          "seconds": 1,
+          "status": "success"
+        },
+        {
+          "name": "cargo build",
+          "seconds": 567,
+          "status": "success"
+        },
+        {
+          "name": "cargo clippy",
+          "seconds": 683,
+          "status": "failure"
+        }
+      ],
+      "runnerName": "0e04b179-91b6-461e-b64e-54ad8116f271",
+      "runnerGroup": "Default",
+      "jobUrl": "https://github.com/runs-on-demo/benchmark-public/actions/runs/48918103232/job/150450172233",
+      "host": {
+        "collectedAt": "2026-12-12T02:16:42+00:00",
+        "arch": "x86_64",
+        "kernel": "4.14.355-287.777.amzn2.x86_64",
+        "os": "Ubuntu 24.04.5 LTS",
+        "cpu": {
+          "model": "Intel(R) Xeon(R) Platinum 8488C",
+          "vendor": "GenuineIntel",
+          "logicalCpus": 4,
+          "threadsPerCore": 2,
+          "maxMHz": null,
+          "virtualization": "docker",
+          "hypervisor": "KVM"
+        },
+        "memoryGiB": 7.62,
+        "memory": {
+          "swapGiB": 0.0,
+          "availableGiB": 6.74,
+          "swapDevices": [],
+          "overcommit": 0,
+          "swappiness": 60
+        },
+        "manufacturer": null,
+        "product": null,
+        "storage": {
+          "workspace": {
+            "path": "/codebuild/output/src1402907488/src/actions-runner/_work/benchmark-public/benchmark-public",
+            "source": "/dev/nvme0n1p1[/codebuild/output]",
+            "target": "/codebuild/output",
+            "fstype": "xfs",
+            "options": "rw,noatime,attr2,inode64,noquota",
+            "sizeGiB": 317.0,
+            "freeGiB": 156.8
+          },
+          "tmp": {
+            "path": "/tmp",
+            "source": "overlay",
+            "target": "/",
+            "fstype": "overlay",
+            "options": "rw,relatime,lowerdir=/var/lib/docker/overlay2/l/JE5ZDASUQ7QHHNE2A5XHKAVJLB:/var/lib/docker/overlay2/l/VYRABOO2VU5QGGTYRKMY2MNYRS:/var/lib/docker/overlay2/l/FRG4XVWZY32HVL4INM72O2ZDBA:/var/lib/docker/overlay2/l/3IBGGKSQQCT62YREMTHC7XKZPJ:/var/lib/docker/overlay2/l/Y6X2VCIYWBMLHYFDTUZ5UQEKLZ:/var/lib/docker/overlay2/l/NSPZ222UAPQMOO52WLL7HX5XBG:/var/lib/docker/overlay2/l/2UHQ7YPMSXDVWLTJFKHWBJUG44:/var/lib/docker/overlay2/l/GHURDOWJMGZW6R4EVRI2LIMR27:/var/lib/docker/overlay2/l/IYHELDLFSSHWWJZRIVRZQNB5G3:/var/lib/docker/overlay2/l/FBNXT2NDHAZBX6ZVPFME3HYZJF:/var/lib/docker/overlay2/l/JZ5SZWHZRWCQ2AWJROUFGVVW5E:/var/lib/docker/overlay2/l/WQDOX2PMH3QMYAIEJZNZD6MQNJ:/var/lib/docker/overlay2/l/OREMQU2IQCNDYIEYYCB7SF3O4E:/var/lib/docker/overlay2/l/BAD7D3RHYEBWLARE2CSPFQ7NNJ:/var/lib/docker/overlay2/l/N4LLEWFXHUTFSRHVNLPGJ5TQYW:/var/lib/docker/overlay2/l/GOCUCNFXD5PJ5GQOUBY4ODKD7S:/var/lib/docker/overlay2/l/DCPTIITFABIV646OUWJIOPSFOZ:/var/lib/docker/overlay2/l/E7ZKWRSQYYIN3XBBXPFWZX3E4U:/var/lib/docker/overlay2/l/OA463OZ77VUSUN34IS64FYYZFV:/var/lib/docker/overlay2/l/ADTPTXMMKOXUVYYBZUDPWHFBSU:/var/lib/docker/overlay2/l/AI44XYINJKRHN5HXAU7GIOFWK5:/var/lib/docker/overlay2/l/E6CA4A72GSL4HB5M7V3L7HWM7W:/var/lib/docker/overlay2/l/6CCPUTGHACLPZW6CSD7YQ4MJIG:/var/lib/docker/overlay2/l/7HZD3PCCCXJN5SVXWHGI6AVCLZ:/var/lib/docker/overlay2/l/OUBXP7PP5DZHCYWW2CPUII37A2:/var/lib/docker/overlay2/l/YPIFEBL3GHTN5ULIEKJEY4A4BO:/var/lib/docker/overlay2/l/YIAIUZYQDTXURQ3TRLHZVAF5RC:/var/lib/docker/overlay2/l/PTLAX4QRT7J7HMMQREKY7FPM22:/var/lib/docker/overlay2/l/4PEYEYFELQKS5GGQDKEWTCTSDK:/var/lib/docker/overlay2/l/65VADYGJR5FVDTQL2UO7Q3COYG:/var/lib/docker/overlay2/l/ZDGGWZZOIBI4YEOILBT2URSU63:/var/lib/docker/overlay2/l/62T3YU5T5GQMZ7BIY5NPWGUFCS:/var/lib/docker/overlay2/l/XJGXJ3DPAQBLFFFCASANFSYS5F:/var/lib/docker/overlay2/l/5N7GBGLRWCSXCXGW3T6KONHOBM:/var/lib/docker/overlay2/l/7YNWXE7EVSCVBK72DE67XVB7EV:/var/lib/docker/overlay2/l/Y4NGOTYCHRGZNPLQZW75WKU75H:/var/lib/docker/overlay2/l/LV57MOHNQCIJGKFT3ZOWFYGVLH:/var/lib/docker/overlay2/l/P22XGLSP5HTIH6X5PZWBKYIXMU:/var/lib/docker/overlay2/l/7LH26MDSJPN4WMDXH7TZMV6JEX:/var/lib/docker/overlay2/l/5ZOPK3QINH2QKTLLDYAVNQMQKT:/var/lib/docker/overlay2/l/UTG2KVYT2UPRYYYPISIQ3FST4F:/var/lib/docker/overlay2/l/RRLY5DTKOJTYGQDDGEK6PRJNQY:/var/lib/docker/overlay2/l/ZZZLJAIKWU3DE3VBPELHOOEF57:/var/lib/docker/overlay2/l/DM4AYYXAIL4HBSPYIFALCHKC55:/var/lib/docker/overlay2/l/6BYP4IXGNWDVKC6MMJK7IJA2EH:/var/lib/docker/overlay2/l/DSDNIGKPSL5OOPREPFYX7PPDOI:/var/lib/docker/overlay2/l/6QN7J3OQYXL7XCXPCXZXL7L7BN:/var/lib/docker/overlay2/l/32FYEMENQ5UI5NCVN6VTKFEYZH:/var/lib/docker/overlay2/l/6GV6TBBUK7K526BF2A7W6PTPLE:/var/lib/docker/overlay2/l/NETJXENQUYDW26M7VL527Z4I3D:/var/lib/docker/overlay2/l/24QL33NTB5KFJHIDP4YIOPOJCL:/var/lib/docker/overlay2/l/BQ42XNPI6I76VN6WP3DS52WHT2,upperdir=/var/lib/docker/overlay2/e810197dbf462c14b00025e413aa6156f8d0b405c1f21f588036eb9513f6d485/diff,workdir=/var/lib/docker/overlay2/e810197dbf462c14b00025e413aa6156f8d0b405c1f21f588036eb9513f6d485/work",
+            "sizeGiB": 317.0,
+            "freeGiB": 156.8
+          },
+          "root": {
+            "path": "/",
+            "source": "overlay",
+            "target": "/",
+            "fstype": "overlay",
+            "options": "rw,relatime,lowerdir=/var/lib/docker/overlay2/l/JE5ZDASUQ7QHHNE2A5XHKAVJLB:/var/lib/docker/overlay2/l/VYRABOO2VU5QGGTYRKMY2MNYRS:/var/lib/docker/overlay2/l/FRG4XVWZY32HVL4INM72O2ZDBA:/var/lib/docker/overlay2/l/3IBGGKSQQCT62YREMTHC7XKZPJ:/var/lib/docker/overlay2/l/Y6X2VCIYWBMLHYFDTUZ5UQEKLZ:/var/lib/docker/overlay2/l/NSPZ222UAPQMOO52WLL7HX5XBG:/var/lib/docker/overlay2/l/2UHQ7YPMSXDVWLTJFKHWBJUG44:/var/lib/docker/overlay2/l/GHURDOWJMGZW6R4EVRI2LIMR27:/var/lib/docker/overlay2/l/IYHELDLFSSHWWJZRIVRZQNB5G3:/var/lib/docker/overlay2/l/FBNXT2NDHAZBX6ZVPFME3HYZJF:/var/lib/docker/overlay2/l/JZ5SZWHZRWCQ2AWJROUFGVVW5E:/var/lib/docker/overlay2/l/WQDOX2PMH3QMYAIEJZNZD6MQNJ:/var/lib/docker/overlay2/l/OREMQU2IQCNDYIEYYCB7SF3O4E:/var/lib/docker/overlay2/l/BAD7D3RHYEBWLARE2CSPFQ7NNJ:/var/lib/docker/overlay2/l/N4LLEWFXHUTFSRHVNLPGJ5TQYW:/var/lib/docker/overlay2/l/GOCUCNFXD5PJ5GQOUBY4ODKD7S:/var/lib/docker/overlay2/l/DCPTIITFABIV646OUWJIOPSFOZ:/var/lib/docker/overlay2/l/E7ZKWRSQYYIN3XBBXPFWZX3E4U:/var/lib/docker/overlay2/l/OA463OZ77VUSUN34IS64FYYZFV:/var/lib/docker/overlay2/l/ADTPTXMMKOXUVYYBZUDPWHFBSU:/var/lib/docker/overlay2/l/AI44XYINJKRHN5HXAU7GIOFWK5:/var/lib/docker/overlay2/l/E6CA4A72GSL4HB5M7V3L7HWM7W:/var/lib/docker/overlay2/l/6CCPUTGHACLPZW6CSD7YQ4MJIG:/var/lib/docker/overlay2/l/7HZD3PCCCXJN5SVXWHGI6AVCLZ:/var/lib/docker/overlay2/l/OUBXP7PP5DZHCYWW2CPUII37A2:/var/lib/docker/overlay2/l/YPIFEBL3GHTN5ULIEKJEY4A4BO:/var/lib/docker/overlay2/l/YIAIUZYQDTXURQ3TRLHZVAF5RC:/var/lib/docker/overlay2/l/PTLAX4QRT7J7HMMQREKY7FPM22:/var/lib/docker/overlay2/l/4PEYEYFELQKS5GGQDKEWTCTSDK:/var/lib/docker/overlay2/l/65VADYGJR5FVDTQL2UO7Q3COYG:/var/lib/docker/overlay2/l/ZDGGWZZOIBI4YEOILBT2URSU63:/var/lib/docker/overlay2/l/62T3YU5T5GQMZ7BIY5NPWGUFCS:/var/lib/docker/overlay2/l/XJGXJ3DPAQBLFFFCASANFSYS5F:/var/lib/docker/overlay2/l/5N7GBGLRWCSXCXGW3T6KONHOBM:/var/lib/docker/overlay2/l/7YNWXE7EVSCVBK72DE67XVB7EV:/var/lib/docker/overlay2/l/Y4NGOTYCHRGZNPLQZW75WKU75H:/var/lib/docker/overlay2/l/LV57MOHNQCIJGKFT3ZOWFYGVLH:/var/lib/docker/overlay2/l/P22XGLSP5HTIH6X5PZWBKYIXMU:/var/lib/docker/overlay2/l/7LH26MDSJPN4WMDXH7TZMV6JEX:/var/lib/docker/overlay2/l/5ZOPK3QINH2QKTLLDYAVNQMQKT:/var/lib/docker/overlay2/l/UTG2KVYT2UPRYYYPISIQ3FST4F:/var/lib/docker/overlay2/l/RRLY5DTKOJTYGQDDGEK6PRJNQY:/var/lib/docker/overlay2/l/ZZZLJAIKWU3DE3VBPELHOOEF57:/var/lib/docker/overlay2/l/DM4AYYXAIL4HBSPYIFALCHKC55:/var/lib/docker/overlay2/l/6BYP4IXGNWDVKC6MMJK7IJA2EH:/var/lib/docker/overlay2/l/DSDNIGKPSL5OOPREPFYX7PPDOI:/var/lib/docker/overlay2/l/6QN7J3OQYXL7XCXPCXZXL7L7BN:/var/lib/docker/overlay2/l/32FYEMENQ5UI5NCVN6VTKFEYZH:/var/lib/docker/overlay2/l/6GV6TBBUK7K526BF2A7W6PTPLE:/var/lib/docker/overlay2/l/NETJXENQUYDW26M7VL527Z4I3D:/var/lib/docker/overlay2/l/24QL33NTB5KFJHIDP4YIOPOJCL:/var/lib/docker/overlay2/l/BQ42XNPI6I76VN6WP3DS52WHT2,upperdir=/var/lib/docker/overlay2/e810197dbf462c14b00025e413aa6156f8d0b405c1f21f588036eb9513f6d485/diff,workdir=/var/lib/docker/overlay2/e810197dbf462c14b00025e413aa6156f8d0b405c1f21f588036eb9513f6d485/work",
+            "sizeGiB": 317.0,
+            "freeGiB": 156.8
+          },
+          "docker": {
+            "path": "/var/lib/docker",
+            "source": "/dev/nvme0n1p1[/var/lib/docker/volumes/78109eefc5d77a5b8aa06314541e037f4fbbdc288dcc1d6a53ebf1c0c464f809/_data]",
+            "target": "/var/lib/docker",
+            "fstype": "xfs",
+            "options": "rw,noatime,attr2,inode64,noquota",
+            "sizeGiB": 317.0,
+            "freeGiB": 156.8
+          },
+          "dockerDriver": "overlay2",
+          "devices": [
+            {
+              "name": "nvme1n1",
+              "type": "disk",
+              "sizeGiB": 32.0,
+              "model": "Amazon Elastic Block Store",
+              "rotational": false,
+              "transport": "nvme",
+              "fstype": null,
+              "mountpoint": null
+            },
+            {
+              "name": "nvme0n1",
+              "type": "disk",
+              "sizeGiB": 317.0,
+              "model": "Amazon Elastic Block Store",
+              "rotational": false,
+              "transport": "nvme",
+              "fstype": null,
+              "mountpoint": null,
+              "children": [
+                {
+                  "name": "nvme0n1p1",
+                  "type": "part",
+                  "sizeGiB": 317.0,
+                  "model": null,
+                  "rotational": false,
+                  "transport": "nvme",
+                  "fstype": null,
+                  "mountpoint": "/var/lib/docker"
+                },
+                {
+                  "name": "nvme0n1p128",
+                  "type": "part",
+                  "sizeGiB": 0.0,
+                  "model": null,
+                  "rotational": false,
+                  "transport": "nvme",
+                  "fstype": null,
+                  "mountpoint": null
+                }
+              ]
+            }
+          ]
+        },
+        "ec2": null,
+        "runsOn": null,
+        "network": {
+          "org": "AS14618 Amazon.com, Inc.",
+          "city": "Ashburn",
+          "region": "Virginia",
+          "country": "US"
+        },
+        "runner": {
+          "name": "0e04b179-91b6-461e-b64e-54ad8116f271",
+          "environment": "self-hosted",
+          "imageOS": null,
+          "imageVersion": null
+        }
+      },
+      "logTail": [
+        "     |",
+        "warning: `codex-core` (lib) generated 1 warning (run `cargo clippy --fix --lib -p codex-core -- ` to apply 1 suggestion)",
+        "    Checking codex-guardian-v2 v0.172.0 (/codebuild/output/src1402907488/src/actions-runner/_work/benchmark-public/benchmark-public/work/codex-rs/ext/guardian-v2)",
+        "    Checking codex-agent-message-board-host v0.172.0 (/codebuild/output/src1402907488/src/actions-runner/_work/benchmark-public/benchmark-public/work/codex-rs/agent-message-board-host)",
+        "    Checking codex-image-generation-extension v0.172.0 (/codebuild/output/src1402907488/src/actions-runner/_work/benchmark-public/benchmark-public/work/codex-rs/ext/image-generation)",
+        "    Checking codex-mcp-extension v0.172.0 (/codebuild/output/src1402907488/src/actions-runner/_work/benchmark-public/benchmark-public/work/codex-rs/ext/mcp)",
+        "    Checking codex-web-search-extension v0.172.0 (/codebuild/output/src1402907488/src/actions-runner/_work/benchmark-public/benchmark-public/work/codex-rs/ext/web-search)",
+        "    Checking codex-guardian-v3 v0.172.0 (/codebuild/output/src1402907488/src/actions-runner/_work/benchmark-public/benchmark-public/work/codex-rs/ext/guardian-v3)",
+        "    Checking codex-goal-extension v0.172.0 (/codebuild/output/src1402907488/src/actions-runner/_work/benchmark-public/benchmark-public/work/codex-rs/ext/goal)",
+        "    Checking codex-app-server-transport v0.172.0 (/codebuild/output/src1402907488/src/actions-runner/_work/benchmark-public/benchmark-public/work/codex-rs/app-server-transport)",
+        "    Checking core_test_support v0.172.0 (/codebuild/output/src1402907488/src/actions-runner/_work/benchmark-public/benchmark-public/work/codex-rs/core/tests/common)",
+        "    Checking codex-memories-write v0.172.0 (/codebuild/output/src1402907488/src/actions-runner/_work/benchmark-public/benchmark-public/work/codex-rs/memories/write)",
+        "    Checking codex-history-notes-extension v0.172.0 (/codebuild/output/src1402907488/src/actions-runner/_work/benchmark-public/benchmark-public/work/codex-rs/ext/history-notes)",
+        "    Checking codex-queue-extension v0.172.0 (/codebuild/output/src1402907488/src/actions-runner/_work/benchmark-public/benchmark-public/work/codex-rs/ext/queue)",
+        "    Checking codex-chatgpt v0.172.0 (/codebuild/output/src1402907488/src/actions-runner/_work/benchmark-public/benchmark-public/work/codex-rs/chatgpt)",
+        "    Checking codex-app-server-daemon v0.172.0 (/codebuild/output/src1402907488/src/actions-runner/_work/benchmark-public/benchmark-public/work/codex-rs/app-server-daemon)",
+        "    Checking codex-external-agent-migration v0.172.0 (/codebuild/output/src1402907488/src/actions-runner/_work/benchmark-public/benchmark-public/work/codex-rs/external-agent-migration)",
+        "    Checking codex-memories-extension v0.172.0 (/codebuild/output/src1402907488/src/actions-runner/_work/benchmark-public/benchmark-public/work/codex-rs/ext/memories)",
+        "    Checking codex-lmstudio v0.172.0 (/codebuild/output/src1402907488/src/actions-runner/_work/benchmark-public/benchmark-public/work/codex-rs/lmstudio)",
+        "    Checking codex-ollama v0.172.0 (/codebuild/output/src1402907488/src/actions-runner/_work/benchmark-public/benchmark-public/work/codex-rs/ollama)",
+        "    Checking codex-utils-oss v0.172.0 (/codebuild/output/src1402907488/src/actions-runner/_work/benchmark-public/benchmark-public/work/codex-rs/utils/oss)",
+        "    Checking app_test_support v0.172.0 (/codebuild/output/src1402907488/src/actions-runner/_work/benchmark-public/benchmark-public/work/codex-rs/app-server/tests/common)",
+        "    Checking codex-app-server-test-client v0.172.0 (/codebuild/output/src1402907488/src/actions-runner/_work/benchmark-public/benchmark-public/work/codex-rs/app-server-test-client)",
+        "    Checking codex-core-api v0.172.0 (/codebuild/output/src1402907488/src/actions-runner/_work/benchmark-public/benchmark-public/work/codex-rs/core-api)",
+        "    Checking codex-windows-sandbox-service v0.172.0 (/codebuild/output/src1402907488/src/actions-runner/_work/benchmark-public/benchmark-public/work/codex-rs/windows-sandbox-service)",
+        "    Checking codex-agent-extension v0.172.0 (/codebuild/output/src1402907488/src/actions-runner/_work/benchmark-public/benchmark-public/work/codex-rs/ext/agent)",
+        "    Checking codex-thread-manager-sample v0.172.0 (/codebuild/output/src1402907488/src/actions-runner/_work/benchmark-public/benchmark-public/work/codex-rs/thread-manager-sample)",
+        "    Checking codex-app-server v0.172.0 (/codebuild/output/src1402907488/src/actions-runner/_work/benchmark-public/benchmark-public/work/codex-rs/app-server)",
+        "    Checking codex-app-server-client v0.172.0 (/codebuild/output/src1402907488/src/actions-runner/_work/benchmark-public/benchmark-public/work/codex-rs/app-server-client)",
+        "    Checking codex-tui v0.172.0 (/codebuild/output/src1402907488/src/actions-runner/_work/benchmark-public/benchmark-public/work/codex-rs/tui)",
+        "    Checking codex-exec v0.172.0 (/codebuild/output/src1402907488/src/actions-runner/_work/benchmark-public/benchmark-public/work/codex-rs/exec)",
+        "    Checking codex-exec-server-cli v0.172.0 (/codebuild/output/src1402907488/src/actions-runner/_work/benchmark-public/benchmark-public/work/codex-rs/exec-server-cli)",
+        "error: could not compile `codex-core` (test \"all\")",
+        "Caused by:",
+        "  process didn't exit successfully: `/root/.rustup/toolchains/1.99.1-x86_64-unknown-linux-gnu/bin/clippy-driver /root/.rustup/toolchains/1.99.1-x86_64-unknown-linux-gnu/bin/rustc --crate-name all --edition=2024 core/tests/all.rs --error-format=json --json=diagnostic-rendered-ansi,artifacts,future-in",
+        "warning: build failed, waiting for other jobs to finish...",
+        "error: could not compile `codex-core` (lib test)",
+        "Caused by:",
+        "  process didn't exit successfully: `/root/.rustup/toolchains/1.99.1-x86_64-unknown-linux-gnu/bin/clippy-driver /root/.rustup/toolchains/1.99.1-x86_64-unknown-linux-gnu/bin/rustc --crate-name codex_core --edition=2024 core/src/lib.rs --error-format=json --json=diagnostic-rendered-ansi,artifacts,futu",
+        "##[error]Process completed with exit code 101."
+      ]
+    },
+    {
+      "key": "boat-x64--1",
+      "runnerId": "boat-x64",
+      "provider": "boat",
+      "arch": "x64",
+      "iteration": 1,
+      "status": "success",
+      "failedAt": null,
+      "queueSeconds": 7,
+      "jobSeconds": 919,
+      "workloadSeconds": 905,
+      "createdAt": "2026-12-12T02:16:14Z",
+      "startedAt": "2026-12-12T02:16:21Z",
+      "phases": [
+        {
+          "name": "checkout",
+          "seconds": 3,
+          "status": "success"
+        },
+        {
+          "name": "system packages",
+          "seconds": 5,
+          "status": "success"
+        },
+        {
+          "name": "toolchain",
+          "seconds": 8,
+          "status": "success"
+        },
+        {
+          "name": "cargo fetch",
+          "seconds": 324,
+          "status": "success"
+        },
+        {
+          "name": "rusty_v8 prebuilt",
+          "seconds": 2,
+          "status": "success"
+        },
+        {
+          "name": "cargo build",
+          "seconds": 272,
+          "status": "success"
+        },
+        {
+          "name": "cargo clippy",
+          "seconds": 291,
+          "status": "success"
+        }
+      ],
+      "runnerName": "ci-benchmark-public-150450172173",
+      "runnerGroup": "Default",
+      "jobUrl": "https://github.com/runs-on-demo/benchmark-public/actions/runs/48918103232/job/150450172173",
+      "host": {
+        "collectedAt": "2026-12-12T02:16:27+00:00",
+        "arch": "x86_64",
+        "kernel": "6.8.0-117-generic",
+        "os": "Ubuntu 24.04.4 LTS",
+        "cpu": {
+          "model": "AMD EPYC 4585PX 16-Core Processor",
+          "vendor": "AuthenticAMD",
+          "logicalCpus": 4,
+          "threadsPerCore": 1,
+          "maxMHz": null,
+          "virtualization": "kvm",
+          "hypervisor": "KVM"
+        },
+        "memoryGiB": 7.76,
+        "memory": {
+          "swapGiB": 6.0,
+          "availableGiB": 6.94,
+          "swapDevices": [
+            {
+              "kind": "file",
+              "sizeGiB": 2.0
+            },
+            {
+              "kind": "file",
+              "sizeGiB": 4.0
+            }
+          ],
+          "overcommit": 0,
+          "swappiness": 60
+        },
+        "manufacturer": "",
+        "product": "",
+        "storage": {
+          "workspace": {
+            "path": "/home/runner/work/benchmark-public/benchmark-public",
+            "source": "/dev/vda1[/home/user]",
+            "target": "/home/runner",
+            "fstype": "ext4",
+            "options": "rw,relatime,nobarrier",
+            "sizeGiB": 78.4,
+            "freeGiB": 46.5
+          },
+          "tmp": {
+            "path": "/tmp",
+            "source": "/dev/vda1",
+            "target": "/",
+            "fstype": "ext4",
+            "options": "rw,relatime,nobarrier",
+            "sizeGiB": 78.4,
+            "freeGiB": 46.5
+          },
+          "root": {
+            "path": "/",
+            "source": "/dev/vda1",
+            "target": "/",
+            "fstype": "ext4",
+            "options": "rw,relatime,nobarrier",
+            "sizeGiB": 78.4,
+            "freeGiB": 46.5
+          },
+          "docker": {
+            "path": "/var/lib/docker",
+            "source": "/dev/vdc[/docker]",
+            "target": "/var/lib/docker",
+            "fstype": "ext4",
+            "options": "rw,noatime,nobarrier",
+            "sizeGiB": 97.9,
+            "freeGiB": 92.9
+          },
+          "dockerDriver": "overlayfs",
+          "devices": [
+            {
+              "name": "vda",
+              "type": "disk",
+              "sizeGiB": 80.0,
+              "model": null,
+              "rotational": true,
+              "transport": "virtio",
+              "fstype": null,
+              "mountpoint": null,
+              "children": [
+                {
+                  "name": "vda1",
+                  "type": "part",
+                  "sizeGiB": 79.7,
+                  "model": null,
+                  "rotational": true,
+                  "transport": "virtio",
+                  "fstype": "ext4",
+                  "mountpoint": "/"
+                },
+                {
+                  "name": "vda14",
+                  "type": "part",
+                  "sizeGiB": 0.0,
+                  "model": null,
+                  "rotational": true,
+                  "transport": "virtio",
+                  "fstype": null,
+                  "mountpoint": null
+                },
+                {
+                  "name": "vda15",
+                  "type": "part",
+                  "sizeGiB": 0.2,
+                  "model": null,
+                  "rotational": true,
+                  "transport": "virtio",
+                  "fstype": "vfat",
+                  "mountpoint": "/boot/efi"
+                }
+              ]
+            },
+            {
+              "name": "vdb",
+              "type": "disk",
+              "sizeGiB": 0.0,
+              "model": null,
+              "rotational": true,
+              "transport": "virtio",
+              "fstype": "iso9660",
+              "mountpoint": null
+            },
+            {
+              "name": "vdc",
+              "type": "disk",
+              "sizeGiB": 100.0,
+              "model": null,
+              "rotational": true,
+              "transport": "virtio",
+              "fstype": null,
+              "mountpoint": "/mnt/boat-docker"
+            }
+          ]
+        },
+        "ec2": null,
+        "runsOn": null,
+        "network": {
+          "org": "AS16276 OVH SAS",
+          "city": "Warsaw",
+          "region": "Mazovia",
+          "country": "PL"
+        },
+        "runner": {
+          "name": "ci-benchmark-public-150450172173",
+          "environment": "self-hosted",
+          "imageOS": null,
+          "imageVersion": null
+        }
+      }
+    }
+  ]
+}
