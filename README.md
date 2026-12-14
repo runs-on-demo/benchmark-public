@@ -240,6 +240,11 @@ trusts the default branch only).
 - boat runs CI jobs only on a paid plan (the free trial refuses every job).
   On its $20 plan it starts at most 12 sandboxes a minute and 60
   an hour; jobs above that wait, which the burst measures as queue time.
+- InstaBox's Free plan runs only `instabox-medium`, one machine at a time;
+  `instabox-small` and `instabox-large` need a paid plan. Every plan caps new
+  machines a minute, an hour and a day (Pro: 30, 200 and 500): a job over the
+  minute or the hour waits, which the burst measures as queue time, and a job
+  over the day is refused and stays queued until it times out.
 
 ## Memory facts
 

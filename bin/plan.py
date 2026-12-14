@@ -66,7 +66,7 @@ REROUTES_ACTIONS_CACHE = {"RunsOn", "Blacksmith", "Ubicloud", "Avrea"}
 # Shared cache jobs per wave (4 GiB each: 8 GiB in flight), and the waves
 # cache.yml defines (bench-w1 .. bench-w<MAX_WAVES>).
 WAVE_SIZE = 2
-MAX_WAVES = 20
+MAX_WAVES = 24
 
 
 def github_cache_storage(runner) -> bool:
