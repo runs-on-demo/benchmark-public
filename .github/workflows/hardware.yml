@@ -111,6 +111,7 @@ jobs:
         run: python3 .harness/bin/hw-bench.py cpu --out "$RUNNER_TEMP/bench/metrics.json"
       - name: "passmark"
         if: contains(env.BENCH_GROUPS, ',passmark,')
+        id: passmark
         continue-on-error: true
         run: python3 .harness/bin/hw-bench.py passmark --out "$RUNNER_TEMP/bench/metrics.json"
       - name: "memory"
@@ -138,6 +139,15 @@ jobs:
         uses: ./.harness/.github/actions/bench-finish
         with:
           key: ${{ matrix.key }}
+      # A failed group never stops the others (continue-on-error), but PassMark
+      # is the figure cpu-daily and ec2-cpu exist for: without it the job
+      # fails, after the upload, so an outage shows instead of a green run
+      # with no score (Dec 2-14 2026, a 404 on the download).
+      - name: Require PassMark
+        if: always() && steps.passmark.outcome == 'failure'
+        run: |
+          echo "::error::PassMark produced no CPU Single Threaded score; see the passmark step"
+          exit 1
 
   publish:
     needs: [plan, bench]
