@@ -66,6 +66,8 @@ def group_passmark():
     text = results.read_text() if results.exists() else ""
     single = re.search(r"CPU_SINGLETHREAD:\s*([\d.]+)", text)
     mark = re.search(r"SUMM_CPU:\s*([\d.]+)", text)
+    if not single:
+        raise RuntimeError(f"no CPU_SINGLETHREAD in {results}" if text else f"{results} missing")
     return {
         "cpu": {
             "passmarkSingle": float(single.group(1)) if single else None,
