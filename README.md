@@ -149,10 +149,11 @@ To add an instance type, add an `ec2-<type with dots as dashes>` runner to
 
 ## Disk
 
-The `disk` group runs fio in `GITHUB_WORKSPACE/.fio` (direct I/O, 2 GiB files):
-QD1 and QD32 random reads, random and sequential writes, and 4k writes each
-followed by `fdatasync`. Two records keep a RAM disk or a cache from passing
-for a disk:
+The `disk` group runs fio in `GITHUB_WORKSPACE/.fio` with direct I/O. It
+starts with short tests on 1–2 GiB files per job. These measure random
+reads at QD1 and QD32, random writes, sequential reads and writes, and
+4 KiB writes each followed by `fdatasync`. It also records the workspace
+and tests sustained throughput on a larger file.
 
 - `disk.backing`: the mount fio wrote to (`findmnt -T`), and for an overlay
   the mount under its upper layer, where writes land. `ram` is true when that
@@ -161,12 +162,19 @@ for a disk:
   is outside the job's mount namespace (a container rootfs, a tmpfs detached
   after the overlay was set up), only its path is left to read (StarSling's workspace is
   an overlay on `/run/starsling-tmpfs.*`).
-- `disk.sustainedWrite`: one sequential write of 24 GiB, or what the disk
-  holds with 4 GiB left (RunsOn's and GitHub's small default volumes have
-  about 11 GiB free), direct I/O and flushed at the end, timed over the whole
-  file and capped at 5 minutes, to wear out a host-side write-back cache.
-  `fits` is 1 when the full 24 GiB was written; `writtenGiB` says how much
-  was. A workspace in RAM is not written.
+- `disk.sustainedWrite` writes one file 1.5 times the runner's RAM, rounded
+  up to a whole GiB. We read Linux MemTotal and apply any lower cgroup
+  memory limit. We skip the test if we cannot measure memory, suspect a
+  RAM workspace or cannot leave 4 GiB free. Only a complete write gets
+  `fits: 1` and a rate. The write time includes the final flush.
+- `disk.sustainedRead` reads that same file once, immediately after a
+  complete write. A failed or partial read leaves the write rate intact.
+
+Both passes use sequential 1 MiB blocks at queue depth 32. Each has a
+five-minute runtime limit. We report MiB/s only for a complete pass.
+Compare `writtenBytes` and `readBytes` with the write's `targetGiB` and
+`memoryBytes`. Direct I/O bypasses the guest page cache. A cache on the
+host or storage system can still affect both rates.
 
 ## CPU daily
 
