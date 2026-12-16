@@ -78,9 +78,10 @@ def control(name):
     job = json.loads(subprocess.check_output(cmd, timeout=75))["jobs"][0]
     assert not job["error"]
     write = job["write"]
-    seconds = job["job_runtime"] / 1000
-    return dict(writtenBytes=write["io_bytes"], seconds=seconds, MiBps=round(write["io_bytes"] / 2**20 / seconds, 1),
-                iops=round(write["iops"]))
+    # For grouped jobs, job_runtime sums the worker durations. Use fio's
+    # aggregate write bandwidth and the longest worker's write time.
+    return dict(writtenBytes=write["io_bytes"], seconds=write["runtime"] / 1000,
+                MiBps=round(write["bw_bytes"] / 2**20, 1), iops=round(write["iops"]))
 
 
 def measure(report, path, mode, action):
