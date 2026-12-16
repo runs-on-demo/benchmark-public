@@ -9,6 +9,7 @@ Disk tests run in the job workspace, because that is where builds write.
 """
 import argparse
 import json
+import math
 import os
 import pathlib
 import re
@@ -204,73 +205,115 @@ def disk_backing(path):
 
 
 GIB = 2**30
-# The sustained write: 24 GiB, or what the disk holds with SUSTAINED_HEADROOM_GIB
-# left (the default volumes of RunsOn and of GitHub's 2 vCPU runners have about
-# 11 GiB free). Direct I/O already bypasses the VM's page cache and disk.backing
-# names a RAM disk: the size is there to wear out a host-side write-back cache.
-# Capped in time so a slow disk does not hold the job.
-SUSTAINED_TARGET_GIB = 24
-SUSTAINED_MIN_GIB = 4
+# Direct I/O bypasses the guest page cache. A file larger than the runner's
+# memory can still hit caches on the host. Limit the time spent on a slow disk.
 SUSTAINED_MAX_SECONDS = 300
 # Room left on the filesystem after the file, so a job never fills its own disk.
 SUSTAINED_HEADROOM_GIB = 4
 
 
 def mem_total_bytes():
-    with open("/proc/meminfo") as f:
-        for line in f:
-            if line.startswith("MemTotal:"):
-                return int(line.split()[1]) * 1024
-    return 0
+    try:
+        lines = pathlib.Path("/proc/meminfo").read_text().splitlines()
+        return next(int(s.split()[1]) * 1024 for s in lines if s.startswith("MemTotal:"))
+    except (OSError, StopIteration, IndexError, ValueError):
+        return 0
 
 
-def maybe_ram(backing, usage):
+def runner_memory_bytes(total, proc=pathlib.Path("/proc"), cgroups=pathlib.Path("/sys/fs/cgroup")):
+    """Cap guest RAM by any lower hard limit on the job or its parents."""
+    try:
+        groups = (proc / "self/cgroup").read_text().splitlines()
+    except OSError:
+        return total
+    for group in groups:
+        _, controllers, path = group.split(":", 2)
+        if not controllers:
+            root, filename = cgroups, "memory.max"
+        elif "memory" in controllers.split(","):
+            root, filename = cgroups / "memory", "memory.limit_in_bytes"
+        else:
+            continue
+        # A cgroup namespace can expose the current group at the mount root.
+        folder = root / os.path.normpath("/" + path.lstrip("/")).lstrip("/")
+        while True:
+            try:
+                limit = (folder / filename).read_text().strip()
+                if limit.isdecimal():
+                    total = min(total, int(limit))
+            except OSError:
+                pass
+            if folder == root:
+                break
+            folder = folder.parent
+    return total
+
+
+def maybe_ram(backing, usage, memory):
     """A workspace no block device is seen under, about the size of RAM: it may
     be a RAM disk the mount table hides. Writing it full could take the job's
     memory, so the sustained write skips it."""
-    if backing is None:
-        return usage.total <= 1.1 * mem_total_bytes()
+    backing = backing or {}
     under = backing.get("upper") if backing.get("upperdir") else backing.get("mount")
     on_device = bool(under and str(under.get("source") or "").startswith("/dev/"))
-    return not on_device and usage.total <= 1.1 * mem_total_bytes()
+    return not on_device and usage.total <= 1.1 * memory
 
 
-def sustained_write(ram, backing=None):
-    """One long sequential write, direct I/O, flushed at the end (end_fsync),
-    timed over the whole file. `fits` is 1 when the full target was written.
-    A workspace in RAM is not written: a RAM disk filled to the brim takes the
-    job's memory with it."""
-    target = SUSTAINED_TARGET_GIB * GIB
+def sustained_pass(direction, size):
+    """Make exactly one pass over the same file. The reader cannot create it."""
+    write = direction == "write"
+    cmd = [
+        "fio", f"--name=sustained{direction.title()}", f"--directory={FIO_DIR}", "--filename=sustained.bin",
+        "--ioengine=libaio", "--direct=1", "--bs=1M", "--iodepth=32", "--numjobs=1",
+        f"--size={size}", f"--rw={direction}", f"--runtime={SUSTAINED_MAX_SECONDS}", "--output-format=json",
+    ]
+    if write:
+        cmd += ["--fallocate=none", "--refill_buffers=1", "--end_fsync=1"]
+    else:
+        cmd += ["--readonly", "--allow_file_create=0"]
+    try:
+        job = json.loads(sh(cmd, timeout=SUSTAINED_MAX_SECONDS + 300))["jobs"][0]
+        transferred = job[direction]["io_bytes"]
+        # fio reports elapsed milliseconds including the write's final flush.
+        seconds = job["job_runtime"] / 1000
+    except (OSError, RuntimeError, subprocess.TimeoutExpired, ValueError, KeyError, IndexError, TypeError) as e:
+        print(f"sustained {direction} failed: {e}", flush=True)
+        return {"skipped": f"failed {direction}"}
+    out = {"seconds": round(seconds, 3)}
+    if write:
+        out.update(writtenBytes=transferred, writtenGiB=round(transferred / GIB, 1))
+    else:
+        out["readBytes"] = transferred
+    if job.get("error") or transferred != size or seconds <= 0:
+        return {**out, "skipped": f"incomplete {direction}"}
+    return {**out, "MiBps": round(transferred / 2**20 / seconds, 1)}
+
+
+def sustained_io(backing):
+    """Write a file larger than the runner's RAM, then read the whole file back."""
+    guest = mem_total_bytes()
+    memory = runner_memory_bytes(guest)
     usage = shutil.disk_usage(FIO_DIR)
-    free = usage.free
-    size = min(target, free - SUSTAINED_HEADROOM_GIB * GIB) // 2**20 * 2**20
-    out = {"targetGiB": SUSTAINED_TARGET_GIB, "freeGiB": round(free / GIB, 1), "fits": int(size >= target)}
-    if ram or size < SUSTAINED_MIN_GIB * GIB:
+    write = {"freeGiB": round(usage.free / GIB, 1), "fits": 0}
+    out = {"sustainedWrite": write}
+    if memory <= 0:
+        write["skipped"] = "missing memory"
         return out
-    if maybe_ram(backing, usage):
-        out["skipped"] = "workspace the size of RAM, on no visible block device"
-        return out
-    data = json.loads(
-        sh(
-            [
-                "fio", "--name=sustainedWrite", f"--directory={FIO_DIR}", "--ioengine=libaio", "--direct=1",
-                "--bs=1M", "--iodepth=32", "--numjobs=1", f"--size={size}", "--rw=write",
-                "--fallocate=none", "--refill_buffers=1", "--end_fsync=1",
-                f"--runtime={SUSTAINED_MAX_SECONDS}", "--output-format=json",
-                "--filename_format=sustainedWrite.$jobnum",
-            ],
-            timeout=SUSTAINED_MAX_SECONDS + 300,
-        )
-    )
-    job = data["jobs"][0]
-    written = job["write"]["io_bytes"]
-    # job_runtime is in ms and covers the final fsync: the rate the disk kept up, not the cache's.
-    seconds = job.get("job_runtime", 0) / 1000
-    out.update(
-        writtenGiB=round(written / GIB, 1),
-        seconds=round(seconds, 1),
-        MiBps=round(written / 2**20 / seconds, 1) if seconds else None,
-    )
+    target = math.ceil(1.5 * memory / GIB)
+    size = target * GIB
+    write.update(memoryBytes=memory, targetGiB=target)
+    if backing and backing["ram"]:
+        write["skipped"] = "RAM workspace"
+    # A hidden RAM disk can be sized after the VM even on a smaller job.
+    elif maybe_ram(backing, usage, guest):
+        write["skipped"] = "possible RAM workspace"
+    elif usage.free < size + SUSTAINED_HEADROOM_GIB * GIB:
+        write["skipped"] = "insufficient space"
+    else:
+        write.update(sustained_pass("write", size))
+        if "MiBps" in write:
+            write["fits"] = 1
+            out["sustainedRead"] = sustained_pass("read", size)
     return out
 
 
@@ -287,9 +330,9 @@ def group_disk():
             for f in FIO_DIR.glob("*"):
                 f.unlink()
         try:
-            out["sustainedWrite"] = sustained_write(bool(backing and backing["ram"]), backing)
-        except (RuntimeError, subprocess.TimeoutExpired, ValueError, KeyError) as e:
-            print(f"sustained write failed: {e}", flush=True)
+            out.update(sustained_io(backing))
+        except (OSError, ValueError) as e:
+            print(f"sustained I/O failed: {e}", flush=True)
     finally:
         shutil.rmtree(FIO_DIR, ignore_errors=True)
     return {"disk": out}
