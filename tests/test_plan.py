@@ -230,7 +230,7 @@ class Lanes(unittest.TestCase):
         rc, out, plan, _ = run_plan("cache")
         self.assertEqual(rc, 0)
         keys = lambda k: [j["key"] for j in json.loads(out[k])["include"]] if out.get(k) else []
-        waves = [keys(f"wave{k}") for k in range(1, 21)]
+        waves = [keys(f"wave{k}") for k in range(1, sum(n.startswith("wave") for n in out) + 1)]
         self.assertEqual(sorted(keys("matrix") + sum(waves, [])), sorted(j["key"] for j in plan["jobs"]))
         # Waves of at most two, filled in order, every shared job in exactly one.
         sizes = [len(w) for w in waves]
