@@ -249,6 +249,10 @@ trusts the default branch only).
   On its $20 plan it starts at most 12 sandboxes a minute and 60
   an hour; jobs above that wait, which the burst measures as queue time.
 
+- bead jobs use fresh microVMs that are deleted when the job ends. The cache
+  suite uses `actions/cache` served by bead's own storage. See [runner labels
+  and billing](https://docs.bead.run/use-cases/ci-cd).
+
 ## Memory facts
 
 Every job's `host.json` records `memory`: swap size and devices (zram
