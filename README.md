@@ -34,7 +34,8 @@ comes from the runner, not from the project being built.
 it advertises, and which suites it joins. Runners from 2 to 12 vCPU (x64 and
 arm64) join every race suite: `rust`, `node`, `docker`, `hardware`,
 `cache` and `burst`. `codex` runs only each provider's 4 vCPU runner, x64 and
-arm64 where it has both (plus the Ubicloud and Sengi premium tiers): a cold
+arm64 where it has both (plus the Ubicloud and Sengi premium tiers, and RunsOn
+at 8 and 16 vCPU for runs-on.com's time against cost chart): a cold
 Codex build takes 15 to 40 minutes, and 2 vCPU runners mostly run out of disk
 or memory. The 16 vCPU EC2 types (`m8id.4xlarge`, `i7i.4xlarge`) run only in
 `ec2-storage`, where they show how local NVMe scales; they don't race smaller
