@@ -1,0 +1,4689 @@
+{
+  "schemaVersion": 1,
+  "suite": "ec2-storage",
+  "workload": {
+    "name": "EC2 storage options",
+    "description": "The hardware suite on EC2 instance types that differ only or mostly by storage: EBS gp3 at default and provisioned throughput, local NVMe instance store at several sizes, and tmpfs (RunsOn YOLO mode)."
+  },
+  "run": {
+    "id": 53123818552,
+    "attempt": 1,
+    "date": "2027-01-01",
+    "startedAt": "2027-01-01T10:10:51Z",
+    "url": "https://github.com/runs-on-demo/benchmark-public/actions/runs/53123818552",
+    "sha": "8ea2cd2a74455c0cda2c0846d8db7ff5d4dcedbc",
+    "event": "schedule",
+    "repository": "runs-on-demo/benchmark-public"
+  },
+  "selection": {
+    "event": "schedule",
+    "source": "schedule",
+    "origin": {
+      "event": "schedule",
+      "source": "schedule",
+      "runId": 53123818552
+    },
+    "runners": "default",
+    "arch": "all",
+    "iterations": 1,
+    "defaultRunners": 15,
+    "subset": false,
+    "missingDefaultRunners": []
+  },
+  "runners": [
+    {
+      "id": "runson-i7i-large",
+      "provider": "RunsOn",
+      "arch": "x64",
+      "vcpu": 2,
+      "ramGiB": 16,
+      "label": "runs-on={run_id},family=i7i.large,image=ubuntu26-full-x64,ssh=false,retry=false,env=demo",
+      "instanceType": "i7i.large",
+      "storage": "nvme"
+    },
+    {
+      "id": "runson-i7i-xlarge",
+      "provider": "RunsOn",
+      "arch": "x64",
+      "vcpu": 4,
+      "ramGiB": 32,
+      "label": "runs-on={run_id},family=i7i.xlarge,image=ubuntu26-full-x64,ssh=false,retry=false,env=demo",
+      "instanceType": "i7i.xlarge",
+      "storage": "nvme"
+    },
+    {
+      "id": "runson-i7i-2xlarge",
+      "provider": "RunsOn",
+      "arch": "x64",
+      "vcpu": 8,
+      "ramGiB": 64,
+      "label": "runs-on={run_id},family=i7i.2xlarge,image=ubuntu26-full-x64,ssh=false,retry=false,env=demo",
+      "instanceType": "i7i.2xlarge",
+      "storage": "nvme"
+    },
+    {
+      "id": "runson-i7i-4xlarge",
+      "provider": "RunsOn",
+      "arch": "x64",
+      "vcpu": 16,
+      "ramGiB": 128,
+      "label": "runs-on={run_id},family=i7i.4xlarge,image=ubuntu26-full-x64,ssh=false,retry=false,env=demo",
+      "instanceType": "i7i.4xlarge",
+      "storage": "nvme",
+      "note": "16 vCPU: part of the EC2 storage ladder only (how local NVMe scales with instance size); not raced against 2-12 vCPU runners."
+    },
+    {
+      "id": "runson-m8id-large",
+      "provider": "RunsOn",
+      "arch": "x64",
+      "vcpu": 2,
+      "ramGiB": 8,
+      "label": "runs-on={run_id},family=m8id.large,image=ubuntu26-full-x64,ssh=false,retry=false,env=demo",
+      "instanceType": "m8id.large",
+      "storage": "nvme",
+      "suiteNotes": {
+        "node": "8 GB is not enough for the opencode typecheck, even with turbo limited to 4 tasks: TypeScript processes are killed out of memory (exit 137). 16 GB passes."
+      },
+      "suiteSkips": {
+        "docker": "Not run: the PostHog Docker build needs more than 8 GB of memory; it ran out of memory on 8 GB runners."
+      }
+    },
+    {
+      "id": "runson-m8id-2xlarge",
+      "provider": "RunsOn",
+      "arch": "x64",
+      "vcpu": 8,
+      "ramGiB": 32,
+      "label": "runs-on={run_id},family=m8id.2xlarge,image=ubuntu26-full-x64,ssh=false,retry=false,env=demo",
+      "instanceType": "m8id.2xlarge",
+      "storage": "nvme"
+    },
+    {
+      "id": "runson-m8id-4xlarge",
+      "provider": "RunsOn",
+      "arch": "x64",
+      "vcpu": 16,
+      "ramGiB": 64,
+      "label": "runs-on={run_id},family=m8id.4xlarge,image=ubuntu26-full-x64,ssh=false,retry=false,env=demo",
+      "instanceType": "m8id.4xlarge",
+      "storage": "nvme",
+      "note": "16 vCPU: part of the EC2 storage ladder only (how local NVMe scales with instance size); not raced against 2-12 vCPU runners."
+    },
+    {
+      "id": "runson-m9gd-large",
+      "provider": "RunsOn",
+      "arch": "arm64",
+      "vcpu": 2,
+      "ramGiB": 8,
+      "label": "runs-on={run_id},family=m9gd.large,image=ubuntu26-full-arm64,ssh=false,retry=false,env=demo",
+      "instanceType": "m9gd.large",
+      "storage": "nvme",
+      "suiteNotes": {
+        "node": "8 GB is not enough for the opencode typecheck, even with turbo limited to 4 tasks: TypeScript processes are killed out of memory (exit 137). 16 GB passes."
+      },
+      "suiteSkips": {
+        "docker": "Not run: the PostHog Docker build needs more than 8 GB of memory; it ran out of memory on 8 GB runners."
+      }
+    },
+    {
+      "id": "runson-m9gd-2xlarge",
+      "provider": "RunsOn",
+      "arch": "arm64",
+      "vcpu": 8,
+      "ramGiB": 32,
+      "label": "runs-on={run_id},family=m9gd.2xlarge,image=ubuntu26-full-arm64,ssh=false,retry=false,env=demo",
+      "instanceType": "m9gd.2xlarge",
+      "storage": "nvme"
+    },
+    {
+      "id": "runson-m9g-xlarge-tmpfs",
+      "provider": "RunsOn",
+      "arch": "arm64",
+      "vcpu": 4,
+      "ramGiB": 16,
+      "label": "runs-on={run_id},family=m9g.xlarge,image=ubuntu26-full-arm64,ssh=false,retry=false,env=demo,extras=tmpfs",
+      "instanceType": "m9g.xlarge",
+      "storage": "tmpfs",
+      "variant": "YOLO mode (tmpfs)",
+      "note": "Graviton on m9g.xlarge with /tmp, /home/runner and /var/lib/docker in memory (extras=tmpfs): the arm64 counterpart of the x64 tmpfs runners.",
+      "suiteNotes": {
+        "docker": "With tmpfs, /var/lib/docker lives in RAM: PostHog's image build needs about 29 GB of it, and on 16 GB the runner goes down in the frontend build, about a minute in, even with zram swap."
+      },
+      "suiteSkips": {
+        "docker": "Not run: needs more than 16 GB of RAM with tmpfs, where Docker's data root lives in RAM; even with zram swap the runner was shut down mid-build. The 32 GB tmpfs runners build it."
+      }
+    },
+    {
+      "id": "runson-m9g-2xlarge-tmpfs",
+      "provider": "RunsOn",
+      "arch": "arm64",
+      "vcpu": 8,
+      "ramGiB": 32,
+      "label": "runs-on={run_id},family=m9g.2xlarge,image=ubuntu26-full-arm64,ssh=false,retry=false,env=demo,extras=tmpfs",
+      "instanceType": "m9g.2xlarge",
+      "storage": "tmpfs",
+      "variant": "YOLO mode (tmpfs)",
+      "note": "Graviton on m9g.2xlarge with /tmp, /home/runner and /var/lib/docker in memory (extras=tmpfs): the arm64 counterpart of the x64 tmpfs runners."
+    },
+    {
+      "id": "runson-m8azn-large",
+      "provider": "RunsOn",
+      "arch": "x64",
+      "vcpu": 2,
+      "ramGiB": 8,
+      "label": "runs-on={run_id},family=m8azn.large,image=ubuntu26-full-x64,ssh=false,retry=false,env=demo",
+      "instanceType": "m8azn.large",
+      "storage": "ebs",
+      "variant": "gp3 default",
+      "suiteNotes": {
+        "node": "8 GB is not enough for the opencode typecheck, even with turbo limited to 4 tasks: TypeScript processes are killed out of memory (exit 137). 16 GB passes."
+      },
+      "suiteSkips": {
+        "docker": "Not run: the PostHog Docker build needs more than 8 GB of memory; it ran out of memory on 8 GB runners."
+      }
+    },
+    {
+      "id": "runson-m8a-2xlarge",
+      "provider": "RunsOn",
+      "arch": "x64",
+      "vcpu": 8,
+      "ramGiB": 32,
+      "label": "runs-on={run_id},family=m8a.2xlarge,image=ubuntu26-full-x64,ssh=false,retry=false,env=demo",
+      "instanceType": "m8a.2xlarge",
+      "storage": "ebs",
+      "variant": "gp3 default"
+    },
+    {
+      "id": "runson-m8a-2xlarge-gp3-600-8k",
+      "provider": "RunsOn",
+      "arch": "x64",
+      "vcpu": 8,
+      "ramGiB": 32,
+      "label": "runs-on={run_id},family=m8a.2xlarge,image=ubuntu26-full-x64,ssh=false,retry=false,env=demo,volume=80gb:gp3:600mbs:8000iops",
+      "instanceType": "m8a.2xlarge",
+      "storage": "ebs",
+      "variant": "gp3 600 MiB/s, 8k IOPS"
+    },
+    {
+      "id": "runson-m8a-2xlarge-tmpfs",
+      "provider": "RunsOn",
+      "arch": "x64",
+      "vcpu": 8,
+      "ramGiB": 32,
+      "label": "runs-on={run_id},family=m8a.2xlarge,image=ubuntu26-full-x64,ssh=false,retry=false,env=demo,extras=tmpfs",
+      "instanceType": "m8a.2xlarge",
+      "storage": "tmpfs",
+      "variant": "YOLO mode (tmpfs)"
+    }
+  ],
+  "results": [
+    {
+      "key": "runson-i7i-large--1",
+      "runnerId": "runson-i7i-large",
+      "provider": "RunsOn",
+      "arch": "x64",
+      "iteration": 1,
+      "status": "success",
+      "failedAt": null,
+      "queueSeconds": 15,
+      "jobSeconds": 599,
+      "workloadSeconds": 0,
+      "createdAt": "2027-01-01T10:11:02Z",
+      "startedAt": "2027-01-01T10:11:17Z",
+      "phases": [],
+      "runnerName": "runs-on--i-01c69e6a4401470cb--0659d726-b",
+      "runnerGroup": "Default",
+      "jobUrl": "https://github.com/runs-on-demo/benchmark-public/actions/runs/53123818552/job/164504934684",
+      "host": {
+        "collectedAt": "2027-01-01T10:11:28+00:00",
+        "arch": "x86_64",
+        "kernel": "7.0.0-1021-aws",
+        "os": "Ubuntu 26.04.1 LTS",
+        "cpu": {
+          "model": "Intel(R) Xeon(R) Platinum 8559C",
+          "vendor": "GenuineIntel",
+          "logicalCpus": 2,
+          "threadsPerCore": 2,
+          "maxMHz": null,
+          "virtualization": "amazon",
+          "hypervisor": "KVM"
+        },
+        "memoryGiB": 15.33,
+        "memory": {
+          "swapGiB": 15.33,
+          "availableGiB": 14.45,
+          "swapDevices": [
+            {
+              "kind": "zram",
+              "sizeGiB": 15.33
+            }
+          ],
+          "overcommit": 0,
+          "swappiness": 100,
+          "zram": [
+            "zram0"
+          ]
+        },
+        "manufacturer": "Amazon EC2",
+        "product": "i7i.large",
+        "storage": {
+          "workspace": {
+            "path": "/home/runner/work/benchmark-public/benchmark-public",
+            "source": "overlay",
+            "target": "/home/runner",
+            "fstype": "overlay",
+            "options": "rw,relatime,lowerdir=/home/runner,upperdir=/mnt/ephemeral/upper/home/runner,workdir=/mnt/ephemeral/work/home/runner,uuid=on,nouserxattr",
+            "sizeGiB": 427.8,
+            "freeGiB": 405.5
+          },
+          "tmp": {
+            "path": "/tmp",
+            "source": "overlay",
+            "target": "/tmp",
+            "fstype": "overlay",
+            "options": "rw,relatime,lowerdir=/tmp,upperdir=/mnt/ephemeral/upper/tmp,workdir=/mnt/ephemeral/work/tmp,uuid=on,nouserxattr",
+            "sizeGiB": 427.8,
+            "freeGiB": 405.5
+          },
+          "root": {
+            "path": "/",
+            "source": "/dev/nvme0n1p1",
+            "target": "/",
+            "fstype": "ext4",
+            "options": "rw,relatime,discard,journal_async_commit,nobarrier,errors=remount-ro,commit=30,data=writeback",
+            "sizeGiB": 27.9,
+            "freeGiB": 11.8
+          },
+          "docker": {
+            "path": "/var/lib/docker",
+            "source": "/dev/md0[/var/lib/docker]",
+            "target": "/var/lib/docker",
+            "fstype": "ext4",
+            "options": "rw,noatime,noinit_itable,stripe=64",
+            "sizeGiB": 427.8,
+            "freeGiB": 405.5
+          },
+          "dockerDriver": "overlayfs",
+          "devices": [
+            {
+              "name": "zram0",
+              "type": "disk",
+              "sizeGiB": 15.3,
+              "model": null,
+              "rotational": false,
+              "transport": null,
+              "fstype": "swap",
+              "mountpoint": "[SWAP]"
+            },
+            {
+              "name": "nvme0n1",
+              "type": "disk",
+              "sizeGiB": 30.0,
+              "model": "Amazon Elastic Block Store",
+              "rotational": false,
+              "transport": "nvme",
+              "fstype": null,
+              "mountpoint": null,
+              "children": [
+                {
+                  "name": "nvme0n1p1",
+                  "type": "part",
+                  "sizeGiB": 28.9,
+                  "model": null,
+                  "rotational": false,
+                  "transport": "nvme",
+                  "fstype": "ext4",
+                  "mountpoint": "/"
+                },
+                {
+                  "name": "nvme0n1p13",
+                  "type": "part",
+                  "sizeGiB": 1.0,
+                  "model": null,
+                  "rotational": false,
+                  "transport": "nvme",
+                  "fstype": "ext4",
+                  "mountpoint": "/boot"
+                },
+                {
+                  "name": "nvme0n1p14",
+                  "type": "part",
+                  "sizeGiB": 0.0,
+                  "model": null,
+                  "rotational": false,
+                  "transport": "nvme",
+                  "fstype": null,
+                  "mountpoint": null
+                },
+                {
+                  "name": "nvme0n1p15",
+                  "type": "part",
+                  "sizeGiB": 0.1,
+                  "model": null,
+                  "rotational": false,
+                  "transport": "nvme",
+                  "fstype": "vfat",
+                  "mountpoint": "/boot/efi"
+                }
+              ]
+            },
+            {
+              "name": "nvme1n1",
+              "type": "disk",
+              "sizeGiB": 435.9,
+              "model": "Amazon EC2 NVMe Instance Storage",
+              "rotational": false,
+              "transport": "nvme",
+              "fstype": "linux_raid_member",
+              "mountpoint": null,
+              "children": [
+                {
+                  "name": "md0",
+                  "type": "raid0",
+                  "sizeGiB": 435.7,
+                  "model": null,
+                  "rotational": false,
+                  "transport": null,
+                  "fstype": "ext4",
+                  "mountpoint": "/mnt/ephemeral"
+                }
+              ]
+            }
+          ]
+        },
+        "ec2": {
+          "instanceType": "i7i.large",
+          "lifecycle": "spot",
+          "amiId": "ami-0360259e85523ce42",
+          "availabilityZone": "us-east-1a",
+          "region": "us-east-1"
+        },
+        "runsOn": {
+          "version": "v3.8.1",
+          "stackName": "runs-on-demo-v3",
+          "amiId": "ami-0360259e85523ce42",
+          "instanceType": "i7i.large",
+          "lifecycle": "spot",
+          "region": "us-east-1",
+          "availabilityZone": "us-east-1a",
+          "agentArch": "x64"
+        },
+        "network": {
+          "org": "AS14618 Amazon.com, Inc.",
+          "city": "Ashburn",
+          "region": "Virginia",
+          "country": "US"
+        },
+        "runner": {
+          "name": "runs-on--i-01c69e6a4401470cb--0659d726-b",
+          "environment": "self-hosted",
+          "imageOS": "ubuntu26",
+          "imageVersion": "20261217142936"
+        }
+      },
+      "metrics": {
+        "cpu": {
+          "sysbenchSingleEps": 2677.13,
+          "sysbenchMultiEps": 2814.89,
+          "sevenZipMips": 10335,
+          "passmarkSingle": 2849.8153894182615,
+          "passmarkCpuMark": 3576.8427387912106
+        },
+        "groupSeconds": {
+          "cpu": 63.2,
+          "passmark": 149.0,
+          "memory": 17.9,
+          "disk": 264.1,
+          "network": 0.5,
+          "docker": 10.0,
+          "postgres": 70.4
+        },
+        "memory": {
+          "readMiBps": 12458.95,
+          "writeMiBps": 10641.33
+        },
+        "disk": {
+          "directory": "/home/runner/work/benchmark-public/benchmark-public/.fio",
+          "backing": {
+            "mount": {
+              "target": "/home/runner",
+              "source": "overlay",
+              "fstype": "overlay",
+              "options": "rw,relatime,lowerdir=/home/runner,upperdir=/mnt/ephemeral/upper/home/runner,workdir=/mnt/ephemeral/work/home/runner,uuid=on,nouserxattr"
+            },
+            "upperdir": "/mnt/ephemeral/upper/home/runner",
+            "upper": {
+              "target": "/mnt/ephemeral",
+              "source": "/dev/md0",
+              "fstype": "ext4",
+              "options": "rw,noatime,noinit_itable,stripe=64"
+            },
+            "ram": false
+          },
+          "seqRead": {
+            "MiBps": 503.1,
+            "iops": 501,
+            "p99us": 88604.7
+          },
+          "seqWrite": {
+            "MiBps": 394.1,
+            "iops": 393,
+            "p99us": 117964.8
+          },
+          "randRead": {
+            "MiBps": 293.1,
+            "iops": 75023,
+            "p99us": 2703.4
+          },
+          "randWrite": {
+            "MiBps": 161.1,
+            "iops": 41223,
+            "p99us": 4816.9
+          },
+          "randReadQd1": {
+            "MiBps": 40.5,
+            "iops": 10362,
+            "p99us": 374.8
+          },
+          "syncWrite": {
+            "MiBps": 49.2,
+            "iops": 12585,
+            "p99us": 35.6
+          },
+          "sustainedWrite": {
+            "freeGiB": 405.5,
+            "fits": 1,
+            "memoryBytes": 16464076800,
+            "targetGiB": 24,
+            "seconds": 61.184,
+            "writtenBytes": 25769803776,
+            "writtenGiB": 24.0,
+            "MiBps": 401.7
+          },
+          "sustainedRead": {
+            "seconds": 47.92,
+            "readBytes": 25769803776,
+            "MiBps": 512.9
+          }
+        },
+        "network": {
+          "cdnDownload": {
+            "MiBps": 496.1,
+            "MiB": 133.6,
+            "seconds": 0.27
+          },
+          "githubDownload": {
+            "MiBps": 159.9,
+            "MiB": 34.3,
+            "seconds": 0.21
+          }
+        },
+        "docker": {
+          "image": "node:24-bookworm",
+          "pullSeconds": 7.4,
+          "firstRunSeconds": 2.47
+        },
+        "postgres": {
+          "readOnlyTps": 25416.536961,
+          "readWriteTps": 3766.641566
+        }
+      },
+      "cost": {
+        "usd": 0.011499,
+        "ec2Usd": 0.00782,
+        "ebsUsd": 0.003679,
+        "lifecycle": "spot",
+        "interrupted": false,
+        "source": "runs-on-control-plane",
+        "billedSeconds": 612.0,
+        "ec2HourlyUsd": 0.046,
+        "ebsHourlyUsd": 0.021644
+      }
+    },
+    {
+      "key": "runson-i7i-xlarge--1",
+      "runnerId": "runson-i7i-xlarge",
+      "provider": "RunsOn",
+      "arch": "x64",
+      "iteration": 1,
+      "status": "success",
+      "failedAt": null,
+      "queueSeconds": 17,
+      "jobSeconds": 572,
+      "workloadSeconds": 0,
+      "createdAt": "2027-01-01T10:11:02Z",
+      "startedAt": "2027-01-01T10:11:19Z",
+      "phases": [],
+      "runnerName": "runs-on--i-0de1036a9ca0e7c00--cea520b4-2",
+      "runnerGroup": "Default",
+      "jobUrl": "https://github.com/runs-on-demo/benchmark-public/actions/runs/53123818552/job/164504934653",
+      "host": {
+        "collectedAt": "2027-01-01T10:11:27+00:00",
+        "arch": "x86_64",
+        "kernel": "7.0.0-1021-aws",
+        "os": "Ubuntu 26.04.1 LTS",
+        "cpu": {
+          "model": "Intel(R) Xeon(R) Platinum 8559C",
+          "vendor": "GenuineIntel",
+          "logicalCpus": 4,
+          "threadsPerCore": 2,
+          "maxMHz": null,
+          "virtualization": "amazon",
+          "hypervisor": "KVM"
+        },
+        "memoryGiB": 30.81,
+        "memory": {
+          "swapGiB": 0.0,
+          "availableGiB": 29.96,
+          "swapDevices": [],
+          "overcommit": 0,
+          "swappiness": 60
+        },
+        "manufacturer": "Amazon EC2",
+        "product": "i7i.xlarge",
+        "storage": {
+          "workspace": {
+            "path": "/home/runner/work/benchmark-public/benchmark-public",
+            "source": "overlay",
+            "target": "/home/runner",
+            "fstype": "overlay",
+            "options": "rw,relatime,lowerdir=/home/runner,upperdir=/mnt/ephemeral/upper/home/runner,workdir=/mnt/ephemeral/work/home/runner,uuid=on,nouserxattr",
+            "sizeGiB": 857.8,
+            "freeGiB": 813.6
+          },
+          "tmp": {
+            "path": "/tmp",
+            "source": "overlay",
+            "target": "/tmp",
+            "fstype": "overlay",
+            "options": "rw,relatime,lowerdir=/tmp,upperdir=/mnt/ephemeral/upper/tmp,workdir=/mnt/ephemeral/work/tmp,uuid=on,nouserxattr",
+            "sizeGiB": 857.8,
+            "freeGiB": 813.6
+          },
+          "root": {
+            "path": "/",
+            "source": "/dev/nvme0n1p1",
+            "target": "/",
+            "fstype": "ext4",
+            "options": "rw,relatime,discard,journal_async_commit,nobarrier,errors=remount-ro,commit=30,data=writeback",
+            "sizeGiB": 27.9,
+            "freeGiB": 11.8
+          },
+          "docker": {
+            "path": "/var/lib/docker",
+            "source": "/dev/md0[/var/lib/docker]",
+            "target": "/var/lib/docker",
+            "fstype": "ext4",
+            "options": "rw,noatime,noinit_itable,stripe=64",
+            "sizeGiB": 857.8,
+            "freeGiB": 813.6
+          },
+          "dockerDriver": "overlayfs",
+          "devices": [
+            {
+              "name": "nvme0n1",
+              "type": "disk",
+              "sizeGiB": 30.0,
+              "model": "Amazon Elastic Block Store",
+              "rotational": false,
+              "transport": "nvme",
+              "fstype": null,
+              "mountpoint": null,
+              "children": [
+                {
+                  "name": "nvme0n1p1",
+                  "type": "part",
+                  "sizeGiB": 28.9,
+                  "model": null,
+                  "rotational": false,
+                  "transport": "nvme",
+                  "fstype": "ext4",
+                  "mountpoint": "/"
+                },
+                {
+                  "name": "nvme0n1p13",
+                  "type": "part",
+                  "sizeGiB": 1.0,
+                  "model": null,
+                  "rotational": false,
+                  "transport": "nvme",
+                  "fstype": "ext4",
+                  "mountpoint": "/boot"
+                },
+                {
+                  "name": "nvme0n1p14",
+                  "type": "part",
+                  "sizeGiB": 0.0,
+                  "model": null,
+                  "rotational": false,
+                  "transport": "nvme",
+                  "fstype": null,
+                  "mountpoint": null
+                },
+                {
+                  "name": "nvme0n1p15",
+                  "type": "part",
+                  "sizeGiB": 0.1,
+                  "model": null,
+                  "rotational": false,
+                  "transport": "nvme",
+                  "fstype": "vfat",
+                  "mountpoint": "/boot/efi"
+                }
+              ]
+            },
+            {
+              "name": "nvme1n1",
+              "type": "disk",
+              "sizeGiB": 872.6,
+              "model": "Amazon EC2 NVMe Instance Storage",
+              "rotational": false,
+              "transport": "nvme",
+              "fstype": "linux_raid_member",
+              "mountpoint": null,
+              "children": [
+                {
+                  "name": "md0",
+                  "type": "raid0",
+                  "sizeGiB": 872.5,
+                  "model": null,
+                  "rotational": false,
+                  "transport": null,
+                  "fstype": "ext4",
+                  "mountpoint": "/mnt/ephemeral"
+                }
+              ]
+            }
+          ]
+        },
+        "ec2": {
+          "instanceType": "i7i.xlarge",
+          "lifecycle": "spot",
+          "amiId": "ami-0360259e85523ce42",
+          "availabilityZone": "us-east-1c",
+          "region": "us-east-1"
+        },
+        "runsOn": {
+          "version": "v3.8.1",
+          "stackName": "runs-on-demo-v3",
+          "amiId": "ami-0360259e85523ce42",
+          "instanceType": "i7i.xlarge",
+          "lifecycle": "spot",
+          "region": "us-east-1",
+          "availabilityZone": "us-east-1c",
+          "agentArch": "x64"
+        },
+        "network": {
+          "org": "AS14618 Amazon.com, Inc.",
+          "city": "Ashburn",
+          "region": "Virginia",
+          "country": "US"
+        },
+        "runner": {
+          "name": "runs-on--i-0de1036a9ca0e7c00--cea520b4-2",
+          "environment": "self-hosted",
+          "imageOS": "ubuntu26",
+          "imageVersion": "20261217142936"
+        }
+      },
+      "metrics": {
+        "cpu": {
+          "sysbenchSingleEps": 2674.87,
+          "sysbenchMultiEps": 5441.72,
+          "sevenZipMips": 20417,
+          "passmarkSingle": 2731.5875410480867,
+          "passmarkCpuMark": 6709.50313720788
+        },
+        "groupSeconds": {
+          "cpu": 63.6,
+          "passmark": 149.0,
+          "memory": 14.4,
+          "disk": 250.4,
+          "network": 0.9,
+          "docker": 6.9,
+          "postgres": 69.1
+        },
+        "memory": {
+          "readMiBps": 20178.42,
+          "writeMiBps": 10938.04
+        },
+        "disk": {
+          "directory": "/home/runner/work/benchmark-public/benchmark-public/.fio",
+          "backing": {
+            "mount": {
+              "target": "/home/runner",
+              "source": "overlay",
+              "fstype": "overlay",
+              "options": "rw,relatime,lowerdir=/home/runner,upperdir=/mnt/ephemeral/upper/home/runner,workdir=/mnt/ephemeral/work/home/runner,uuid=on,nouserxattr"
+            },
+            "upperdir": "/mnt/ephemeral/upper/home/runner",
+            "upper": {
+              "target": "/mnt/ephemeral",
+              "source": "/dev/md0",
+              "fstype": "ext4",
+              "options": "rw,noatime,noinit_itable,stripe=64"
+            },
+            "ram": false
+          },
+          "seqRead": {
+            "MiBps": 1009.6,
+            "iops": 1008,
+            "p99us": 42205.2
+          },
+          "seqWrite": {
+            "MiBps": 788.3,
+            "iops": 787,
+            "p99us": 57933.8
+          },
+          "randRead": {
+            "MiBps": 586.2,
+            "iops": 150054,
+            "p99us": 1286.1
+          },
+          "randWrite": {
+            "MiBps": 322.2,
+            "iops": 82482,
+            "p99us": 2342.9
+          },
+          "randReadQd1": {
+            "MiBps": 41.4,
+            "iops": 10596,
+            "p99us": 358.4
+          },
+          "syncWrite": {
+            "MiBps": 47.5,
+            "iops": 12165,
+            "p99us": 37.1
+          },
+          "sustainedWrite": {
+            "freeGiB": 813.6,
+            "fits": 1,
+            "memoryBytes": 33085382656,
+            "targetGiB": 47,
+            "seconds": 59.835,
+            "writtenBytes": 50465865728,
+            "writtenGiB": 47.0,
+            "MiBps": 804.3
+          },
+          "sustainedRead": {
+            "seconds": 46.278,
+            "readBytes": 50465865728,
+            "MiBps": 1040.0
+          }
+        },
+        "network": {
+          "cdnDownload": {
+            "MiBps": 197.8,
+            "MiB": 133.6,
+            "seconds": 0.68
+          },
+          "githubDownload": {
+            "MiBps": 188.0,
+            "MiB": 34.3,
+            "seconds": 0.18
+          }
+        },
+        "docker": {
+          "image": "node:24-bookworm",
+          "pullSeconds": 6.28,
+          "firstRunSeconds": 0.51
+        },
+        "postgres": {
+          "readOnlyTps": 55001.585309,
+          "readWriteTps": 7785.686271
+        }
+      },
+      "cost": {
+        "usd": 0.025154,
+        "ec2Usd": 0.021638,
+        "ebsUsd": 0.003516,
+        "lifecycle": "spot",
+        "interrupted": false,
+        "source": "runs-on-control-plane",
+        "billedSeconds": 584.8,
+        "ec2HourlyUsd": 0.1332,
+        "ebsHourlyUsd": 0.021644
+      }
+    },
+    {
+      "key": "runson-i7i-2xlarge--1",
+      "runnerId": "runson-i7i-2xlarge",
+      "provider": "RunsOn",
+      "arch": "x64",
+      "iteration": 1,
+      "status": "success",
+      "failedAt": null,
+      "queueSeconds": 16,
+      "jobSeconds": 563,
+      "workloadSeconds": 0,
+      "createdAt": "2027-01-01T10:11:02Z",
+      "startedAt": "2027-01-01T10:11:18Z",
+      "phases": [],
+      "runnerName": "runs-on--i-0bb7bd8e0499388b1--d2320a7b-1",
+      "runnerGroup": "Default",
+      "jobUrl": "https://github.com/runs-on-demo/benchmark-public/actions/runs/53123818552/job/164504934606",
+      "host": {
+        "collectedAt": "2027-01-01T10:11:26+00:00",
+        "arch": "x86_64",
+        "kernel": "7.0.0-1021-aws",
+        "os": "Ubuntu 26.04.1 LTS",
+        "cpu": {
+          "model": "Intel(R) Xeon(R) Platinum 8559C",
+          "vendor": "GenuineIntel",
+          "logicalCpus": 8,
+          "threadsPerCore": 2,
+          "maxMHz": null,
+          "virtualization": "amazon",
+          "hypervisor": "KVM"
+        },
+        "memoryGiB": 61.77,
+        "memory": {
+          "swapGiB": 0.0,
+          "availableGiB": 60.52,
+          "swapDevices": [],
+          "overcommit": 0,
+          "swappiness": 60
+        },
+        "manufacturer": "Amazon EC2",
+        "product": "i7i.2xlarge",
+        "storage": {
+          "workspace": {
+            "path": "/home/runner/work/benchmark-public/benchmark-public",
+            "source": "overlay",
+            "target": "/home/runner",
+            "fstype": "overlay",
+            "options": "rw,relatime,lowerdir=/home/runner,upperdir=/mnt/ephemeral/upper/home/runner,workdir=/mnt/ephemeral/work/home/runner,uuid=on,nouserxattr",
+            "sizeGiB": 1717.6,
+            "freeGiB": 1629.8
+          },
+          "tmp": {
+            "path": "/tmp",
+            "source": "overlay",
+            "target": "/tmp",
+            "fstype": "overlay",
+            "options": "rw,relatime,lowerdir=/tmp,upperdir=/mnt/ephemeral/upper/tmp,workdir=/mnt/ephemeral/work/tmp,uuid=on,nouserxattr",
+            "sizeGiB": 1717.6,
+            "freeGiB": 1629.8
+          },
+          "root": {
+            "path": "/",
+            "source": "/dev/nvme0n1p1",
+            "target": "/",
+            "fstype": "ext4",
+            "options": "rw,relatime,discard,journal_async_commit,nobarrier,errors=remount-ro,commit=30,data=writeback",
+            "sizeGiB": 27.9,
+            "freeGiB": 11.8
+          },
+          "docker": {
+            "path": "/var/lib/docker",
+            "source": "/dev/md0[/var/lib/docker]",
+            "target": "/var/lib/docker",
+            "fstype": "ext4",
+            "options": "rw,noatime,noinit_itable,stripe=64",
+            "sizeGiB": 1717.6,
+            "freeGiB": 1629.8
+          },
+          "dockerDriver": "overlayfs",
+          "devices": [
+            {
+              "name": "nvme0n1",
+              "type": "disk",
+              "sizeGiB": 30.0,
+              "model": "Amazon Elastic Block Store",
+              "rotational": false,
+              "transport": "nvme",
+              "fstype": null,
+              "mountpoint": null,
+              "children": [
+                {
+                  "name": "nvme0n1p1",
+                  "type": "part",
+                  "sizeGiB": 28.9,
+                  "model": null,
+                  "rotational": false,
+                  "transport": "nvme",
+                  "fstype": "ext4",
+                  "mountpoint": "/"
+                },
+                {
+                  "name": "nvme0n1p13",
+                  "type": "part",
+                  "sizeGiB": 1.0,
+                  "model": null,
+                  "rotational": false,
+                  "transport": "nvme",
+                  "fstype": "ext4",
+                  "mountpoint": "/boot"
+                },
+                {
+                  "name": "nvme0n1p14",
+                  "type": "part",
+                  "sizeGiB": 0.0,
+                  "model": null,
+                  "rotational": false,
+                  "transport": "nvme",
+                  "fstype": null,
+                  "mountpoint": null
+                },
+                {
+                  "name": "nvme0n1p15",
+                  "type": "part",
+                  "sizeGiB": 0.1,
+                  "model": null,
+                  "rotational": false,
+                  "transport": "nvme",
+                  "fstype": "vfat",
+                  "mountpoint": "/boot/efi"
+                }
+              ]
+            },
+            {
+              "name": "nvme1n1",
+              "type": "disk",
+              "sizeGiB": 1746.2,
+              "model": "Amazon EC2 NVMe Instance Storage",
+              "rotational": false,
+              "transport": "nvme",
+              "fstype": "linux_raid_member",
+              "mountpoint": null,
+              "children": [
+                {
+                  "name": "md0",
+                  "type": "raid0",
+                  "sizeGiB": 1746.1,
+                  "model": null,
+                  "rotational": false,
+                  "transport": null,
+                  "fstype": "ext4",
+                  "mountpoint": "/mnt/ephemeral"
+                }
+              ]
+            }
+          ]
+        },
+        "ec2": {
+          "instanceType": "i7i.2xlarge",
+          "lifecycle": "spot",
+          "amiId": "ami-0360259e85523ce42",
+          "availabilityZone": "us-east-1b",
+          "region": "us-east-1"
+        },
+        "runsOn": {
+          "version": "v3.8.1",
+          "stackName": "runs-on-demo-v3",
+          "amiId": "ami-0360259e85523ce42",
+          "instanceType": "i7i.2xlarge",
+          "lifecycle": "spot",
+          "region": "us-east-1",
+          "availabilityZone": "us-east-1b",
+          "agentArch": "x64"
+        },
+        "network": {
+          "org": "AS14618 Amazon.com, Inc.",
+          "city": "Ashburn",
+          "region": "Virginia",
+          "country": "US"
+        },
+        "runner": {
+          "name": "runs-on--i-0bb7bd8e0499388b1--d2320a7b-1",
+          "environment": "self-hosted",
+          "imageOS": "ubuntu26",
+          "imageVersion": "20261217142936"
+        }
+      },
+      "metrics": {
+        "cpu": {
+          "sysbenchSingleEps": 3173.25,
+          "sysbenchMultiEps": 12993.88,
+          "sevenZipMips": 48823,
+          "passmarkSingle": 3217.4706333236245,
+          "passmarkCpuMark": 15481.448744079518
+        },
+        "groupSeconds": {
+          "cpu": 59.9,
+          "passmark": 149.0,
+          "memory": 15.5,
+          "disk": 244.2,
+          "network": 0.8,
+          "docker": 6.5,
+          "postgres": 68.9
+        },
+        "memory": {
+          "readMiBps": 41861.57,
+          "writeMiBps": 7828.72
+        },
+        "disk": {
+          "directory": "/home/runner/work/benchmark-public/benchmark-public/.fio",
+          "backing": {
+            "mount": {
+              "target": "/home/runner",
+              "source": "overlay",
+              "fstype": "overlay",
+              "options": "rw,relatime,lowerdir=/home/runner,upperdir=/mnt/ephemeral/upper/home/runner,workdir=/mnt/ephemeral/work/home/runner,uuid=on,nouserxattr"
+            },
+            "upperdir": "/mnt/ephemeral/upper/home/runner",
+            "upper": {
+              "target": "/mnt/ephemeral",
+              "source": "/dev/md0",
+              "fstype": "ext4",
+              "options": "rw,noatime,noinit_itable,stripe=64"
+            },
+            "ram": false
+          },
+          "seqRead": {
+            "MiBps": 2035.3,
+            "iops": 2034,
+            "p99us": 15532.0
+          },
+          "seqWrite": {
+            "MiBps": 1586.1,
+            "iops": 1584,
+            "p99us": 27918.3
+          },
+          "randRead": {
+            "MiBps": 1173.7,
+            "iops": 300467,
+            "p99us": 626.7
+          },
+          "randWrite": {
+            "MiBps": 645.0,
+            "iops": 165110,
+            "p99us": 987.1
+          },
+          "randReadQd1": {
+            "MiBps": 46.6,
+            "iops": 11920,
+            "p99us": 240.6
+          },
+          "syncWrite": {
+            "MiBps": 46.8,
+            "iops": 11982,
+            "p99us": 35.6
+          },
+          "sustainedWrite": {
+            "freeGiB": 1629.8,
+            "fits": 1,
+            "memoryBytes": 66327982080,
+            "targetGiB": 93,
+            "seconds": 58.601,
+            "writtenBytes": 99857989632,
+            "writtenGiB": 93.0,
+            "MiBps": 1625.1
+          },
+          "sustainedRead": {
+            "seconds": 45.19,
+            "readBytes": 99857989632,
+            "MiBps": 2107.4
+          }
+        },
+        "network": {
+          "cdnDownload": {
+            "MiBps": 229.2,
+            "MiB": 133.6,
+            "seconds": 0.58
+          },
+          "githubDownload": {
+            "MiBps": 145.7,
+            "MiB": 34.3,
+            "seconds": 0.24
+          }
+        },
+        "docker": {
+          "image": "node:24-bookworm",
+          "pullSeconds": 5.88,
+          "firstRunSeconds": 0.53
+        },
+        "postgres": {
+          "readOnlyTps": 85981.220591,
+          "readWriteTps": 11851.85867
+        }
+      },
+      "cost": {
+        "usd": 0.050043,
+        "ec2Usd": 0.046569,
+        "ebsUsd": 0.003474,
+        "lifecycle": "spot",
+        "interrupted": false,
+        "source": "runs-on-control-plane",
+        "billedSeconds": 577.9,
+        "ec2HourlyUsd": 0.2901,
+        "ebsHourlyUsd": 0.021644
+      }
+    },
+    {
+      "key": "runson-i7i-4xlarge--1",
+      "runnerId": "runson-i7i-4xlarge",
+      "provider": "RunsOn",
+      "arch": "x64",
+      "iteration": 1,
+      "status": "success",
+      "failedAt": null,
+      "queueSeconds": 23,
+      "jobSeconds": 563,
+      "workloadSeconds": 0,
+      "createdAt": "2027-01-01T10:11:02Z",
+      "startedAt": "2027-01-01T10:11:25Z",
+      "phases": [],
+      "runnerName": "runs-on--i-019e463f56469a5a1--28468a11-5",
+      "runnerGroup": "Default",
+      "jobUrl": "https://github.com/runs-on-demo/benchmark-public/actions/runs/53123818552/job/164504934647",
+      "host": {
+        "collectedAt": "2027-01-01T10:11:34+00:00",
+        "arch": "x86_64",
+        "kernel": "7.0.0-1021-aws",
+        "os": "Ubuntu 26.04.1 LTS",
+        "cpu": {
+          "model": "Intel(R) Xeon(R) Platinum 8559C",
+          "vendor": "GenuineIntel",
+          "logicalCpus": 16,
+          "threadsPerCore": 2,
+          "maxMHz": null,
+          "virtualization": "amazon",
+          "hypervisor": "KVM"
+        },
+        "memoryGiB": 123.79,
+        "memory": {
+          "swapGiB": 0.0,
+          "availableGiB": 122.06,
+          "swapDevices": [],
+          "overcommit": 0,
+          "swappiness": 60
+        },
+        "manufacturer": "Amazon EC2",
+        "product": "i7i.4xlarge",
+        "storage": {
+          "workspace": {
+            "path": "/home/runner/work/benchmark-public/benchmark-public",
+            "source": "overlay",
+            "target": "/home/runner",
+            "fstype": "overlay",
+            "options": "rw,relatime,lowerdir=/home/runner,upperdir=/mnt/ephemeral/upper/home/runner,workdir=/mnt/ephemeral/work/home/runner,uuid=on,nouserxattr",
+            "sizeGiB": 3436.4,
+            "freeGiB": 3261.3
+          },
+          "tmp": {
+            "path": "/tmp",
+            "source": "overlay",
+            "target": "/tmp",
+            "fstype": "overlay",
+            "options": "rw,relatime,lowerdir=/tmp,upperdir=/mnt/ephemeral/upper/tmp,workdir=/mnt/ephemeral/work/tmp,uuid=on,nouserxattr",
+            "sizeGiB": 3436.4,
+            "freeGiB": 3261.3
+          },
+          "root": {
+            "path": "/",
+            "source": "/dev/nvme0n1p1",
+            "target": "/",
+            "fstype": "ext4",
+            "options": "rw,relatime,discard,journal_async_commit,nobarrier,errors=remount-ro,commit=30,data=writeback",
+            "sizeGiB": 27.9,
+            "freeGiB": 11.8
+          },
+          "docker": {
+            "path": "/var/lib/docker",
+            "source": "/dev/md0[/var/lib/docker]",
+            "target": "/var/lib/docker",
+            "fstype": "ext4",
+            "options": "rw,noatime,noinit_itable,stripe=64",
+            "sizeGiB": 3436.4,
+            "freeGiB": 3261.3
+          },
+          "dockerDriver": "overlayfs",
+          "devices": [
+            {
+              "name": "nvme0n1",
+              "type": "disk",
+              "sizeGiB": 30.0,
+              "model": "Amazon Elastic Block Store",
+              "rotational": false,
+              "transport": "nvme",
+              "fstype": null,
+              "mountpoint": null,
+              "children": [
+                {
+                  "name": "nvme0n1p1",
+                  "type": "part",
+                  "sizeGiB": 28.9,
+                  "model": null,
+                  "rotational": false,
+                  "transport": "nvme",
+                  "fstype": "ext4",
+                  "mountpoint": "/"
+                },
+                {
+                  "name": "nvme0n1p13",
+                  "type": "part",
+                  "sizeGiB": 1.0,
+                  "model": null,
+                  "rotational": false,
+                  "transport": "nvme",
+                  "fstype": "ext4",
+                  "mountpoint": "/boot"
+                },
+                {
+                  "name": "nvme0n1p14",
+                  "type": "part",
+                  "sizeGiB": 0.0,
+                  "model": null,
+                  "rotational": false,
+                  "transport": "nvme",
+                  "fstype": null,
+                  "mountpoint": null
+                },
+                {
+                  "name": "nvme0n1p15",
+                  "type": "part",
+                  "sizeGiB": 0.1,
+                  "model": null,
+                  "rotational": false,
+                  "transport": "nvme",
+                  "fstype": "vfat",
+                  "mountpoint": "/boot/efi"
+                }
+              ]
+            },
+            {
+              "name": "nvme1n1",
+              "type": "disk",
+              "sizeGiB": 3492.5,
+              "model": "Amazon EC2 NVMe Instance Storage",
+              "rotational": false,
+              "transport": "nvme",
+              "fstype": "linux_raid_member",
+              "mountpoint": null,
+              "children": [
+                {
+                  "name": "md0",
+                  "type": "raid0",
+                  "sizeGiB": 3492.3,
+                  "model": null,
+                  "rotational": false,
+                  "transport": null,
+                  "fstype": "ext4",
+                  "mountpoint": "/mnt/ephemeral"
+                }
+              ]
+            }
+          ]
+        },
+        "ec2": {
+          "instanceType": "i7i.4xlarge",
+          "lifecycle": "spot",
+          "amiId": "ami-0360259e85523ce42",
+          "availabilityZone": "us-east-1a",
+          "region": "us-east-1"
+        },
+        "runsOn": {
+          "version": "v3.8.1",
+          "stackName": "runs-on-demo-v3",
+          "amiId": "ami-0360259e85523ce42",
+          "instanceType": "i7i.4xlarge",
+          "lifecycle": "spot",
+          "region": "us-east-1",
+          "availabilityZone": "us-east-1a",
+          "agentArch": "x64"
+        },
+        "network": {
+          "org": "AS14618 Amazon.com, Inc.",
+          "city": "Ashburn",
+          "region": "Virginia",
+          "country": "US"
+        },
+        "runner": {
+          "name": "runs-on--i-019e463f56469a5a1--28468a11-5",
+          "environment": "self-hosted",
+          "imageOS": "ubuntu26",
+          "imageVersion": "20261217142936"
+        }
+      },
+      "metrics": {
+        "cpu": {
+          "sysbenchSingleEps": 3174.19,
+          "sysbenchMultiEps": 25427.25,
+          "sevenZipMips": 89947,
+          "passmarkSingle": 3072.890799942935,
+          "passmarkCpuMark": 26737.543281139177
+        },
+        "groupSeconds": {
+          "cpu": 61.3,
+          "passmark": 148.7,
+          "memory": 10.2,
+          "disk": 243.2,
+          "network": 0.6,
+          "docker": 11.4,
+          "postgres": 70.7
+        },
+        "memory": {
+          "readMiBps": 74645.06,
+          "writeMiBps": 11653.96
+        },
+        "disk": {
+          "directory": "/home/runner/work/benchmark-public/benchmark-public/.fio",
+          "backing": {
+            "mount": {
+              "target": "/home/runner",
+              "source": "overlay",
+              "fstype": "overlay",
+              "options": "rw,relatime,lowerdir=/home/runner,upperdir=/mnt/ephemeral/upper/home/runner,workdir=/mnt/ephemeral/work/home/runner,uuid=on,nouserxattr"
+            },
+            "upperdir": "/mnt/ephemeral/upper/home/runner",
+            "upper": {
+              "target": "/mnt/ephemeral",
+              "source": "/dev/md0",
+              "fstype": "ext4",
+              "options": "rw,noatime,noinit_itable,stripe=64"
+            },
+            "ram": false
+          },
+          "seqRead": {
+            "MiBps": 4097.1,
+            "iops": 4095,
+            "p99us": 10551.3
+          },
+          "seqWrite": {
+            "MiBps": 3213.1,
+            "iops": 3212,
+            "p99us": 11337.7
+          },
+          "randRead": {
+            "MiBps": 2198.8,
+            "iops": 562878,
+            "p99us": 522.2
+          },
+          "randWrite": {
+            "MiBps": 1327.6,
+            "iops": 339864,
+            "p99us": 667.6
+          },
+          "randReadQd1": {
+            "MiBps": 40.4,
+            "iops": 10339,
+            "p99us": 358.4
+          },
+          "syncWrite": {
+            "MiBps": 43.5,
+            "iops": 11134,
+            "p99us": 40.7
+          },
+          "sustainedWrite": {
+            "freeGiB": 3261.3,
+            "fits": 1,
+            "memoryBytes": 132913844224,
+            "targetGiB": 186,
+            "seconds": 58.264,
+            "writtenBytes": 199715979264,
+            "writtenGiB": 186.0,
+            "MiBps": 3269.0
+          },
+          "sustainedRead": {
+            "seconds": 45.478,
+            "readBytes": 199715979264,
+            "MiBps": 4188.0
+          }
+        },
+        "network": {
+          "cdnDownload": {
+            "MiBps": 266.7,
+            "MiB": 133.6,
+            "seconds": 0.5
+          },
+          "githubDownload": {
+            "MiBps": 371.2,
+            "MiB": 34.3,
+            "seconds": 0.09
+          }
+        },
+        "docker": {
+          "image": "node:24-bookworm",
+          "pullSeconds": 10.72,
+          "firstRunSeconds": 0.58
+        },
+        "postgres": {
+          "readOnlyTps": 101219.091955,
+          "readWriteTps": 14253.02328
+        }
+      },
+      "cost": {
+        "usd": 0.161774,
+        "ec2Usd": 0.158275,
+        "ebsUsd": 0.0035,
+        "lifecycle": "spot",
+        "interrupted": false,
+        "source": "runs-on-control-plane",
+        "billedSeconds": 582.1,
+        "ec2HourlyUsd": 0.9789,
+        "ebsHourlyUsd": 0.021644
+      }
+    },
+    {
+      "key": "runson-m8id-large--1",
+      "runnerId": "runson-m8id-large",
+      "provider": "RunsOn",
+      "arch": "x64",
+      "iteration": 1,
+      "status": "success",
+      "failedAt": null,
+      "queueSeconds": 14,
+      "jobSeconds": 716,
+      "workloadSeconds": 0,
+      "createdAt": "2027-01-01T10:11:02Z",
+      "startedAt": "2027-01-01T10:11:16Z",
+      "phases": [],
+      "runnerName": "runs-on--i-02d665c2226bd2cea--c3246bad-7",
+      "runnerGroup": "Default",
+      "jobUrl": "https://github.com/runs-on-demo/benchmark-public/actions/runs/53123818552/job/164504934584",
+      "host": {
+        "collectedAt": "2027-01-01T10:11:28+00:00",
+        "arch": "x86_64",
+        "kernel": "7.0.0-1021-aws",
+        "os": "Ubuntu 26.04.1 LTS",
+        "cpu": {
+          "model": "Intel(R) Xeon(R) 6975P-C",
+          "vendor": "GenuineIntel",
+          "logicalCpus": 2,
+          "threadsPerCore": 2,
+          "maxMHz": null,
+          "virtualization": "amazon",
+          "hypervisor": "KVM"
+        },
+        "memoryGiB": 7.59,
+        "memory": {
+          "swapGiB": 7.59,
+          "availableGiB": 6.78,
+          "swapDevices": [
+            {
+              "kind": "zram",
+              "sizeGiB": 7.59
+            }
+          ],
+          "overcommit": 0,
+          "swappiness": 100,
+          "zram": [
+            "zram0"
+          ]
+        },
+        "manufacturer": "Amazon EC2",
+        "product": "m8id.large",
+        "storage": {
+          "workspace": {
+            "path": "/home/runner/work/benchmark-public/benchmark-public",
+            "source": "overlay",
+            "target": "/home/runner",
+            "fstype": "overlay",
+            "options": "rw,relatime,lowerdir=/home/runner,upperdir=/mnt/ephemeral/upper/home/runner,workdir=/mnt/ephemeral/work/home/runner,uuid=on,nouserxattr",
+            "sizeGiB": 107.5,
+            "freeGiB": 101.6
+          },
+          "tmp": {
+            "path": "/tmp",
+            "source": "overlay",
+            "target": "/tmp",
+            "fstype": "overlay",
+            "options": "rw,relatime,lowerdir=/tmp,upperdir=/mnt/ephemeral/upper/tmp,workdir=/mnt/ephemeral/work/tmp,uuid=on,nouserxattr",
+            "sizeGiB": 107.5,
+            "freeGiB": 101.6
+          },
+          "root": {
+            "path": "/",
+            "source": "/dev/nvme0n1p1",
+            "target": "/",
+            "fstype": "ext4",
+            "options": "rw,relatime,discard,journal_async_commit,nobarrier,errors=remount-ro,commit=30,data=writeback",
+            "sizeGiB": 27.9,
+            "freeGiB": 11.8
+          },
+          "docker": {
+            "path": "/var/lib/docker",
+            "source": "/dev/md0[/var/lib/docker]",
+            "target": "/var/lib/docker",
+            "fstype": "ext4",
+            "options": "rw,noatime,noinit_itable,stripe=64",
+            "sizeGiB": 107.5,
+            "freeGiB": 101.6
+          },
+          "dockerDriver": "overlayfs",
+          "devices": [
+            {
+              "name": "zram0",
+              "type": "disk",
+              "sizeGiB": 7.6,
+              "model": null,
+              "rotational": false,
+              "transport": null,
+              "fstype": null,
+              "mountpoint": "[SWAP]"
+            },
+            {
+              "name": "nvme0n1",
+              "type": "disk",
+              "sizeGiB": 30.0,
+              "model": "Amazon Elastic Block Store",
+              "rotational": false,
+              "transport": "nvme",
+              "fstype": null,
+              "mountpoint": null,
+              "children": [
+                {
+                  "name": "nvme0n1p1",
+                  "type": "part",
+                  "sizeGiB": 28.9,
+                  "model": null,
+                  "rotational": false,
+                  "transport": "nvme",
+                  "fstype": "ext4",
+                  "mountpoint": "/"
+                },
+                {
+                  "name": "nvme0n1p13",
+                  "type": "part",
+                  "sizeGiB": 1.0,
+                  "model": null,
+                  "rotational": false,
+                  "transport": "nvme",
+                  "fstype": "ext4",
+                  "mountpoint": "/boot"
+                },
+                {
+                  "name": "nvme0n1p14",
+                  "type": "part",
+                  "sizeGiB": 0.0,
+                  "model": null,
+                  "rotational": false,
+                  "transport": "nvme",
+                  "fstype": null,
+                  "mountpoint": null
+                },
+                {
+                  "name": "nvme0n1p15",
+                  "type": "part",
+                  "sizeGiB": 0.1,
+                  "model": null,
+                  "rotational": false,
+                  "transport": "nvme",
+                  "fstype": "vfat",
+                  "mountpoint": "/boot/efi"
+                }
+              ]
+            },
+            {
+              "name": "nvme1n1",
+              "type": "disk",
+              "sizeGiB": 109.9,
+              "model": "Amazon EC2 NVMe Instance Storage",
+              "rotational": false,
+              "transport": "nvme",
+              "fstype": "linux_raid_member",
+              "mountpoint": null,
+              "children": [
+                {
+                  "name": "md0",
+                  "type": "raid0",
+                  "sizeGiB": 109.8,
+                  "model": null,
+                  "rotational": false,
+                  "transport": null,
+                  "fstype": "ext4",
+                  "mountpoint": "/mnt/ephemeral"
+                }
+              ]
+            }
+          ]
+        },
+        "ec2": {
+          "instanceType": "m8id.large",
+          "lifecycle": "spot",
+          "amiId": "ami-0360259e85523ce42",
+          "availabilityZone": "us-east-1a",
+          "region": "us-east-1"
+        },
+        "runsOn": {
+          "version": "v3.8.1",
+          "stackName": "runs-on-demo-v3",
+          "amiId": "ami-0360259e85523ce42",
+          "instanceType": "m8id.large",
+          "lifecycle": "spot",
+          "region": "us-east-1",
+          "availabilityZone": "us-east-1a",
+          "agentArch": "x64"
+        },
+        "network": {
+          "org": "AS14618 Amazon.com, Inc.",
+          "city": "Ashburn",
+          "region": "Virginia",
+          "country": "US"
+        },
+        "runner": {
+          "name": "runs-on--i-02d665c2226bd2cea--c3246bad-7",
+          "environment": "self-hosted",
+          "imageOS": "ubuntu26",
+          "imageVersion": "20261217142936"
+        }
+      },
+      "metrics": {
+        "cpu": {
+          "sysbenchSingleEps": 3076.67,
+          "sysbenchMultiEps": 3209.14,
+          "sevenZipMips": 12116,
+          "passmarkSingle": 3209.134272784324,
+          "passmarkCpuMark": 4014.8281974364404
+        },
+        "groupSeconds": {
+          "cpu": 60.2,
+          "passmark": 148.6,
+          "memory": 15.6,
+          "disk": 376.8,
+          "network": 0.7,
+          "docker": 16.1,
+          "postgres": 75.5
+        },
+        "memory": {
+          "readMiBps": 13949.1,
+          "writeMiBps": 12417.52
+        },
+        "disk": {
+          "directory": "/home/runner/work/benchmark-public/benchmark-public/.fio",
+          "backing": {
+            "mount": {
+              "target": "/home/runner",
+              "source": "overlay",
+              "fstype": "overlay",
+              "options": "rw,relatime,lowerdir=/home/runner,upperdir=/mnt/ephemeral/upper/home/runner,workdir=/mnt/ephemeral/work/home/runner,uuid=on,nouserxattr"
+            },
+            "upperdir": "/mnt/ephemeral/upper/home/runner",
+            "upper": {
+              "target": "/mnt/ephemeral",
+              "source": "/dev/md0",
+              "fstype": "ext4",
+              "options": "rw,noatime,noinit_itable,stripe=64"
+            },
+            "ram": false
+          },
+          "seqRead": {
+            "MiBps": 225.6,
+            "iops": 224,
+            "p99us": 198180.9
+          },
+          "seqWrite": {
+            "MiBps": 108.4,
+            "iops": 107,
+            "p99us": 417333.2
+          },
+          "randRead": {
+            "MiBps": 131.0,
+            "iops": 33541,
+            "p99us": 6324.2
+          },
+          "randWrite": {
+            "MiBps": 65.5,
+            "iops": 16752,
+            "p99us": 14745.6
+          },
+          "randReadQd1": {
+            "MiBps": 43.8,
+            "iops": 11225,
+            "p99us": 101.9
+          },
+          "syncWrite": {
+            "MiBps": 21.6,
+            "iops": 5527,
+            "p99us": 57.6
+          },
+          "sustainedWrite": {
+            "freeGiB": 101.5,
+            "fits": 1,
+            "memoryBytes": 8153067520,
+            "targetGiB": 12,
+            "seconds": 113.755,
+            "writtenBytes": 12884901888,
+            "writtenGiB": 12.0,
+            "MiBps": 108.0
+          },
+          "sustainedRead": {
+            "seconds": 53.167,
+            "readBytes": 12884901888,
+            "MiBps": 231.1
+          }
+        },
+        "network": {
+          "cdnDownload": {
+            "MiBps": 216.8,
+            "MiB": 133.6,
+            "seconds": 0.62
+          },
+          "githubDownload": {
+            "MiBps": 304.5,
+            "MiB": 34.3,
+            "seconds": 0.11
+          }
+        },
+        "docker": {
+          "image": "node:24-bookworm",
+          "pullSeconds": 6.69,
+          "firstRunSeconds": 9.3
+        },
+        "postgres": {
+          "readOnlyTps": 27211.188351,
+          "readWriteTps": 4149.217606
+        }
+      },
+      "cost": {
+        "usd": 0.014826,
+        "ec2Usd": 0.010451,
+        "ebsUsd": 0.004375,
+        "lifecycle": "spot",
+        "interrupted": false,
+        "source": "runs-on-control-plane",
+        "billedSeconds": 727.7,
+        "ec2HourlyUsd": 0.0517,
+        "ebsHourlyUsd": 0.021644
+      }
+    },
+    {
+      "key": "runson-m8id-2xlarge--1",
+      "runnerId": "runson-m8id-2xlarge",
+      "provider": "RunsOn",
+      "arch": "x64",
+      "iteration": 1,
+      "status": "success",
+      "failedAt": null,
+      "queueSeconds": 15,
+      "jobSeconds": 638,
+      "workloadSeconds": 0,
+      "createdAt": "2027-01-01T10:11:02Z",
+      "startedAt": "2027-01-01T10:11:17Z",
+      "phases": [],
+      "runnerName": "runs-on--i-0837e80a388f57a31--ae469ea2-d",
+      "runnerGroup": "Default",
+      "jobUrl": "https://github.com/runs-on-demo/benchmark-public/actions/runs/53123818552/job/164504934610",
+      "host": {
+        "collectedAt": "2027-01-01T10:11:27+00:00",
+        "arch": "x86_64",
+        "kernel": "7.0.0-1021-aws",
+        "os": "Ubuntu 26.04.1 LTS",
+        "cpu": {
+          "model": "Intel(R) Xeon(R) 6975P-C",
+          "vendor": "GenuineIntel",
+          "logicalCpus": 8,
+          "threadsPerCore": 2,
+          "maxMHz": null,
+          "virtualization": "amazon",
+          "hypervisor": "KVM"
+        },
+        "memoryGiB": 30.81,
+        "memory": {
+          "swapGiB": 0.0,
+          "availableGiB": 29.8,
+          "swapDevices": [],
+          "overcommit": 0,
+          "swappiness": 60
+        },
+        "manufacturer": "Amazon EC2",
+        "product": "m8id.2xlarge",
+        "storage": {
+          "workspace": {
+            "path": "/home/runner/work/benchmark-public/benchmark-public",
+            "source": "overlay",
+            "target": "/home/runner",
+            "fstype": "overlay",
+            "options": "rw,relatime,lowerdir=/home/runner,upperdir=/mnt/ephemeral/upper/home/runner,workdir=/mnt/ephemeral/work/home/runner,uuid=on,nouserxattr",
+            "sizeGiB": 433.3,
+            "freeGiB": 410.8
+          },
+          "tmp": {
+            "path": "/tmp",
+            "source": "overlay",
+            "target": "/tmp",
+            "fstype": "overlay",
+            "options": "rw,relatime,lowerdir=/tmp,upperdir=/mnt/ephemeral/upper/tmp,workdir=/mnt/ephemeral/work/tmp,uuid=on,nouserxattr",
+            "sizeGiB": 433.3,
+            "freeGiB": 410.8
+          },
+          "root": {
+            "path": "/",
+            "source": "/dev/nvme0n1p1",
+            "target": "/",
+            "fstype": "ext4",
+            "options": "rw,relatime,discard,journal_async_commit,nobarrier,errors=remount-ro,commit=30,data=writeback",
+            "sizeGiB": 27.9,
+            "freeGiB": 11.8
+          },
+          "docker": {
+            "path": "/var/lib/docker",
+            "source": "/dev/md0[/var/lib/docker]",
+            "target": "/var/lib/docker",
+            "fstype": "ext4",
+            "options": "rw,noatime,noinit_itable,stripe=64",
+            "sizeGiB": 433.3,
+            "freeGiB": 410.8
+          },
+          "dockerDriver": "overlayfs",
+          "devices": [
+            {
+              "name": "nvme0n1",
+              "type": "disk",
+              "sizeGiB": 30.0,
+              "model": "Amazon Elastic Block Store",
+              "rotational": false,
+              "transport": "nvme",
+              "fstype": null,
+              "mountpoint": null,
+              "children": [
+                {
+                  "name": "nvme0n1p1",
+                  "type": "part",
+                  "sizeGiB": 28.9,
+                  "model": null,
+                  "rotational": false,
+                  "transport": "nvme",
+                  "fstype": "ext4",
+                  "mountpoint": "/"
+                },
+                {
+                  "name": "nvme0n1p13",
+                  "type": "part",
+                  "sizeGiB": 1.0,
+                  "model": null,
+                  "rotational": false,
+                  "transport": "nvme",
+                  "fstype": "ext4",
+                  "mountpoint": "/boot"
+                },
+                {
+                  "name": "nvme0n1p14",
+                  "type": "part",
+                  "sizeGiB": 0.0,
+                  "model": null,
+                  "rotational": false,
+                  "transport": "nvme",
+                  "fstype": null,
+                  "mountpoint": null
+                },
+                {
+                  "name": "nvme0n1p15",
+                  "type": "part",
+                  "sizeGiB": 0.1,
+                  "model": null,
+                  "rotational": false,
+                  "transport": "nvme",
+                  "fstype": "vfat",
+                  "mountpoint": "/boot/efi"
+                }
+              ]
+            },
+            {
+              "name": "nvme1n1",
+              "type": "disk",
+              "sizeGiB": 441.4,
+              "model": "Amazon EC2 NVMe Instance Storage",
+              "rotational": false,
+              "transport": "nvme",
+              "fstype": "linux_raid_member",
+              "mountpoint": null,
+              "children": [
+                {
+                  "name": "md0",
+                  "type": "raid0",
+                  "sizeGiB": 441.3,
+                  "model": null,
+                  "rotational": false,
+                  "transport": null,
+                  "fstype": "ext4",
+                  "mountpoint": "/mnt/ephemeral"
+                }
+              ]
+            }
+          ]
+        },
+        "ec2": {
+          "instanceType": "m8id.2xlarge",
+          "lifecycle": "spot",
+          "amiId": "ami-0360259e85523ce42",
+          "availabilityZone": "us-east-1a",
+          "region": "us-east-1"
+        },
+        "runsOn": {
+          "version": "v3.8.1",
+          "stackName": "runs-on-demo-v3",
+          "amiId": "ami-0360259e85523ce42",
+          "instanceType": "m8id.2xlarge",
+          "lifecycle": "spot",
+          "region": "us-east-1",
+          "availabilityZone": "us-east-1a",
+          "agentArch": "x64"
+        },
+        "network": {
+          "org": "AS14618 Amazon.com, Inc.",
+          "city": "Ashburn",
+          "region": "Virginia",
+          "country": "US"
+        },
+        "runner": {
+          "name": "runs-on--i-0837e80a388f57a31--ae469ea2-d",
+          "environment": "self-hosted",
+          "imageOS": "ubuntu26",
+          "imageVersion": "20261217142936"
+        }
+      },
+      "metrics": {
+        "cpu": {
+          "sysbenchSingleEps": 3063.39,
+          "sysbenchMultiEps": 12791.42,
+          "sevenZipMips": 46865,
+          "passmarkSingle": 3237.1662972668364,
+          "passmarkCpuMark": 15336.345618679225
+        },
+        "groupSeconds": {
+          "cpu": 60.5,
+          "passmark": 148.5,
+          "memory": 16.1,
+          "disk": 314.3,
+          "network": 0.9,
+          "docker": 7.6,
+          "postgres": 69.0
+        },
+        "memory": {
+          "readMiBps": 37189.4,
+          "writeMiBps": 7678.79
+        },
+        "disk": {
+          "directory": "/home/runner/work/benchmark-public/benchmark-public/.fio",
+          "backing": {
+            "mount": {
+              "target": "/home/runner",
+              "source": "overlay",
+              "fstype": "overlay",
+              "options": "rw,relatime,lowerdir=/home/runner,upperdir=/mnt/ephemeral/upper/home/runner,workdir=/mnt/ephemeral/work/home/runner,uuid=on,nouserxattr"
+            },
+            "upperdir": "/mnt/ephemeral/upper/home/runner",
+            "upper": {
+              "target": "/mnt/ephemeral",
+              "source": "/dev/md0",
+              "fstype": "ext4",
+              "options": "rw,noatime,noinit_itable,stripe=64"
+            },
+            "ram": false
+          },
+          "seqRead": {
+            "MiBps": 905.0,
+            "iops": 903,
+            "p99us": 46399.5
+          },
+          "seqWrite": {
+            "MiBps": 432.2,
+            "iops": 431,
+            "p99us": 93847.6
+          },
+          "randRead": {
+            "MiBps": 524.5,
+            "iops": 134258,
+            "p99us": 1712.1
+          },
+          "randWrite": {
+            "MiBps": 262.0,
+            "iops": 67074,
+            "p99us": 3588.1
+          },
+          "randReadQd1": {
+            "MiBps": 41.4,
+            "iops": 10589,
+            "p99us": 250.9
+          },
+          "syncWrite": {
+            "MiBps": 29.6,
+            "iops": 7587,
+            "p99us": 45.8
+          },
+          "sustainedWrite": {
+            "freeGiB": 410.7,
+            "fits": 1,
+            "memoryBytes": 33083957248,
+            "targetGiB": 47,
+            "seconds": 110.194,
+            "writtenBytes": 50465865728,
+            "writtenGiB": 47.0,
+            "MiBps": 436.8
+          },
+          "sustainedRead": {
+            "seconds": 51.611,
+            "readBytes": 50465865728,
+            "MiBps": 932.5
+          }
+        },
+        "network": {
+          "cdnDownload": {
+            "MiBps": 216.7,
+            "MiB": 133.6,
+            "seconds": 0.62
+          },
+          "githubDownload": {
+            "MiBps": 149.4,
+            "MiB": 34.3,
+            "seconds": 0.23
+          }
+        },
+        "docker": {
+          "image": "node:24-bookworm",
+          "pullSeconds": 5.54,
+          "firstRunSeconds": 1.98
+        },
+        "postgres": {
+          "readOnlyTps": 79376.984862,
+          "readWriteTps": 11481.028881
+        }
+      },
+      "cost": {
+        "usd": 0.050847,
+        "ec2Usd": 0.046939,
+        "ebsUsd": 0.003907,
+        "lifecycle": "spot",
+        "interrupted": false,
+        "source": "runs-on-control-plane",
+        "billedSeconds": 649.9,
+        "ec2HourlyUsd": 0.26,
+        "ebsHourlyUsd": 0.021644
+      }
+    },
+    {
+      "key": "runson-m8id-4xlarge--1",
+      "runnerId": "runson-m8id-4xlarge",
+      "provider": "RunsOn",
+      "arch": "x64",
+      "iteration": 1,
+      "status": "success",
+      "failedAt": null,
+      "queueSeconds": 13,
+      "jobSeconds": 617,
+      "workloadSeconds": 0,
+      "createdAt": "2027-01-01T10:11:02Z",
+      "startedAt": "2027-01-01T10:11:15Z",
+      "phases": [],
+      "runnerName": "runs-on--i-07e4687e92ef15f48--99165d68-0",
+      "runnerGroup": "Default",
+      "jobUrl": "https://github.com/runs-on-demo/benchmark-public/actions/runs/53123818552/job/164504934644",
+      "host": {
+        "collectedAt": "2027-01-01T10:11:25+00:00",
+        "arch": "x86_64",
+        "kernel": "7.0.0-1021-aws",
+        "os": "Ubuntu 26.04.1 LTS",
+        "cpu": {
+          "model": "Intel(R) Xeon(R) 6975P-C",
+          "vendor": "GenuineIntel",
+          "logicalCpus": 16,
+          "threadsPerCore": 2,
+          "maxMHz": null,
+          "virtualization": "amazon",
+          "hypervisor": "KVM"
+        },
+        "memoryGiB": 61.77,
+        "memory": {
+          "swapGiB": 0.0,
+          "availableGiB": 60.42,
+          "swapDevices": [],
+          "overcommit": 0,
+          "swappiness": 60
+        },
+        "manufacturer": "Amazon EC2",
+        "product": "m8id.4xlarge",
+        "storage": {
+          "workspace": {
+            "path": "/home/runner/work/benchmark-public/benchmark-public",
+            "source": "overlay",
+            "target": "/home/runner",
+            "fstype": "overlay",
+            "options": "rw,relatime,lowerdir=/home/runner,upperdir=/mnt/ephemeral/upper/home/runner,workdir=/mnt/ephemeral/work/home/runner,uuid=on,nouserxattr",
+            "sizeGiB": 869.7,
+            "freeGiB": 824.9
+          },
+          "tmp": {
+            "path": "/tmp",
+            "source": "overlay",
+            "target": "/tmp",
+            "fstype": "overlay",
+            "options": "rw,relatime,lowerdir=/tmp,upperdir=/mnt/ephemeral/upper/tmp,workdir=/mnt/ephemeral/work/tmp,uuid=on,nouserxattr",
+            "sizeGiB": 869.7,
+            "freeGiB": 824.9
+          },
+          "root": {
+            "path": "/",
+            "source": "/dev/nvme1n1p1",
+            "target": "/",
+            "fstype": "ext4",
+            "options": "rw,relatime,discard,journal_async_commit,nobarrier,errors=remount-ro,commit=30,data=writeback",
+            "sizeGiB": 27.9,
+            "freeGiB": 11.8
+          },
+          "docker": {
+            "path": "/var/lib/docker",
+            "source": "/dev/md0[/var/lib/docker]",
+            "target": "/var/lib/docker",
+            "fstype": "ext4",
+            "options": "rw,noatime,noinit_itable,stripe=64",
+            "sizeGiB": 869.7,
+            "freeGiB": 824.9
+          },
+          "dockerDriver": "overlayfs",
+          "devices": [
+            {
+              "name": "nvme1n1",
+              "type": "disk",
+              "sizeGiB": 30.0,
+              "model": "Amazon Elastic Block Store",
+              "rotational": false,
+              "transport": "nvme",
+              "fstype": null,
+              "mountpoint": null,
+              "children": [
+                {
+                  "name": "nvme1n1p1",
+                  "type": "part",
+                  "sizeGiB": 28.9,
+                  "model": null,
+                  "rotational": false,
+                  "transport": "nvme",
+                  "fstype": "ext4",
+                  "mountpoint": "/"
+                },
+                {
+                  "name": "nvme1n1p13",
+                  "type": "part",
+                  "sizeGiB": 1.0,
+                  "model": null,
+                  "rotational": false,
+                  "transport": "nvme",
+                  "fstype": "ext4",
+                  "mountpoint": "/boot"
+                },
+                {
+                  "name": "nvme1n1p14",
+                  "type": "part",
+                  "sizeGiB": 0.0,
+                  "model": null,
+                  "rotational": false,
+                  "transport": "nvme",
+                  "fstype": null,
+                  "mountpoint": null
+                },
+                {
+                  "name": "nvme1n1p15",
+                  "type": "part",
+                  "sizeGiB": 0.1,
+                  "model": null,
+                  "rotational": false,
+                  "transport": "nvme",
+                  "fstype": "vfat",
+                  "mountpoint": "/boot/efi"
+                }
+              ]
+            },
+            {
+              "name": "nvme0n1",
+              "type": "disk",
+              "sizeGiB": 884.8,
+              "model": "Amazon EC2 NVMe Instance Storage",
+              "rotational": false,
+              "transport": "nvme",
+              "fstype": "linux_raid_member",
+              "mountpoint": null,
+              "children": [
+                {
+                  "name": "md0",
+                  "type": "raid0",
+                  "sizeGiB": 884.6,
+                  "model": null,
+                  "rotational": false,
+                  "transport": null,
+                  "fstype": "ext4",
+                  "mountpoint": "/mnt/ephemeral"
+                }
+              ]
+            }
+          ]
+        },
+        "ec2": {
+          "instanceType": "m8id.4xlarge",
+          "lifecycle": "spot",
+          "amiId": "ami-0360259e85523ce42",
+          "availabilityZone": "us-east-1a",
+          "region": "us-east-1"
+        },
+        "runsOn": {
+          "version": "v3.8.1",
+          "stackName": "runs-on-demo-v3",
+          "amiId": "ami-0360259e85523ce42",
+          "instanceType": "m8id.4xlarge",
+          "lifecycle": "spot",
+          "region": "us-east-1",
+          "availabilityZone": "us-east-1a",
+          "agentArch": "x64"
+        },
+        "network": {
+          "org": "AS14618 Amazon.com, Inc.",
+          "city": "Ashburn",
+          "region": "Virginia",
+          "country": "US"
+        },
+        "runner": {
+          "name": "runs-on--i-07e4687e92ef15f48--99165d68-0",
+          "environment": "self-hosted",
+          "imageOS": "ubuntu26",
+          "imageVersion": "20261217142936"
+        }
+      },
+      "metrics": {
+        "cpu": {
+          "sysbenchSingleEps": 3075.38,
+          "sysbenchMultiEps": 25737.12,
+          "sevenZipMips": 92282,
+          "passmarkSingle": 3235.815371885512,
+          "passmarkCpuMark": 28735.579130767524
+        },
+        "groupSeconds": {
+          "cpu": 60.7,
+          "passmark": 148.3,
+          "memory": 11.1,
+          "disk": 302.7,
+          "network": 0.7,
+          "docker": 6.1,
+          "postgres": 68.7
+        },
+        "memory": {
+          "readMiBps": 76424.44,
+          "writeMiBps": 10520.24
+        },
+        "disk": {
+          "directory": "/home/runner/work/benchmark-public/benchmark-public/.fio",
+          "backing": {
+            "mount": {
+              "target": "/home/runner",
+              "source": "overlay",
+              "fstype": "overlay",
+              "options": "rw,relatime,lowerdir=/home/runner,upperdir=/mnt/ephemeral/upper/home/runner,workdir=/mnt/ephemeral/work/home/runner,uuid=on,nouserxattr"
+            },
+            "upperdir": "/mnt/ephemeral/upper/home/runner",
+            "upper": {
+              "target": "/mnt/ephemeral",
+              "source": "/dev/md0",
+              "fstype": "ext4",
+              "options": "rw,noatime,noinit_itable,stripe=64"
+            },
+            "ram": false
+          },
+          "seqRead": {
+            "MiBps": 1822.7,
+            "iops": 1821,
+            "p99us": 17694.7
+          },
+          "seqWrite": {
+            "MiBps": 866.6,
+            "iops": 865,
+            "p99us": 51642.4
+          },
+          "randRead": {
+            "MiBps": 1050.0,
+            "iops": 268806,
+            "p99us": 856.1
+          },
+          "randWrite": {
+            "MiBps": 524.4,
+            "iops": 134245,
+            "p99us": 1826.8
+          },
+          "randReadQd1": {
+            "MiBps": 42.7,
+            "iops": 10924,
+            "p99us": 230.4
+          },
+          "syncWrite": {
+            "MiBps": 29.2,
+            "iops": 7465,
+            "p99us": 46.8
+          },
+          "sustainedWrite": {
+            "freeGiB": 824.9,
+            "fits": 1,
+            "memoryBytes": 66325127168,
+            "targetGiB": 93,
+            "seconds": 108.78,
+            "writtenBytes": 99857989632,
+            "writtenGiB": 93.0,
+            "MiBps": 875.5
+          },
+          "sustainedRead": {
+            "seconds": 50.779,
+            "readBytes": 99857989632,
+            "MiBps": 1875.4
+          }
+        },
+        "network": {
+          "cdnDownload": {
+            "MiBps": 213.0,
+            "MiB": 133.6,
+            "seconds": 0.63
+          },
+          "githubDownload": {
+            "MiBps": 323.2,
+            "MiB": 34.3,
+            "seconds": 0.11
+          }
+        },
+        "docker": {
+          "image": "node:24-bookworm",
+          "pullSeconds": 5.54,
+          "firstRunSeconds": 0.47
+        },
+        "postgres": {
+          "readOnlyTps": 93779.29548,
+          "readWriteTps": 13348.34987
+        }
+      },
+      "cost": {
+        "usd": 0.101516,
+        "ec2Usd": 0.097737,
+        "ebsUsd": 0.00378,
+        "lifecycle": "spot",
+        "interrupted": false,
+        "source": "runs-on-control-plane",
+        "billedSeconds": 628.6,
+        "ec2HourlyUsd": 0.5597,
+        "ebsHourlyUsd": 0.021644
+      }
+    },
+    {
+      "key": "runson-m9gd-large--1",
+      "runnerId": "runson-m9gd-large",
+      "provider": "RunsOn",
+      "arch": "arm64",
+      "iteration": 1,
+      "status": "success",
+      "failedAt": null,
+      "queueSeconds": 14,
+      "jobSeconds": 634,
+      "workloadSeconds": 0,
+      "createdAt": "2027-01-01T10:11:02Z",
+      "startedAt": "2027-01-01T10:11:16Z",
+      "phases": [],
+      "runnerName": "runs-on--i-04efe15df43bf81d6--63bf3cbd-f",
+      "runnerGroup": "Default",
+      "jobUrl": "https://github.com/runs-on-demo/benchmark-public/actions/runs/53123818552/job/164504934594",
+      "host": {
+        "collectedAt": "2027-01-01T10:11:26+00:00",
+        "arch": "aarch64",
+        "kernel": "7.0.0-1021-aws",
+        "os": "Ubuntu 26.04.1 LTS",
+        "cpu": {
+          "model": "Neoverse-V3",
+          "vendor": "ARM",
+          "logicalCpus": 2,
+          "threadsPerCore": 1,
+          "maxMHz": null,
+          "virtualization": "amazon",
+          "hypervisor": null
+        },
+        "memoryGiB": 7.54,
+        "memory": {
+          "swapGiB": 7.54,
+          "availableGiB": 6.63,
+          "swapDevices": [
+            {
+              "kind": "zram",
+              "sizeGiB": 7.54
+            }
+          ],
+          "overcommit": 0,
+          "swappiness": 100,
+          "zram": [
+            "zram0"
+          ]
+        },
+        "manufacturer": "Amazon EC2",
+        "product": "m9gd.large",
+        "storage": {
+          "workspace": {
+            "path": "/home/runner/work/benchmark-public/benchmark-public",
+            "source": "overlay",
+            "target": "/home/runner",
+            "fstype": "overlay",
+            "options": "rw,relatime,lowerdir=/home/runner,upperdir=/mnt/ephemeral/upper/home/runner,workdir=/mnt/ephemeral/work/home/runner,uuid=on,nouserxattr",
+            "sizeGiB": 107.5,
+            "freeGiB": 101.6
+          },
+          "tmp": {
+            "path": "/tmp",
+            "source": "overlay",
+            "target": "/tmp",
+            "fstype": "overlay",
+            "options": "rw,relatime,lowerdir=/tmp,upperdir=/mnt/ephemeral/upper/tmp,workdir=/mnt/ephemeral/work/tmp,uuid=on,nouserxattr",
+            "sizeGiB": 107.5,
+            "freeGiB": 101.6
+          },
+          "root": {
+            "path": "/",
+            "source": "/dev/nvme0n1p1",
+            "target": "/",
+            "fstype": "ext4",
+            "options": "rw,relatime,discard,journal_async_commit,nobarrier,errors=remount-ro,commit=30,data=writeback",
+            "sizeGiB": 28.0,
+            "freeGiB": 13.0
+          },
+          "docker": {
+            "path": "/var/lib/docker",
+            "source": "/dev/md0[/var/lib/docker]",
+            "target": "/var/lib/docker",
+            "fstype": "ext4",
+            "options": "rw,noatime,noinit_itable,stripe=64",
+            "sizeGiB": 107.5,
+            "freeGiB": 101.6
+          },
+          "dockerDriver": "overlayfs",
+          "devices": [
+            {
+              "name": "zram0",
+              "type": "disk",
+              "sizeGiB": 7.5,
+              "model": null,
+              "rotational": false,
+              "transport": null,
+              "fstype": "swap",
+              "mountpoint": "[SWAP]"
+            },
+            {
+              "name": "nvme0n1",
+              "type": "disk",
+              "sizeGiB": 30.0,
+              "model": "Amazon Elastic Block Store",
+              "rotational": false,
+              "transport": "nvme",
+              "fstype": null,
+              "mountpoint": null,
+              "children": [
+                {
+                  "name": "nvme0n1p1",
+                  "type": "part",
+                  "sizeGiB": 29.0,
+                  "model": null,
+                  "rotational": false,
+                  "transport": "nvme",
+                  "fstype": "ext4",
+                  "mountpoint": "/"
+                },
+                {
+                  "name": "nvme0n1p13",
+                  "type": "part",
+                  "sizeGiB": 0.9,
+                  "model": null,
+                  "rotational": false,
+                  "transport": "nvme",
+                  "fstype": "ext4",
+                  "mountpoint": "/boot"
+                },
+                {
+                  "name": "nvme0n1p15",
+                  "type": "part",
+                  "sizeGiB": 0.1,
+                  "model": null,
+                  "rotational": false,
+                  "transport": "nvme",
+                  "fstype": "vfat",
+                  "mountpoint": "/boot/efi"
+                }
+              ]
+            },
+            {
+              "name": "nvme1n1",
+              "type": "disk",
+              "sizeGiB": 109.9,
+              "model": "Amazon EC2 NVMe Instance Storage",
+              "rotational": false,
+              "transport": "nvme",
+              "fstype": "linux_raid_member",
+              "mountpoint": null,
+              "children": [
+                {
+                  "name": "md0",
+                  "type": "raid0",
+                  "sizeGiB": 109.8,
+                  "model": null,
+                  "rotational": false,
+                  "transport": null,
+                  "fstype": "ext4",
+                  "mountpoint": "/mnt/ephemeral"
+                }
+              ]
+            }
+          ]
+        },
+        "ec2": {
+          "instanceType": "m9gd.large",
+          "lifecycle": "spot",
+          "amiId": "ami-0766ec7d3f54d7745",
+          "availabilityZone": "us-east-1c",
+          "region": "us-east-1"
+        },
+        "runsOn": {
+          "version": "v3.8.1",
+          "stackName": "runs-on-demo-v3",
+          "amiId": "ami-0766ec7d3f54d7745",
+          "instanceType": "m9gd.large",
+          "lifecycle": "spot",
+          "region": "us-east-1",
+          "availabilityZone": "us-east-1c",
+          "agentArch": "arm64"
+        },
+        "network": {
+          "org": "AS14618 Amazon.com, Inc.",
+          "city": "Ashburn",
+          "region": "Virginia",
+          "country": "US"
+        },
+        "runner": {
+          "name": "runs-on--i-04efe15df43bf81d6--63bf3cbd-f",
+          "environment": "self-hosted",
+          "imageOS": "ubuntu26",
+          "imageVersion": "20261217142944"
+        }
+      },
+      "metrics": {
+        "cpu": {
+          "sysbenchSingleEps": 3774.29,
+          "sysbenchMultiEps": 7523.96,
+          "sevenZipMips": 21408,
+          "passmarkSingle": 2478.9487251300707,
+          "passmarkCpuMark": 2847.4162982211583
+        },
+        "groupSeconds": {
+          "cpu": 53.3,
+          "passmark": 132.5,
+          "memory": 17.9,
+          "disk": 320.6,
+          "network": 0.9,
+          "docker": 11.9,
+          "postgres": 72.9
+        },
+        "memory": {
+          "readMiBps": 14346.93,
+          "writeMiBps": 9495.0
+        },
+        "disk": {
+          "directory": "/home/runner/work/benchmark-public/benchmark-public/.fio",
+          "backing": {
+            "mount": {
+              "target": "/home/runner",
+              "source": "overlay",
+              "fstype": "overlay",
+              "options": "rw,relatime,lowerdir=/home/runner,upperdir=/mnt/ephemeral/upper/home/runner,workdir=/mnt/ephemeral/work/home/runner,uuid=on,nouserxattr"
+            },
+            "upperdir": "/mnt/ephemeral/upper/home/runner",
+            "upper": {
+              "target": "/mnt/ephemeral",
+              "source": "/dev/md0",
+              "fstype": "ext4",
+              "options": "rw,noatime,noinit_itable,stripe=64"
+            },
+            "ram": false
+          },
+          "seqRead": {
+            "MiBps": 292.9,
+            "iops": 291,
+            "p99us": 137363.5
+          },
+          "seqWrite": {
+            "MiBps": 140.6,
+            "iops": 139,
+            "p99us": 312475.6
+          },
+          "randRead": {
+            "MiBps": 170.4,
+            "iops": 43608,
+            "p99us": 5406.7
+          },
+          "randWrite": {
+            "MiBps": 85.1,
+            "iops": 21784,
+            "p99us": 10682.4
+          },
+          "randReadQd1": {
+            "MiBps": 58.6,
+            "iops": 14992,
+            "p99us": 71.2
+          },
+          "syncWrite": {
+            "MiBps": 28.4,
+            "iops": 7267,
+            "p99us": 49.4
+          },
+          "sustainedWrite": {
+            "freeGiB": 101.6,
+            "fits": 1,
+            "memoryBytes": 8098648064,
+            "targetGiB": 12,
+            "seconds": 87.285,
+            "writtenBytes": 12884901888,
+            "writtenGiB": 12.0,
+            "MiBps": 140.8
+          },
+          "sustainedRead": {
+            "seconds": 40.46,
+            "readBytes": 12884901888,
+            "MiBps": 303.7
+          }
+        },
+        "network": {
+          "cdnDownload": {
+            "MiBps": 197.6,
+            "MiB": 133.6,
+            "seconds": 0.68
+          },
+          "githubDownload": {
+            "MiBps": 152.9,
+            "MiB": 34.3,
+            "seconds": 0.22
+          }
+        },
+        "docker": {
+          "image": "node:24-bookworm",
+          "pullSeconds": 5.25,
+          "firstRunSeconds": 6.61
+        },
+        "postgres": {
+          "readOnlyTps": 28248.50274,
+          "readWriteTps": 4363.081993
+        }
+      },
+      "cost": {
+        "usd": 0.013046,
+        "ec2Usd": 0.00917,
+        "ebsUsd": 0.003876,
+        "lifecycle": "spot",
+        "interrupted": false,
+        "source": "runs-on-control-plane",
+        "billedSeconds": 644.7,
+        "ec2HourlyUsd": 0.0512,
+        "ebsHourlyUsd": 0.021644
+      }
+    },
+    {
+      "key": "runson-m9gd-2xlarge--1",
+      "runnerId": "runson-m9gd-2xlarge",
+      "provider": "RunsOn",
+      "arch": "arm64",
+      "iteration": 1,
+      "status": "success",
+      "failedAt": null,
+      "queueSeconds": 14,
+      "jobSeconds": 558,
+      "workloadSeconds": 0,
+      "createdAt": "2027-01-01T10:11:02Z",
+      "startedAt": "2027-01-01T10:11:16Z",
+      "phases": [],
+      "runnerName": "runs-on--i-0b2426df5d8378131--8f970591-c",
+      "runnerGroup": "Default",
+      "jobUrl": "https://github.com/runs-on-demo/benchmark-public/actions/runs/53123818552/job/164504934667",
+      "host": {
+        "collectedAt": "2027-01-01T10:11:24+00:00",
+        "arch": "aarch64",
+        "kernel": "7.0.0-1021-aws",
+        "os": "Ubuntu 26.04.1 LTS",
+        "cpu": {
+          "model": "Neoverse-V3",
+          "vendor": "ARM",
+          "logicalCpus": 8,
+          "threadsPerCore": 1,
+          "maxMHz": null,
+          "virtualization": "amazon",
+          "hypervisor": null
+        },
+        "memoryGiB": 30.72,
+        "memory": {
+          "swapGiB": 0.0,
+          "availableGiB": 29.57,
+          "swapDevices": [],
+          "overcommit": 0,
+          "swappiness": 60
+        },
+        "manufacturer": "Amazon EC2",
+        "product": "m9gd.2xlarge",
+        "storage": {
+          "workspace": {
+            "path": "/home/runner/work/benchmark-public/benchmark-public",
+            "source": "overlay",
+            "target": "/home/runner",
+            "fstype": "overlay",
+            "options": "rw,relatime,lowerdir=/home/runner,upperdir=/mnt/ephemeral/upper/home/runner,workdir=/mnt/ephemeral/work/home/runner,uuid=on,nouserxattr",
+            "sizeGiB": 433.3,
+            "freeGiB": 410.8
+          },
+          "tmp": {
+            "path": "/tmp",
+            "source": "overlay",
+            "target": "/tmp",
+            "fstype": "overlay",
+            "options": "rw,relatime,lowerdir=/tmp,upperdir=/mnt/ephemeral/upper/tmp,workdir=/mnt/ephemeral/work/tmp,uuid=on,nouserxattr",
+            "sizeGiB": 433.3,
+            "freeGiB": 410.8
+          },
+          "root": {
+            "path": "/",
+            "source": "/dev/nvme1n1p1",
+            "target": "/",
+            "fstype": "ext4",
+            "options": "rw,relatime,discard,journal_async_commit,nobarrier,errors=remount-ro,commit=30,data=writeback",
+            "sizeGiB": 28.0,
+            "freeGiB": 13.0
+          },
+          "docker": {
+            "path": "/var/lib/docker",
+            "source": "/dev/md0[/var/lib/docker]",
+            "target": "/var/lib/docker",
+            "fstype": "ext4",
+            "options": "rw,noatime,noinit_itable,stripe=64",
+            "sizeGiB": 433.3,
+            "freeGiB": 410.8
+          },
+          "dockerDriver": "overlayfs",
+          "devices": [
+            {
+              "name": "nvme1n1",
+              "type": "disk",
+              "sizeGiB": 30.0,
+              "model": "Amazon Elastic Block Store",
+              "rotational": false,
+              "transport": "nvme",
+              "fstype": null,
+              "mountpoint": null,
+              "children": [
+                {
+                  "name": "nvme1n1p1",
+                  "type": "part",
+                  "sizeGiB": 29.0,
+                  "model": null,
+                  "rotational": false,
+                  "transport": "nvme",
+                  "fstype": "ext4",
+                  "mountpoint": "/"
+                },
+                {
+                  "name": "nvme1n1p13",
+                  "type": "part",
+                  "sizeGiB": 0.9,
+                  "model": null,
+                  "rotational": false,
+                  "transport": "nvme",
+                  "fstype": "ext4",
+                  "mountpoint": "/boot"
+                },
+                {
+                  "name": "nvme1n1p15",
+                  "type": "part",
+                  "sizeGiB": 0.1,
+                  "model": null,
+                  "rotational": false,
+                  "transport": "nvme",
+                  "fstype": "vfat",
+                  "mountpoint": "/boot/efi"
+                }
+              ]
+            },
+            {
+              "name": "nvme0n1",
+              "type": "disk",
+              "sizeGiB": 441.4,
+              "model": "Amazon EC2 NVMe Instance Storage",
+              "rotational": false,
+              "transport": "nvme",
+              "fstype": "linux_raid_member",
+              "mountpoint": null,
+              "children": [
+                {
+                  "name": "md0",
+                  "type": "raid0",
+                  "sizeGiB": 441.3,
+                  "model": null,
+                  "rotational": false,
+                  "transport": null,
+                  "fstype": "ext4",
+                  "mountpoint": "/mnt/ephemeral"
+                }
+              ]
+            }
+          ]
+        },
+        "ec2": {
+          "instanceType": "m9gd.2xlarge",
+          "lifecycle": "spot",
+          "amiId": "ami-0766ec7d3f54d7745",
+          "availabilityZone": "us-east-1c",
+          "region": "us-east-1"
+        },
+        "runsOn": {
+          "version": "v3.8.1",
+          "stackName": "runs-on-demo-v3",
+          "amiId": "ami-0766ec7d3f54d7745",
+          "instanceType": "m9gd.2xlarge",
+          "lifecycle": "spot",
+          "region": "us-east-1",
+          "availabilityZone": "us-east-1c",
+          "agentArch": "arm64"
+        },
+        "network": {
+          "org": "AS14618 Amazon.com, Inc.",
+          "city": "Ashburn",
+          "region": "Virginia",
+          "country": "US"
+        },
+        "runner": {
+          "name": "runs-on--i-0b2426df5d8378131--8f970591-c",
+          "environment": "self-hosted",
+          "imageOS": "ubuntu26",
+          "imageVersion": "20261217142944"
+        }
+      },
+      "metrics": {
+        "cpu": {
+          "sysbenchSingleEps": 3770.58,
+          "sysbenchMultiEps": 30129.36,
+          "sevenZipMips": 81500,
+          "passmarkSingle": 2478.4784030715664,
+          "passmarkCpuMark": 10934.657269563842
+        },
+        "groupSeconds": {
+          "cpu": 53.7,
+          "passmark": 132.9,
+          "memory": 6.2,
+          "disk": 271.6,
+          "network": 0.7,
+          "docker": 5.9,
+          "postgres": 68.2
+        },
+        "memory": {
+          "readMiBps": 57061.23,
+          "writeMiBps": 23444.94
+        },
+        "disk": {
+          "directory": "/home/runner/work/benchmark-public/benchmark-public/.fio",
+          "backing": {
+            "mount": {
+              "target": "/home/runner",
+              "source": "overlay",
+              "fstype": "overlay",
+              "options": "rw,relatime,lowerdir=/home/runner,upperdir=/mnt/ephemeral/upper/home/runner,workdir=/mnt/ephemeral/work/home/runner,uuid=on,nouserxattr"
+            },
+            "upperdir": "/mnt/ephemeral/upper/home/runner",
+            "upper": {
+              "target": "/mnt/ephemeral",
+              "source": "/dev/md0",
+              "fstype": "ext4",
+              "options": "rw,noatime,noinit_itable,stripe=64"
+            },
+            "ram": false
+          },
+          "seqRead": {
+            "MiBps": 1174.6,
+            "iops": 1173,
+            "p99us": 28180.5
+          },
+          "seqWrite": {
+            "MiBps": 560.8,
+            "iops": 559,
+            "p99us": 61079.6
+          },
+          "randRead": {
+            "MiBps": 682.0,
+            "iops": 174573,
+            "p99us": 1286.1
+          },
+          "randWrite": {
+            "MiBps": 340.6,
+            "iops": 87197,
+            "p99us": 2474.0
+          },
+          "randReadQd1": {
+            "MiBps": 58.6,
+            "iops": 14994,
+            "p99us": 72.2
+          },
+          "syncWrite": {
+            "MiBps": 62.1,
+            "iops": 15889,
+            "p99us": 20.1
+          },
+          "sustainedWrite": {
+            "freeGiB": 410.8,
+            "fits": 1,
+            "memoryBytes": 32980627456,
+            "targetGiB": 47,
+            "seconds": 84.308,
+            "writtenBytes": 50465865728,
+            "writtenGiB": 47.0,
+            "MiBps": 570.9
+          },
+          "sustainedRead": {
+            "seconds": 39.27,
+            "readBytes": 50465865728,
+            "MiBps": 1225.6
+          }
+        },
+        "network": {
+          "cdnDownload": {
+            "MiBps": 282.6,
+            "MiB": 133.6,
+            "seconds": 0.47
+          },
+          "githubDownload": {
+            "MiBps": 202.0,
+            "MiB": 34.3,
+            "seconds": 0.17
+          }
+        },
+        "docker": {
+          "image": "node:24-bookworm",
+          "pullSeconds": 4.65,
+          "firstRunSeconds": 1.18
+        },
+        "postgres": {
+          "readOnlyTps": 108277.884447,
+          "readWriteTps": 15863.822463
+        }
+      },
+      "cost": {
+        "usd": 0.032097,
+        "ec2Usd": 0.028677,
+        "ebsUsd": 0.00342,
+        "lifecycle": "spot",
+        "interrupted": false,
+        "source": "runs-on-control-plane",
+        "billedSeconds": 568.8,
+        "ec2HourlyUsd": 0.1815,
+        "ebsHourlyUsd": 0.021644
+      }
+    },
+    {
+      "key": "runson-m9g-xlarge-tmpfs--1",
+      "runnerId": "runson-m9g-xlarge-tmpfs",
+      "provider": "RunsOn",
+      "arch": "arm64",
+      "iteration": 1,
+      "status": "success",
+      "failedAt": null,
+      "queueSeconds": 15,
+      "jobSeconds": 428,
+      "workloadSeconds": 0,
+      "createdAt": "2027-01-01T10:11:02Z",
+      "startedAt": "2027-01-01T10:11:17Z",
+      "phases": [],
+      "runnerName": "runs-on--i-0196b0675f25f1800--c2b32590-8",
+      "runnerGroup": "Default",
+      "jobUrl": "https://github.com/runs-on-demo/benchmark-public/actions/runs/53123818552/job/164504934635",
+      "host": {
+        "collectedAt": "2027-01-01T10:11:25+00:00",
+        "arch": "aarch64",
+        "kernel": "7.0.0-1021-aws",
+        "os": "Ubuntu 26.04.1 LTS",
+        "cpu": {
+          "model": "Neoverse-V3",
+          "vendor": "ARM",
+          "logicalCpus": 4,
+          "threadsPerCore": 1,
+          "maxMHz": null,
+          "virtualization": "amazon",
+          "hypervisor": null
+        },
+        "memoryGiB": 15.27,
+        "memory": {
+          "swapGiB": 15.27,
+          "availableGiB": 13.74,
+          "swapDevices": [
+            {
+              "kind": "zram",
+              "sizeGiB": 15.27
+            }
+          ],
+          "overcommit": 0,
+          "swappiness": 100,
+          "zram": [
+            "zram0"
+          ]
+        },
+        "manufacturer": "Amazon EC2",
+        "product": "m9g.xlarge",
+        "storage": {
+          "workspace": {
+            "path": "/home/runner/work/benchmark-public/benchmark-public",
+            "source": "overlay",
+            "target": "/home/runner",
+            "fstype": "overlay",
+            "options": "rw,relatime,lowerdir=/home/runner,upperdir=/mnt/tmpfs/upper/home/runner,workdir=/mnt/tmpfs/work/home/runner,uuid=on,nouserxattr",
+            "sizeGiB": 14.0,
+            "freeGiB": 13.6
+          },
+          "tmp": {
+            "path": "/tmp",
+            "source": "overlay",
+            "target": "/tmp",
+            "fstype": "overlay",
+            "options": "rw,relatime,lowerdir=/tmp,upperdir=/mnt/tmpfs/upper/tmp,workdir=/mnt/tmpfs/work/tmp,uuid=on,nouserxattr",
+            "sizeGiB": 14.0,
+            "freeGiB": 13.6
+          },
+          "root": {
+            "path": "/",
+            "source": "/dev/nvme0n1p1",
+            "target": "/",
+            "fstype": "ext4",
+            "options": "rw,relatime,discard,journal_async_commit,nobarrier,errors=remount-ro,commit=30,data=writeback",
+            "sizeGiB": 28.0,
+            "freeGiB": 13.0
+          },
+          "docker": {
+            "path": "/var/lib/docker",
+            "source": "tmpfs[/var/lib/docker]",
+            "target": "/var/lib/docker",
+            "fstype": "tmpfs",
+            "options": "rw,noatime,size=14721752k,inode64",
+            "sizeGiB": 14.0,
+            "freeGiB": 13.6
+          },
+          "dockerDriver": "overlayfs",
+          "devices": [
+            {
+              "name": "zram0",
+              "type": "disk",
+              "sizeGiB": 15.3,
+              "model": null,
+              "rotational": false,
+              "transport": null,
+              "fstype": "swap",
+              "mountpoint": "[SWAP]"
+            },
+            {
+              "name": "nvme0n1",
+              "type": "disk",
+              "sizeGiB": 30.0,
+              "model": "Amazon Elastic Block Store",
+              "rotational": false,
+              "transport": "nvme",
+              "fstype": null,
+              "mountpoint": null,
+              "children": [
+                {
+                  "name": "nvme0n1p1",
+                  "type": "part",
+                  "sizeGiB": 29.0,
+                  "model": null,
+                  "rotational": false,
+                  "transport": "nvme",
+                  "fstype": "ext4",
+                  "mountpoint": "/"
+                },
+                {
+                  "name": "nvme0n1p13",
+                  "type": "part",
+                  "sizeGiB": 0.9,
+                  "model": null,
+                  "rotational": false,
+                  "transport": "nvme",
+                  "fstype": "ext4",
+                  "mountpoint": "/boot"
+                },
+                {
+                  "name": "nvme0n1p15",
+                  "type": "part",
+                  "sizeGiB": 0.1,
+                  "model": null,
+                  "rotational": false,
+                  "transport": "nvme",
+                  "fstype": "vfat",
+                  "mountpoint": "/boot/efi"
+                }
+              ]
+            }
+          ]
+        },
+        "ec2": {
+          "instanceType": "m9g.xlarge",
+          "lifecycle": "spot",
+          "amiId": "ami-0766ec7d3f54d7745",
+          "availabilityZone": "us-east-1a",
+          "region": "us-east-1"
+        },
+        "runsOn": {
+          "version": "v3.8.1",
+          "stackName": "runs-on-demo-v3",
+          "amiId": "ami-0766ec7d3f54d7745",
+          "instanceType": "m9g.xlarge",
+          "lifecycle": "spot",
+          "region": "us-east-1",
+          "availabilityZone": "us-east-1a",
+          "agentArch": "arm64"
+        },
+        "network": {
+          "org": "AS14618 Amazon.com, Inc.",
+          "city": "Ashburn",
+          "region": "Virginia",
+          "country": "US"
+        },
+        "runner": {
+          "name": "runs-on--i-0196b0675f25f1800--c2b32590-8",
+          "environment": "self-hosted",
+          "imageOS": "ubuntu26",
+          "imageVersion": "20261217142944"
+        }
+      },
+      "metrics": {
+        "cpu": {
+          "sysbenchSingleEps": 3771.5,
+          "sysbenchMultiEps": 15056.67,
+          "sevenZipMips": 40479,
+          "passmarkSingle": 2472.250165054499,
+          "passmarkCpuMark": 5619.377924315372
+        },
+        "groupSeconds": {
+          "cpu": 53.8,
+          "passmark": 133.5,
+          "memory": 9.5,
+          "disk": 140.3,
+          "network": 0.8,
+          "docker": 4.8,
+          "postgres": 68.0
+        },
+        "memory": {
+          "readMiBps": 29172.39,
+          "writeMiBps": 17171.47
+        },
+        "disk": {
+          "directory": "/home/runner/work/benchmark-public/benchmark-public/.fio",
+          "backing": {
+            "mount": {
+              "target": "/home/runner",
+              "source": "overlay",
+              "fstype": "overlay",
+              "options": "rw,relatime,lowerdir=/home/runner,upperdir=/mnt/tmpfs/upper/home/runner,workdir=/mnt/tmpfs/work/home/runner,uuid=on,nouserxattr"
+            },
+            "upperdir": "/mnt/tmpfs/upper/home/runner",
+            "upper": {
+              "target": "/mnt/tmpfs",
+              "source": "tmpfs",
+              "fstype": "tmpfs",
+              "options": "rw,noatime,size=14721752k,inode64"
+            },
+            "ram": true
+          },
+          "seqRead": {
+            "MiBps": 11378.8,
+            "iops": 11377,
+            "p99us": 3293.2
+          },
+          "seqWrite": {
+            "MiBps": 7890.4,
+            "iops": 7889,
+            "p99us": 4489.2
+          },
+          "randRead": {
+            "MiBps": 9946.9,
+            "iops": 2546404,
+            "p99us": 60.7
+          },
+          "randWrite": {
+            "MiBps": 9811.5,
+            "iops": 2511737,
+            "p99us": 63.7
+          },
+          "randReadQd1": {
+            "MiBps": 2519.5,
+            "iops": 644995,
+            "p99us": 0.3
+          },
+          "syncWrite": {
+            "MiBps": 1185.4,
+            "iops": 303475,
+            "p99us": 0.5
+          },
+          "sustainedWrite": {
+            "freeGiB": 13.6,
+            "fits": 0,
+            "memoryBytes": 16392650752,
+            "targetGiB": 23,
+            "skipped": "RAM workspace"
+          }
+        },
+        "network": {
+          "cdnDownload": {
+            "MiBps": 209.9,
+            "MiB": 133.6,
+            "seconds": 0.64
+          },
+          "githubDownload": {
+            "MiBps": 269.4,
+            "MiB": 34.3,
+            "seconds": 0.13
+          }
+        },
+        "docker": {
+          "image": "node:24-bookworm",
+          "pullSeconds": 4.49,
+          "firstRunSeconds": 0.19
+        },
+        "postgres": {
+          "readOnlyTps": 64747.496864,
+          "readWriteTps": 10043.076869
+        }
+      },
+      "cost": {
+        "usd": 0.016388,
+        "ec2Usd": 0.013744,
+        "ebsUsd": 0.002644,
+        "lifecycle": "spot",
+        "interrupted": false,
+        "source": "runs-on-control-plane",
+        "billedSeconds": 439.8,
+        "ec2HourlyUsd": 0.1125,
+        "ebsHourlyUsd": 0.021644
+      }
+    },
+    {
+      "key": "runson-m9g-2xlarge-tmpfs--1",
+      "runnerId": "runson-m9g-2xlarge-tmpfs",
+      "provider": "RunsOn",
+      "arch": "arm64",
+      "iteration": 1,
+      "status": "success",
+      "failedAt": null,
+      "queueSeconds": 13,
+      "jobSeconds": 430,
+      "workloadSeconds": 0,
+      "createdAt": "2027-01-01T10:11:02Z",
+      "startedAt": "2027-01-01T10:11:15Z",
+      "phases": [],
+      "runnerName": "runs-on--i-0084aae09eb36cca0--34c008b9-9",
+      "runnerGroup": "Default",
+      "jobUrl": "https://github.com/runs-on-demo/benchmark-public/actions/runs/53123818552/job/164504934636",
+      "host": {
+        "collectedAt": "2027-01-01T10:11:26+00:00",
+        "arch": "aarch64",
+        "kernel": "7.0.0-1021-aws",
+        "os": "Ubuntu 26.04.1 LTS",
+        "cpu": {
+          "model": "Neoverse-V3",
+          "vendor": "ARM",
+          "logicalCpus": 8,
+          "threadsPerCore": 1,
+          "maxMHz": null,
+          "virtualization": "amazon",
+          "hypervisor": null
+        },
+        "memoryGiB": 30.72,
+        "memory": {
+          "swapGiB": 30.72,
+          "availableGiB": 28.86,
+          "swapDevices": [
+            {
+              "kind": "zram",
+              "sizeGiB": 30.72
+            }
+          ],
+          "overcommit": 0,
+          "swappiness": 100,
+          "zram": [
+            "zram0"
+          ]
+        },
+        "manufacturer": "Amazon EC2",
+        "product": "m9g.2xlarge",
+        "storage": {
+          "workspace": {
+            "path": "/home/runner/work/benchmark-public/benchmark-public",
+            "source": "overlay",
+            "target": "/home/runner",
+            "fstype": "overlay",
+            "options": "rw,relatime,lowerdir=/home/runner,upperdir=/mnt/tmpfs/upper/home/runner,workdir=/mnt/tmpfs/work/home/runner,uuid=on,nouserxattr",
+            "sizeGiB": 29.0,
+            "freeGiB": 28.5
+          },
+          "tmp": {
+            "path": "/tmp",
+            "source": "overlay",
+            "target": "/tmp",
+            "fstype": "overlay",
+            "options": "rw,relatime,lowerdir=/tmp,upperdir=/mnt/tmpfs/upper/tmp,workdir=/mnt/tmpfs/work/tmp,uuid=on,nouserxattr",
+            "sizeGiB": 29.0,
+            "freeGiB": 28.5
+          },
+          "root": {
+            "path": "/",
+            "source": "/dev/nvme0n1p1",
+            "target": "/",
+            "fstype": "ext4",
+            "options": "rw,relatime,discard,journal_async_commit,nobarrier,errors=remount-ro,commit=30,data=writeback",
+            "sizeGiB": 28.0,
+            "freeGiB": 13.0
+          },
+          "docker": {
+            "path": "/var/lib/docker",
+            "source": "tmpfs[/var/lib/docker]",
+            "target": "/var/lib/docker",
+            "fstype": "tmpfs",
+            "options": "rw,noatime,size=30414728k,inode64",
+            "sizeGiB": 29.0,
+            "freeGiB": 28.5
+          },
+          "dockerDriver": "overlayfs",
+          "devices": [
+            {
+              "name": "zram0",
+              "type": "disk",
+              "sizeGiB": 30.7,
+              "model": null,
+              "rotational": false,
+              "transport": null,
+              "fstype": "swap",
+              "mountpoint": "[SWAP]"
+            },
+            {
+              "name": "nvme0n1",
+              "type": "disk",
+              "sizeGiB": 30.0,
+              "model": "Amazon Elastic Block Store",
+              "rotational": false,
+              "transport": "nvme",
+              "fstype": null,
+              "mountpoint": null,
+              "children": [
+                {
+                  "name": "nvme0n1p1",
+                  "type": "part",
+                  "sizeGiB": 29.0,
+                  "model": null,
+                  "rotational": false,
+                  "transport": "nvme",
+                  "fstype": "ext4",
+                  "mountpoint": "/"
+                },
+                {
+                  "name": "nvme0n1p13",
+                  "type": "part",
+                  "sizeGiB": 0.9,
+                  "model": null,
+                  "rotational": false,
+                  "transport": "nvme",
+                  "fstype": "ext4",
+                  "mountpoint": "/boot"
+                },
+                {
+                  "name": "nvme0n1p15",
+                  "type": "part",
+                  "sizeGiB": 0.1,
+                  "model": null,
+                  "rotational": false,
+                  "transport": "nvme",
+                  "fstype": "vfat",
+                  "mountpoint": "/boot/efi"
+                }
+              ]
+            }
+          ]
+        },
+        "ec2": {
+          "instanceType": "m9g.2xlarge",
+          "lifecycle": "spot",
+          "amiId": "ami-0766ec7d3f54d7745",
+          "availabilityZone": "us-east-1a",
+          "region": "us-east-1"
+        },
+        "runsOn": {
+          "version": "v3.8.1",
+          "stackName": "runs-on-demo-v3",
+          "amiId": "ami-0766ec7d3f54d7745",
+          "instanceType": "m9g.2xlarge",
+          "lifecycle": "spot",
+          "region": "us-east-1",
+          "availabilityZone": "us-east-1a",
+          "agentArch": "arm64"
+        },
+        "network": {
+          "org": "AS14618 Amazon.com, Inc.",
+          "city": "Ashburn",
+          "region": "Virginia",
+          "country": "US"
+        },
+        "runner": {
+          "name": "runs-on--i-0084aae09eb36cca0--34c008b9-9",
+          "environment": "self-hosted",
+          "imageOS": "ubuntu26",
+          "imageVersion": "20261217142944"
+        }
+      },
+      "metrics": {
+        "cpu": {
+          "sysbenchSingleEps": 3771.98,
+          "sysbenchMultiEps": 30070.98,
+          "sevenZipMips": 81201,
+          "passmarkSingle": 1238.0338433501258,
+          "passmarkCpuMark": 10263.312444548696
+        },
+        "groupSeconds": {
+          "cpu": 53.7,
+          "passmark": 133.7,
+          "memory": 6.2,
+          "disk": 140.0,
+          "network": 0.9,
+          "docker": 4.8,
+          "postgres": 67.9
+        },
+        "memory": {
+          "readMiBps": 56537.32,
+          "writeMiBps": 23412.84
+        },
+        "disk": {
+          "directory": "/home/runner/work/benchmark-public/benchmark-public/.fio",
+          "backing": {
+            "mount": {
+              "target": "/home/runner",
+              "source": "overlay",
+              "fstype": "overlay",
+              "options": "rw,relatime,lowerdir=/home/runner,upperdir=/mnt/tmpfs/upper/home/runner,workdir=/mnt/tmpfs/work/home/runner,uuid=on,nouserxattr"
+            },
+            "upperdir": "/mnt/tmpfs/upper/home/runner",
+            "upper": {
+              "target": "/mnt/tmpfs",
+              "source": "tmpfs",
+              "fstype": "tmpfs",
+              "options": "rw,noatime,size=30414728k,inode64"
+            },
+            "ram": true
+          },
+          "seqRead": {
+            "MiBps": 16012.1,
+            "iops": 16010,
+            "p99us": 2310.1
+          },
+          "seqWrite": {
+            "MiBps": 9534.3,
+            "iops": 9533,
+            "p99us": 3850.2
+          },
+          "randRead": {
+            "MiBps": 10719.7,
+            "iops": 2744232,
+            "p99us": 55.0
+          },
+          "randWrite": {
+            "MiBps": 9976.6,
+            "iops": 2554012,
+            "p99us": 58.6
+          },
+          "randReadQd1": {
+            "MiBps": 2673.4,
+            "iops": 684401,
+            "p99us": 0.3
+          },
+          "syncWrite": {
+            "MiBps": 1196.3,
+            "iops": 306265,
+            "p99us": 0.5
+          },
+          "sustainedWrite": {
+            "freeGiB": 28.5,
+            "fits": 0,
+            "memoryBytes": 32980631552,
+            "targetGiB": 47,
+            "skipped": "RAM workspace"
+          }
+        },
+        "network": {
+          "cdnDownload": {
+            "MiBps": 201.4,
+            "MiB": 133.6,
+            "seconds": 0.66
+          },
+          "githubDownload": {
+            "MiBps": 166.3,
+            "MiB": 34.3,
+            "seconds": 0.21
+          }
+        },
+        "docker": {
+          "image": "node:24-bookworm",
+          "pullSeconds": 4.48,
+          "firstRunSeconds": 0.22
+        },
+        "postgres": {
+          "readOnlyTps": 111619.03171,
+          "readWriteTps": 16433.841436
+        }
+      },
+      "cost": {
+        "usd": 0.023287,
+        "ec2Usd": 0.02063,
+        "ebsUsd": 0.002656,
+        "lifecycle": "spot",
+        "interrupted": false,
+        "source": "runs-on-control-plane",
+        "billedSeconds": 441.8,
+        "ec2HourlyUsd": 0.1681,
+        "ebsHourlyUsd": 0.021644
+      }
+    },
+    {
+      "key": "runson-m8azn-large--1",
+      "runnerId": "runson-m8azn-large",
+      "provider": "RunsOn",
+      "arch": "x64",
+      "iteration": 1,
+      "status": "success",
+      "failedAt": null,
+      "queueSeconds": 13,
+      "jobSeconds": 449,
+      "workloadSeconds": 0,
+      "createdAt": "2027-01-01T10:11:02Z",
+      "startedAt": "2027-01-01T10:11:15Z",
+      "phases": [],
+      "runnerName": "runs-on--i-0decdad48f775e817--9c8da298-4",
+      "runnerGroup": "Default",
+      "jobUrl": "https://github.com/runs-on-demo/benchmark-public/actions/runs/53123818552/job/164504934637",
+      "host": {
+        "collectedAt": "2027-01-01T10:11:25+00:00",
+        "arch": "x86_64",
+        "kernel": "7.0.0-1021-aws",
+        "os": "Ubuntu 26.04.1 LTS",
+        "cpu": {
+          "model": "AMD EPYC 9R05",
+          "vendor": "AuthenticAMD",
+          "logicalCpus": 2,
+          "threadsPerCore": 1,
+          "maxMHz": null,
+          "virtualization": "amazon",
+          "hypervisor": "KVM"
+        },
+        "memoryGiB": 7.57,
+        "memory": {
+          "swapGiB": 7.57,
+          "availableGiB": 6.72,
+          "swapDevices": [
+            {
+              "kind": "zram",
+              "sizeGiB": 7.57
+            }
+          ],
+          "overcommit": 0,
+          "swappiness": 100,
+          "zram": [
+            "zram0"
+          ]
+        },
+        "manufacturer": "Amazon EC2",
+        "product": "m8azn.large",
+        "storage": {
+          "workspace": {
+            "path": "/home/runner/work/benchmark-public/benchmark-public",
+            "source": "/dev/nvme0n1p1",
+            "target": "/",
+            "fstype": "ext4",
+            "options": "rw,relatime,discard,journal_async_commit,nobarrier,errors=remount-ro,commit=30,data=writeback",
+            "sizeGiB": 27.9,
+            "freeGiB": 11.3
+          },
+          "tmp": {
+            "path": "/tmp",
+            "source": "/dev/nvme0n1p1",
+            "target": "/",
+            "fstype": "ext4",
+            "options": "rw,relatime,discard,journal_async_commit,nobarrier,errors=remount-ro,commit=30,data=writeback",
+            "sizeGiB": 27.9,
+            "freeGiB": 11.3
+          },
+          "root": {
+            "path": "/",
+            "source": "/dev/nvme0n1p1",
+            "target": "/",
+            "fstype": "ext4",
+            "options": "rw,relatime,discard,journal_async_commit,nobarrier,errors=remount-ro,commit=30,data=writeback",
+            "sizeGiB": 27.9,
+            "freeGiB": 11.3
+          },
+          "docker": {
+            "path": "/var/lib/docker",
+            "source": "/dev/nvme0n1p1",
+            "target": "/",
+            "fstype": "ext4",
+            "options": "rw,relatime,discard,journal_async_commit,nobarrier,errors=remount-ro,commit=30,data=writeback",
+            "sizeGiB": 27.9,
+            "freeGiB": 11.3
+          },
+          "dockerDriver": "overlayfs",
+          "devices": [
+            {
+              "name": "zram0",
+              "type": "disk",
+              "sizeGiB": 7.6,
+              "model": null,
+              "rotational": false,
+              "transport": null,
+              "fstype": null,
+              "mountpoint": "[SWAP]"
+            },
+            {
+              "name": "nvme0n1",
+              "type": "disk",
+              "sizeGiB": 30.0,
+              "model": "Amazon Elastic Block Store",
+              "rotational": false,
+              "transport": "nvme",
+              "fstype": null,
+              "mountpoint": null,
+              "children": [
+                {
+                  "name": "nvme0n1p1",
+                  "type": "part",
+                  "sizeGiB": 28.9,
+                  "model": null,
+                  "rotational": false,
+                  "transport": "nvme",
+                  "fstype": "ext4",
+                  "mountpoint": "/"
+                },
+                {
+                  "name": "nvme0n1p13",
+                  "type": "part",
+                  "sizeGiB": 1.0,
+                  "model": null,
+                  "rotational": false,
+                  "transport": "nvme",
+                  "fstype": "ext4",
+                  "mountpoint": "/boot"
+                },
+                {
+                  "name": "nvme0n1p14",
+                  "type": "part",
+                  "sizeGiB": 0.0,
+                  "model": null,
+                  "rotational": false,
+                  "transport": "nvme",
+                  "fstype": null,
+                  "mountpoint": null
+                },
+                {
+                  "name": "nvme0n1p15",
+                  "type": "part",
+                  "sizeGiB": 0.1,
+                  "model": null,
+                  "rotational": false,
+                  "transport": "nvme",
+                  "fstype": "vfat",
+                  "mountpoint": "/boot/efi"
+                }
+              ]
+            }
+          ]
+        },
+        "ec2": {
+          "instanceType": "m8azn.large",
+          "lifecycle": "spot",
+          "amiId": "ami-0360259e85523ce42",
+          "availabilityZone": "us-east-1b",
+          "region": "us-east-1"
+        },
+        "runsOn": {
+          "version": "v3.8.1",
+          "stackName": "runs-on-demo-v3",
+          "amiId": "ami-0360259e85523ce42",
+          "instanceType": "m8azn.large",
+          "lifecycle": "spot",
+          "region": "us-east-1",
+          "availabilityZone": "us-east-1b",
+          "agentArch": "x64"
+        },
+        "network": {
+          "org": "AS14618 Amazon.com, Inc.",
+          "city": "Ashburn",
+          "region": "Virginia",
+          "country": "US"
+        },
+        "runner": {
+          "name": "runs-on--i-0decdad48f775e817--9c8da298-4",
+          "environment": "self-hosted",
+          "imageOS": "ubuntu26",
+          "imageVersion": "20261217142936"
+        }
+      },
+      "metrics": {
+        "cpu": {
+          "sysbenchSingleEps": 5606.05,
+          "sysbenchMultiEps": 11259.82,
+          "sevenZipMips": 21896,
+          "passmarkSingle": 4248.791879703203,
+          "passmarkCpuMark": 7878.449087397275
+        },
+        "groupSeconds": {
+          "cpu": 51.8,
+          "passmark": 132.4,
+          "memory": 11.2,
+          "disk": 159.2,
+          "network": 0.9,
+          "docker": 6.0,
+          "postgres": 68.2
+        },
+        "memory": {
+          "readMiBps": 21020.11,
+          "writeMiBps": 16147.52
+        },
+        "disk": {
+          "directory": "/home/runner/work/benchmark-public/benchmark-public/.fio",
+          "backing": {
+            "mount": {
+              "target": "/",
+              "source": "/dev/nvme0n1p1",
+              "fstype": "ext4",
+              "options": "rw,relatime,discard,journal_async_commit,nobarrier,errors=remount-ro,commit=30,data=writeback"
+            },
+            "ram": false
+          },
+          "seqRead": {
+            "MiBps": 401.1,
+            "iops": 400,
+            "p99us": 100139.0
+          },
+          "seqWrite": {
+            "MiBps": 401.1,
+            "iops": 399,
+            "p99us": 104333.3
+          },
+          "randRead": {
+            "MiBps": 11.7,
+            "iops": 2995,
+            "p99us": 61079.6
+          },
+          "randWrite": {
+            "MiBps": 11.7,
+            "iops": 2992,
+            "p99us": 61079.6
+          },
+          "randReadQd1": {
+            "MiBps": 7.2,
+            "iops": 1850,
+            "p99us": 782.3
+          },
+          "syncWrite": {
+            "MiBps": 2.1,
+            "iops": 542,
+            "p99us": 962.6
+          },
+          "sustainedWrite": {
+            "freeGiB": 11.0,
+            "fits": 0,
+            "memoryBytes": 8129998848,
+            "targetGiB": 12,
+            "skipped": "insufficient space"
+          }
+        },
+        "network": {
+          "cdnDownload": {
+            "MiBps": 196.9,
+            "MiB": 133.6,
+            "seconds": 0.68
+          },
+          "githubDownload": {
+            "MiBps": 173.2,
+            "MiB": 34.3,
+            "seconds": 0.2
+          }
+        },
+        "docker": {
+          "image": "node:24-bookworm",
+          "pullSeconds": 4.94,
+          "firstRunSeconds": 0.95
+        },
+        "postgres": {
+          "readOnlyTps": 61986.4224,
+          "readWriteTps": 9118.287558
+        }
+      },
+      "cost": {
+        "usd": 0.014028,
+        "ec2Usd": 0.011264,
+        "ebsUsd": 0.002764,
+        "lifecycle": "spot",
+        "interrupted": false,
+        "source": "runs-on-control-plane",
+        "billedSeconds": 459.8,
+        "ec2HourlyUsd": 0.0882,
+        "ebsHourlyUsd": 0.021644
+      }
+    },
+    {
+      "key": "runson-m8a-2xlarge--1",
+      "runnerId": "runson-m8a-2xlarge",
+      "provider": "RunsOn",
+      "arch": "x64",
+      "iteration": 1,
+      "status": "success",
+      "failedAt": null,
+      "queueSeconds": 12,
+      "jobSeconds": 448,
+      "workloadSeconds": 0,
+      "createdAt": "2027-01-01T10:11:02Z",
+      "startedAt": "2027-01-01T10:11:14Z",
+      "phases": [],
+      "runnerName": "runs-on--i-03a84e5da51662128--f5b9cee9-7",
+      "runnerGroup": "Default",
+      "jobUrl": "https://github.com/runs-on-demo/benchmark-public/actions/runs/53123818552/job/164504934642",
+      "host": {
+        "collectedAt": "2027-01-01T10:11:24+00:00",
+        "arch": "x86_64",
+        "kernel": "7.0.0-1021-aws",
+        "os": "Ubuntu 26.04.1 LTS",
+        "cpu": {
+          "model": "AMD EPYC 9R45",
+          "vendor": "AuthenticAMD",
+          "logicalCpus": 8,
+          "threadsPerCore": 1,
+          "maxMHz": null,
+          "virtualization": "amazon",
+          "hypervisor": "KVM"
+        },
+        "memoryGiB": 30.73,
+        "memory": {
+          "swapGiB": 0.0,
+          "availableGiB": 29.75,
+          "swapDevices": [],
+          "overcommit": 0,
+          "swappiness": 60
+        },
+        "manufacturer": "Amazon EC2",
+        "product": "m8a.2xlarge",
+        "storage": {
+          "workspace": {
+            "path": "/home/runner/work/benchmark-public/benchmark-public",
+            "source": "/dev/nvme0n1p1",
+            "target": "/",
+            "fstype": "ext4",
+            "options": "rw,relatime,discard,journal_async_commit,nobarrier,errors=remount-ro,commit=30,data=writeback",
+            "sizeGiB": 27.9,
+            "freeGiB": 11.3
+          },
+          "tmp": {
+            "path": "/tmp",
+            "source": "/dev/nvme0n1p1",
+            "target": "/",
+            "fstype": "ext4",
+            "options": "rw,relatime,discard,journal_async_commit,nobarrier,errors=remount-ro,commit=30,data=writeback",
+            "sizeGiB": 27.9,
+            "freeGiB": 11.3
+          },
+          "root": {
+            "path": "/",
+            "source": "/dev/nvme0n1p1",
+            "target": "/",
+            "fstype": "ext4",
+            "options": "rw,relatime,discard,journal_async_commit,nobarrier,errors=remount-ro,commit=30,data=writeback",
+            "sizeGiB": 27.9,
+            "freeGiB": 11.3
+          },
+          "docker": {
+            "path": "/var/lib/docker",
+            "source": "/dev/nvme0n1p1",
+            "target": "/",
+            "fstype": "ext4",
+            "options": "rw,relatime,discard,journal_async_commit,nobarrier,errors=remount-ro,commit=30,data=writeback",
+            "sizeGiB": 27.9,
+            "freeGiB": 11.3
+          },
+          "dockerDriver": "overlayfs",
+          "devices": [
+            {
+              "name": "nvme0n1",
+              "type": "disk",
+              "sizeGiB": 30.0,
+              "model": "Amazon Elastic Block Store",
+              "rotational": false,
+              "transport": "nvme",
+              "fstype": null,
+              "mountpoint": null,
+              "children": [
+                {
+                  "name": "nvme0n1p1",
+                  "type": "part",
+                  "sizeGiB": 28.9,
+                  "model": null,
+                  "rotational": false,
+                  "transport": "nvme",
+                  "fstype": "ext4",
+                  "mountpoint": "/"
+                },
+                {
+                  "name": "nvme0n1p13",
+                  "type": "part",
+                  "sizeGiB": 1.0,
+                  "model": null,
+                  "rotational": false,
+                  "transport": "nvme",
+                  "fstype": "ext4",
+                  "mountpoint": "/boot"
+                },
+                {
+                  "name": "nvme0n1p14",
+                  "type": "part",
+                  "sizeGiB": 0.0,
+                  "model": null,
+                  "rotational": false,
+                  "transport": "nvme",
+                  "fstype": null,
+                  "mountpoint": null
+                },
+                {
+                  "name": "nvme0n1p15",
+                  "type": "part",
+                  "sizeGiB": 0.1,
+                  "model": null,
+                  "rotational": false,
+                  "transport": "nvme",
+                  "fstype": "vfat",
+                  "mountpoint": "/boot/efi"
+                }
+              ]
+            }
+          ]
+        },
+        "ec2": {
+          "instanceType": "m8a.2xlarge",
+          "lifecycle": "spot",
+          "amiId": "ami-0360259e85523ce42",
+          "availabilityZone": "us-east-1a",
+          "region": "us-east-1"
+        },
+        "runsOn": {
+          "version": "v3.8.1",
+          "stackName": "runs-on-demo-v3",
+          "amiId": "ami-0360259e85523ce42",
+          "instanceType": "m8a.2xlarge",
+          "lifecycle": "spot",
+          "region": "us-east-1",
+          "availabilityZone": "us-east-1a",
+          "agentArch": "x64"
+        },
+        "network": {
+          "org": "AS14618 Amazon.com, Inc.",
+          "city": "Ashburn",
+          "region": "Virginia",
+          "country": "US"
+        },
+        "runner": {
+          "name": "runs-on--i-03a84e5da51662128--f5b9cee9-7",
+          "environment": "self-hosted",
+          "imageOS": "ubuntu26",
+          "imageVersion": "20261217142936"
+        }
+      },
+      "metrics": {
+        "cpu": {
+          "sysbenchSingleEps": 5027.32,
+          "sysbenchMultiEps": 40102.83,
+          "sevenZipMips": 73861,
+          "passmarkSingle": 3808.26330528647,
+          "passmarkCpuMark": 25835.30417544305
+        },
+        "groupSeconds": {
+          "cpu": 53.6,
+          "passmark": 133.1,
+          "memory": 5.6,
+          "disk": 159.3,
+          "network": 0.8,
+          "docker": 8.1,
+          "postgres": 68.1
+        },
+        "memory": {
+          "readMiBps": 72098.46,
+          "writeMiBps": 24671.35
+        },
+        "disk": {
+          "directory": "/home/runner/work/benchmark-public/benchmark-public/.fio",
+          "backing": {
+            "mount": {
+              "target": "/",
+              "source": "/dev/nvme0n1p1",
+              "fstype": "ext4",
+              "options": "rw,relatime,discard,journal_async_commit,nobarrier,errors=remount-ro,commit=30,data=writeback"
+            },
+            "ram": false
+          },
+          "seqRead": {
+            "MiBps": 401.1,
+            "iops": 399,
+            "p99us": 79167.5
+          },
+          "seqWrite": {
+            "MiBps": 401.1,
+            "iops": 399,
+            "p99us": 79167.5
+          },
+          "randRead": {
+            "MiBps": 11.7,
+            "iops": 2996,
+            "p99us": 115867.6
+          },
+          "randWrite": {
+            "MiBps": 11.7,
+            "iops": 2990,
+            "p99us": 125304.8
+          },
+          "randReadQd1": {
+            "MiBps": 6.6,
+            "iops": 1677,
+            "p99us": 864.3
+          },
+          "syncWrite": {
+            "MiBps": 2.1,
+            "iops": 539,
+            "p99us": 962.6
+          },
+          "sustainedWrite": {
+            "freeGiB": 11.0,
+            "fits": 0,
+            "memoryBytes": 32993775616,
+            "targetGiB": 47,
+            "skipped": "insufficient space"
+          }
+        },
+        "network": {
+          "cdnDownload": {
+            "MiBps": 199.7,
+            "MiB": 133.6,
+            "seconds": 0.67
+          },
+          "githubDownload": {
+            "MiBps": 285.7,
+            "MiB": 34.3,
+            "seconds": 0.12
+          }
+        },
+        "docker": {
+          "image": "node:24-bookworm",
+          "pullSeconds": 4.71,
+          "firstRunSeconds": 3.31
+        },
+        "postgres": {
+          "readOnlyTps": 174534.920522,
+          "readWriteTps": 24433.344407
+        }
+      },
+      "cost": {
+        "usd": 0.033148,
+        "ec2Usd": 0.030389,
+        "ebsUsd": 0.002759,
+        "lifecycle": "spot",
+        "interrupted": false,
+        "source": "runs-on-control-plane",
+        "billedSeconds": 458.9,
+        "ec2HourlyUsd": 0.2384,
+        "ebsHourlyUsd": 0.021644
+      }
+    },
+    {
+      "key": "runson-m8a-2xlarge-gp3-600-8k--1",
+      "runnerId": "runson-m8a-2xlarge-gp3-600-8k",
+      "provider": "RunsOn",
+      "arch": "x64",
+      "iteration": 1,
+      "status": "success",
+      "failedAt": null,
+      "queueSeconds": 15,
+      "jobSeconds": 675,
+      "workloadSeconds": 0,
+      "createdAt": "2027-01-01T10:11:02Z",
+      "startedAt": "2027-01-01T10:11:17Z",
+      "phases": [],
+      "runnerName": "runs-on--i-0d4e78c98ae077b1a--19138c15-4",
+      "runnerGroup": "Default",
+      "jobUrl": "https://github.com/runs-on-demo/benchmark-public/actions/runs/53123818552/job/164504934668",
+      "host": {
+        "collectedAt": "2027-01-01T10:11:23+00:00",
+        "arch": "x86_64",
+        "kernel": "7.0.0-1021-aws",
+        "os": "Ubuntu 26.04.1 LTS",
+        "cpu": {
+          "model": "AMD EPYC 9R45",
+          "vendor": "AuthenticAMD",
+          "logicalCpus": 8,
+          "threadsPerCore": 1,
+          "maxMHz": null,
+          "virtualization": "amazon",
+          "hypervisor": "KVM"
+        },
+        "memoryGiB": 30.73,
+        "memory": {
+          "swapGiB": 0.0,
+          "availableGiB": 29.73,
+          "swapDevices": [],
+          "overcommit": 0,
+          "swappiness": 60
+        },
+        "manufacturer": "Amazon EC2",
+        "product": "m8a.2xlarge",
+        "storage": {
+          "workspace": {
+            "path": "/home/runner/work/benchmark-public/benchmark-public",
+            "source": "/dev/nvme0n1p1",
+            "target": "/",
+            "fstype": "ext4",
+            "options": "rw,relatime,discard,journal_async_commit,nobarrier,errors=remount-ro,commit=30,data=writeback",
+            "sizeGiB": 76.4,
+            "freeGiB": 59.8
+          },
+          "tmp": {
+            "path": "/tmp",
+            "source": "/dev/nvme0n1p1",
+            "target": "/",
+            "fstype": "ext4",
+            "options": "rw,relatime,discard,journal_async_commit,nobarrier,errors=remount-ro,commit=30,data=writeback",
+            "sizeGiB": 76.4,
+            "freeGiB": 59.8
+          },
+          "root": {
+            "path": "/",
+            "source": "/dev/nvme0n1p1",
+            "target": "/",
+            "fstype": "ext4",
+            "options": "rw,relatime,discard,journal_async_commit,nobarrier,errors=remount-ro,commit=30,data=writeback",
+            "sizeGiB": 76.4,
+            "freeGiB": 59.8
+          },
+          "docker": {
+            "path": "/var/lib/docker",
+            "source": "/dev/nvme0n1p1",
+            "target": "/",
+            "fstype": "ext4",
+            "options": "rw,relatime,discard,journal_async_commit,nobarrier,errors=remount-ro,commit=30,data=writeback",
+            "sizeGiB": 76.4,
+            "freeGiB": 59.8
+          },
+          "dockerDriver": "overlayfs",
+          "devices": [
+            {
+              "name": "nvme0n1",
+              "type": "disk",
+              "sizeGiB": 80.0,
+              "model": "Amazon Elastic Block Store",
+              "rotational": false,
+              "transport": "nvme",
+              "fstype": null,
+              "mountpoint": null,
+              "children": [
+                {
+                  "name": "nvme0n1p1",
+                  "type": "part",
+                  "sizeGiB": 78.9,
+                  "model": null,
+                  "rotational": false,
+                  "transport": "nvme",
+                  "fstype": "ext4",
+                  "mountpoint": "/"
+                },
+                {
+                  "name": "nvme0n1p13",
+                  "type": "part",
+                  "sizeGiB": 1.0,
+                  "model": null,
+                  "rotational": false,
+                  "transport": "nvme",
+                  "fstype": "ext4",
+                  "mountpoint": "/boot"
+                },
+                {
+                  "name": "nvme0n1p14",
+                  "type": "part",
+                  "sizeGiB": 0.0,
+                  "model": null,
+                  "rotational": false,
+                  "transport": "nvme",
+                  "fstype": null,
+                  "mountpoint": null
+                },
+                {
+                  "name": "nvme0n1p15",
+                  "type": "part",
+                  "sizeGiB": 0.1,
+                  "model": null,
+                  "rotational": false,
+                  "transport": "nvme",
+                  "fstype": "vfat",
+                  "mountpoint": "/boot/efi"
+                }
+              ]
+            }
+          ]
+        },
+        "ec2": {
+          "instanceType": "m8a.2xlarge",
+          "lifecycle": "spot",
+          "amiId": "ami-0360259e85523ce42",
+          "availabilityZone": "us-east-1a",
+          "region": "us-east-1"
+        },
+        "runsOn": {
+          "version": "v3.8.1",
+          "stackName": "runs-on-demo-v3",
+          "amiId": "ami-0360259e85523ce42",
+          "instanceType": "m8a.2xlarge",
+          "lifecycle": "spot",
+          "region": "us-east-1",
+          "availabilityZone": "us-east-1a",
+          "agentArch": "x64"
+        },
+        "network": {
+          "org": "AS14618 Amazon.com, Inc.",
+          "city": "Ashburn",
+          "region": "Virginia",
+          "country": "US"
+        },
+        "runner": {
+          "name": "runs-on--i-0d4e78c98ae077b1a--19138c15-4",
+          "environment": "self-hosted",
+          "imageOS": "ubuntu26",
+          "imageVersion": "20261217142936"
+        }
+      },
+      "metrics": {
+        "cpu": {
+          "sysbenchSingleEps": 5005.23,
+          "sysbenchMultiEps": 40097.66,
+          "sevenZipMips": 73369,
+          "passmarkSingle": 3812.290670110374,
+          "passmarkCpuMark": 25942.913775018984
+        },
+        "groupSeconds": {
+          "cpu": 53.6,
+          "passmark": 133.2,
+          "memory": 6.4,
+          "disk": 392.6,
+          "network": 0.9,
+          "docker": 6.8,
+          "postgres": 68.1
+        },
+        "memory": {
+          "readMiBps": 72124.14,
+          "writeMiBps": 20598.09
+        },
+        "disk": {
+          "directory": "/home/runner/work/benchmark-public/benchmark-public/.fio",
+          "backing": {
+            "mount": {
+              "target": "/",
+              "source": "/dev/nvme0n1p1",
+              "fstype": "ext4",
+              "options": "rw,relatime,discard,journal_async_commit,nobarrier,errors=remount-ro,commit=30,data=writeback"
+            },
+            "ram": false
+          },
+          "seqRead": {
+            "MiBps": 602.2,
+            "iops": 601,
+            "p99us": 53215.2
+          },
+          "seqWrite": {
+            "MiBps": 602.1,
+            "iops": 601,
+            "p99us": 52690.9
+          },
+          "randRead": {
+            "MiBps": 31.3,
+            "iops": 7994,
+            "p99us": 27918.3
+          },
+          "randWrite": {
+            "MiBps": 31.2,
+            "iops": 7990,
+            "p99us": 24510.5
+          },
+          "randReadQd1": {
+            "MiBps": 7.3,
+            "iops": 1858,
+            "p99us": 864.3
+          },
+          "syncWrite": {
+            "MiBps": 2.1,
+            "iops": 540,
+            "p99us": 970.8
+          },
+          "sustainedWrite": {
+            "freeGiB": 59.5,
+            "fits": 1,
+            "memoryBytes": 32993771520,
+            "targetGiB": 47,
+            "seconds": 156.596,
+            "writtenBytes": 50465865728,
+            "writtenGiB": 47.0,
+            "MiBps": 307.3
+          },
+          "sustainedRead": {
+            "seconds": 79.04,
+            "readBytes": 50465865728,
+            "MiBps": 608.9
+          }
+        },
+        "network": {
+          "cdnDownload": {
+            "MiBps": 206.5,
+            "MiB": 133.6,
+            "seconds": 0.65
+          },
+          "githubDownload": {
+            "MiBps": 163.8,
+            "MiB": 34.3,
+            "seconds": 0.21
+          }
+        },
+        "docker": {
+          "image": "node:24-bookworm",
+          "pullSeconds": 4.72,
+          "firstRunSeconds": 1.99
+        },
+        "postgres": {
+          "readOnlyTps": 175447.864784,
+          "readWriteTps": 24879.271323
+        }
+      },
+      "cost": {
+        "usd": 0.066865,
+        "ec2Usd": 0.045485,
+        "ebsUsd": 0.021379,
+        "lifecycle": "spot",
+        "interrupted": false,
+        "source": "runs-on-control-plane",
+        "billedSeconds": 686.9,
+        "ec2HourlyUsd": 0.2384,
+        "ebsHourlyUsd": 0.112055
+      }
+    },
+    {
+      "key": "runson-m8a-2xlarge-tmpfs--1",
+      "runnerId": "runson-m8a-2xlarge-tmpfs",
+      "provider": "RunsOn",
+      "arch": "x64",
+      "iteration": 1,
+      "status": "success",
+      "failedAt": null,
+      "queueSeconds": 12,
+      "jobSeconds": 425,
+      "workloadSeconds": 0,
+      "createdAt": "2027-01-01T10:11:02Z",
+      "startedAt": "2027-01-01T10:11:14Z",
+      "phases": [],
+      "runnerName": "runs-on--i-06244f8897eee5343--12dbedcd-7",
+      "runnerGroup": "Default",
+      "jobUrl": "https://github.com/runs-on-demo/benchmark-public/actions/runs/53123818552/job/164504934646",
+      "host": {
+        "collectedAt": "2027-01-01T10:11:25+00:00",
+        "arch": "x86_64",
+        "kernel": "7.0.0-1021-aws",
+        "os": "Ubuntu 26.04.1 LTS",
+        "cpu": {
+          "model": "AMD EPYC 9R45",
+          "vendor": "AuthenticAMD",
+          "logicalCpus": 8,
+          "threadsPerCore": 1,
+          "maxMHz": null,
+          "virtualization": "amazon",
+          "hypervisor": "KVM"
+        },
+        "memoryGiB": 30.73,
+        "memory": {
+          "swapGiB": 30.73,
+          "availableGiB": 29.03,
+          "swapDevices": [
+            {
+              "kind": "zram",
+              "sizeGiB": 30.73
+            }
+          ],
+          "overcommit": 0,
+          "swappiness": 100,
+          "zram": [
+            "zram0"
+          ]
+        },
+        "manufacturer": "Amazon EC2",
+        "product": "m8a.2xlarge",
+        "storage": {
+          "workspace": {
+            "path": "/home/runner/work/benchmark-public/benchmark-public",
+            "source": "overlay",
+            "target": "/home/runner",
+            "fstype": "overlay",
+            "options": "rw,relatime,lowerdir=/home/runner,upperdir=/mnt/tmpfs/upper/home/runner,workdir=/mnt/tmpfs/work/home/runner,uuid=on,nouserxattr",
+            "sizeGiB": 29.0,
+            "freeGiB": 28.5
+          },
+          "tmp": {
+            "path": "/tmp",
+            "source": "overlay",
+            "target": "/tmp",
+            "fstype": "overlay",
+            "options": "rw,relatime,lowerdir=/tmp,upperdir=/mnt/tmpfs/upper/tmp,workdir=/mnt/tmpfs/work/tmp,uuid=on,nouserxattr",
+            "sizeGiB": 29.0,
+            "freeGiB": 28.5
+          },
+          "root": {
+            "path": "/",
+            "source": "/dev/nvme0n1p1",
+            "target": "/",
+            "fstype": "ext4",
+            "options": "rw,relatime,discard,journal_async_commit,nobarrier,errors=remount-ro,commit=30,data=writeback",
+            "sizeGiB": 27.9,
+            "freeGiB": 11.8
+          },
+          "docker": {
+            "path": "/var/lib/docker",
+            "source": "tmpfs[/var/lib/docker]",
+            "target": "/var/lib/docker",
+            "fstype": "tmpfs",
+            "options": "rw,noatime,size=30427160k,inode64",
+            "sizeGiB": 29.0,
+            "freeGiB": 28.5
+          },
+          "dockerDriver": "overlayfs",
+          "devices": [
+            {
+              "name": "zram0",
+              "type": "disk",
+              "sizeGiB": 30.7,
+              "model": null,
+              "rotational": false,
+              "transport": null,
+              "fstype": "swap",
+              "mountpoint": "[SWAP]"
+            },
+            {
+              "name": "nvme0n1",
+              "type": "disk",
+              "sizeGiB": 30.0,
+              "model": "Amazon Elastic Block Store",
+              "rotational": false,
+              "transport": "nvme",
+              "fstype": null,
+              "mountpoint": null,
+              "children": [
+                {
+                  "name": "nvme0n1p1",
+                  "type": "part",
+                  "sizeGiB": 28.9,
+                  "model": null,
+                  "rotational": false,
+                  "transport": "nvme",
+                  "fstype": "ext4",
+                  "mountpoint": "/"
+                },
+                {
+                  "name": "nvme0n1p13",
+                  "type": "part",
+                  "sizeGiB": 1.0,
+                  "model": null,
+                  "rotational": false,
+                  "transport": "nvme",
+                  "fstype": "ext4",
+                  "mountpoint": "/boot"
+                },
+                {
+                  "name": "nvme0n1p14",
+                  "type": "part",
+                  "sizeGiB": 0.0,
+                  "model": null,
+                  "rotational": false,
+                  "transport": "nvme",
+                  "fstype": null,
+                  "mountpoint": null
+                },
+                {
+                  "name": "nvme0n1p15",
+                  "type": "part",
+                  "sizeGiB": 0.1,
+                  "model": null,
+                  "rotational": false,
+                  "transport": "nvme",
+                  "fstype": "vfat",
+                  "mountpoint": "/boot/efi"
+                }
+              ]
+            }
+          ]
+        },
+        "ec2": {
+          "instanceType": "m8a.2xlarge",
+          "lifecycle": "spot",
+          "amiId": "ami-0360259e85523ce42",
+          "availabilityZone": "us-east-1a",
+          "region": "us-east-1"
+        },
+        "runsOn": {
+          "version": "v3.8.1",
+          "stackName": "runs-on-demo-v3",
+          "amiId": "ami-0360259e85523ce42",
+          "instanceType": "m8a.2xlarge",
+          "lifecycle": "spot",
+          "region": "us-east-1",
+          "availabilityZone": "us-east-1a",
+          "agentArch": "x64"
+        },
+        "network": {
+          "org": "AS14618 Amazon.com, Inc.",
+          "city": "Ashburn",
+          "region": "Virginia",
+          "country": "US"
+        },
+        "runner": {
+          "name": "runs-on--i-06244f8897eee5343--12dbedcd-7",
+          "environment": "self-hosted",
+          "imageOS": "ubuntu26",
+          "imageVersion": "20261217142936"
+        }
+      },
+      "metrics": {
+        "cpu": {
+          "sysbenchSingleEps": 4995.55,
+          "sysbenchMultiEps": 39880.35,
+          "sevenZipMips": 73679,
+          "passmarkSingle": 3795.3033444774287,
+          "passmarkCpuMark": 25763.911703256188
+        },
+        "groupSeconds": {
+          "cpu": 53.7,
+          "passmark": 133.2,
+          "memory": 6.0,
+          "disk": 138.7,
+          "network": 1.2,
+          "docker": 5.0,
+          "postgres": 67.4
+        },
+        "memory": {
+          "readMiBps": 71907.88,
+          "writeMiBps": 22185.7
+        },
+        "disk": {
+          "directory": "/home/runner/work/benchmark-public/benchmark-public/.fio",
+          "backing": {
+            "mount": {
+              "target": "/home/runner",
+              "source": "overlay",
+              "fstype": "overlay",
+              "options": "rw,relatime,lowerdir=/home/runner,upperdir=/mnt/tmpfs/upper/home/runner,workdir=/mnt/tmpfs/work/home/runner,uuid=on,nouserxattr"
+            },
+            "upperdir": "/mnt/tmpfs/upper/home/runner",
+            "upper": {
+              "target": "/mnt/tmpfs",
+              "source": "tmpfs",
+              "fstype": "tmpfs",
+              "options": "rw,noatime,size=30427160k,inode64"
+            },
+            "ram": true
+          },
+          "seqRead": {
+            "MiBps": 19711.5,
+            "iops": 19710,
+            "p99us": 1990.7
+          },
+          "seqWrite": {
+            "MiBps": 10445.0,
+            "iops": 10443,
+            "p99us": 3031.0
+          },
+          "randRead": {
+            "MiBps": 11298.2,
+            "iops": 2892329,
+            "p99us": 49.9
+          },
+          "randWrite": {
+            "MiBps": 10460.3,
+            "iops": 2677821,
+            "p99us": 55.0
+          },
+          "randReadQd1": {
+            "MiBps": 2911.3,
+            "iops": 745292,
+            "p99us": 0.4
+          },
+          "syncWrite": {
+            "MiBps": 1182.1,
+            "iops": 302621,
+            "p99us": 0.4
+          },
+          "sustainedWrite": {
+            "freeGiB": 28.5,
+            "fits": 0,
+            "memoryBytes": 32993771520,
+            "targetGiB": 47,
+            "skipped": "RAM workspace"
+          }
+        },
+        "network": {
+          "cdnDownload": {
+            "MiBps": 124.5,
+            "MiB": 133.6,
+            "seconds": 1.07
+          },
+          "githubDownload": {
+            "MiBps": 264.7,
+            "MiB": 34.3,
+            "seconds": 0.13
+          }
+        },
+        "docker": {
+          "image": "node:24-bookworm",
+          "pullSeconds": 4.63,
+          "firstRunSeconds": 0.25
+        },
+        "postgres": {
+          "readOnlyTps": 172101.45997,
+          "readWriteTps": 24434.17178
+        }
+      },
+      "cost": {
+        "usd": 0.031484,
+        "ec2Usd": 0.028864,
+        "ebsUsd": 0.00262,
+        "lifecycle": "spot",
+        "interrupted": false,
+        "source": "runs-on-control-plane",
+        "billedSeconds": 435.9,
+        "ec2HourlyUsd": 0.2384,
+        "ebsHourlyUsd": 0.021644
+      }
+    }
+  ]
+}
