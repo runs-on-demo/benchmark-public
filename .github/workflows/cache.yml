@@ -58,6 +58,10 @@ jobs:
       wave18: ${{ steps.plan.outputs.wave18 }}
       wave19: ${{ steps.plan.outputs.wave19 }}
       wave20: ${{ steps.plan.outputs.wave20 }}
+      wave21: ${{ steps.plan.outputs.wave21 }}
+      wave22: ${{ steps.plan.outputs.wave22 }}
+      wave23: ${{ steps.plan.outputs.wave23 }}
+      wave24: ${{ steps.plan.outputs.wave24 }}
     steps:
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
         with:
@@ -377,8 +381,52 @@ jobs:
     timeout-minutes: 40
     steps: *bench-steps
 
+  bench-w21:
+    needs: [plan, bench-w20]
+    if: ${{ !cancelled() && needs.plan.outputs.run == 'true' && needs.plan.outputs.wave21 != '' }}
+    name: ${{ matrix.key }}
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJSON(needs.plan.outputs.wave21) }}
+    runs-on: ${{ matrix.label }}
+    timeout-minutes: 40
+    steps: *bench-steps
+
+  bench-w22:
+    needs: [plan, bench-w21]
+    if: ${{ !cancelled() && needs.plan.outputs.run == 'true' && needs.plan.outputs.wave22 != '' }}
+    name: ${{ matrix.key }}
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJSON(needs.plan.outputs.wave22) }}
+    runs-on: ${{ matrix.label }}
+    timeout-minutes: 40
+    steps: *bench-steps
+
+  bench-w23:
+    needs: [plan, bench-w22]
+    if: ${{ !cancelled() && needs.plan.outputs.run == 'true' && needs.plan.outputs.wave23 != '' }}
+    name: ${{ matrix.key }}
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJSON(needs.plan.outputs.wave23) }}
+    runs-on: ${{ matrix.label }}
+    timeout-minutes: 40
+    steps: *bench-steps
+
+  bench-w24:
+    needs: [plan, bench-w23]
+    if: ${{ !cancelled() && needs.plan.outputs.run == 'true' && needs.plan.outputs.wave24 != '' }}
+    name: ${{ matrix.key }}
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJSON(needs.plan.outputs.wave24) }}
+    runs-on: ${{ matrix.label }}
+    timeout-minutes: 40
+    steps: *bench-steps
+
   publish:
-    needs: [plan, bench, bench-w1, bench-w2, bench-w3, bench-w4, bench-w5, bench-w6, bench-w7, bench-w8, bench-w9, bench-w10, bench-w11, bench-w12, bench-w13, bench-w14, bench-w15, bench-w16, bench-w17, bench-w18, bench-w19, bench-w20]
+    needs: [plan, bench, bench-w1, bench-w2, bench-w3, bench-w4, bench-w5, bench-w6, bench-w7, bench-w8, bench-w9, bench-w10, bench-w11, bench-w12, bench-w13, bench-w14, bench-w15, bench-w16, bench-w17, bench-w18, bench-w19, bench-w20, bench-w21, bench-w22, bench-w23, bench-w24]
     if: always() && needs.plan.result == 'success' && needs.plan.outputs.run == 'true'
     runs-on: ubuntu-latest
     permissions:
